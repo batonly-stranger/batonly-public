@@ -1,0 +1,259 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://batonly.ai/schemas/v1/payload.schema.json",
+  "title": "Batonly v1 inner payload (decrypted envelope plaintext)",
+  "description": "See envelope.md#inner-payload. Payload types are an open set; known types are checked below.",
+  "type": "object",
+  "required": ["v", "seq", "type", "body"],
+  "properties": {
+    "v": {"$ref": "common.schema.json#/$defs/version"},
+    "seq": {"type": "integer", "minimum": 1, "maximum": 9007199254740991},
+    "type": {"type": "string", "pattern": "^[a-z0-9]+(\\.[a-z0-9_]+)+$"},
+    "reply_to": {"$ref": "common.schema.json#/$defs/uuidv7"},
+    "body": {"type": "object"}
+  },
+  "allOf": [
+    {"if": {"properties": {"type": {"const": "a2a.request"}}}, "then": {"properties": {"body": {"$ref": "#/$defs/a2a_request"}}}},
+    {"if": {"properties": {"type": {"const": "a2a.response"}}}, "then": {"properties": {"body": {"required": ["rpc"], "properties": {"rpc": {"$ref": "#/$defs/jsonrpc_response"}}}}}},
+    {"if": {"properties": {"type": {"const": "a2a.event"}}}, "then": {"properties": {"body": {"$ref": "#/$defs/a2a_event"}}}},
+    {"if": {"properties": {"type": {"const": "grant.issue"}}}, "then": {"properties": {"body": {"required": ["grant"], "properties": {"grant": {"$ref": "grant.schema.json"}}}}}},
+    {"if": {"properties": {"type": {"const": "grant.revoke"}}}, "then": {"properties": {"body": {"required": ["grant", "reason"], "properties": {"grant": {"$ref": "grant.schema.json", "properties": {"status": {"const": "revoked"}}}, "reason": {"type": "string"}}}}}},
+    {"if": {"properties": {"type": {"const": "usage.record"}}}, "then": {"properties": {"body": {"required": ["record"], "properties": {"record": {"$ref": "usage-record.schema.json"}}}}}},
+    {"if": {"properties": {"type": {"const": "credential.provide"}}}, "then": {"properties": {"body": {"required": ["credential"], "properties": {"task_id": {"type": "string", "minLength": 1}, "message_id": {"type": "string", "minLength": 1}, "credential": {"$ref": "#/$defs/credential"}}, "oneOf": [{"required": ["task_id"]}, {"required": ["message_id"]}]}}}},
+    {"if": {"properties": {"type": {"const": "credential.request"}}}, "then": {"properties": {"body": {"required": ["task_id", "reason"], "properties": {"task_id": {"type": "string", "minLength": 1}, "credential_id": {"$ref": "common.schema.json#/$defs/uuidv7"}, "reason": {"enum": ["missing", "expiring"]}, "needed_by": {"$ref": "common.schema.json#/$defs/timestamp"}}, "if": {"properties": {"reason": {"const": "expiring"}}, "required": ["reason"]}, "then": {"required": ["credential_id"]}}}}},
+    {"if": {"properties": {"type": {"const": "credential.release"}}}, "then": {"properties": {"body": {"required": ["task_id", "credential_id", "reason"]}}}},
+    {"if": {"properties": {"type": {"const": "tunnel.request"}}}, "then": {"properties": {"body": {"$ref": "#/$defs/tunnel_request"}}}},
+    {"if": {"properties": {"type": {"const": "tunnel.offer"}}}, "then": {"properties": {"body": {"$ref": "#/$defs/tunnel_offer"}}}},
+    {"if": {"properties": {"type": {"const": "tunnel.close"}}}, "then": {"properties": {"body": {"$ref": "#/$defs/tunnel_close"}}}},
+    {"if": {"properties": {"type": {"const": "invite.request"}}}, "then": {"properties": {"body": {"$ref": "#/$defs/invite_request"}}}},
+    {"if": {"properties": {"type": {"const": "invite.accept"}}}, "then": {"properties": {"body": {"$ref": "#/$defs/invite_accept"}}}},
+    {"if": {"properties": {"type": {"const": "invite.decline"}}}, "then": {"properties": {"body": {"$ref": "#/$defs/invite_decline"}}}},
+    {"if": {"properties": {"type": {"const": "pair.remove"}}}, "then": {"properties": {"body": {"$ref": "#/$defs/pair_remove"}}}},
+    {"if": {"properties": {"type": {"const": "envelope.error"}}}, "then": {"properties": {"body": {"required": ["ref", "code"], "properties": {"ref": {"$ref": "common.schema.json#/$defs/uuidv7"}, "code": {"type": "string", "pattern": "^[a-z0-9_]+\\.[a-z0-9_]+$"}, "detail": {"type": "string"}}}}}}
+  ],
+  "$defs": {
+    "a2a_request": {
+      "type": "object",
+      "required": ["a2a_version", "extensions", "rpc"],
+      "properties": {
+        "a2a_version": {"const": "1.0"},
+        "extensions": {"type": "array", "items": {"type": "string", "format": "uri"}, "contains": {"const": "https://batonly.ai/ext/task/v1"}},
+        "rpc": {"$ref": "#/$defs/jsonrpc_request"},
+        "task": {"$ref": "#/$defs/task_sidecar"}
+      }
+    },
+    "jsonrpc_request": {
+      "type": "object",
+      "required": ["jsonrpc", "id", "method"],
+      "properties": {
+        "jsonrpc": {"const": "2.0"},
+        "id": {"$ref": "common.schema.json#/$defs/uuidv7"},
+        "method": {"type": "string", "minLength": 1},
+        "params": {"type": "object"}
+      }
+    },
+    "jsonrpc_response": {
+      "type": "object",
+      "required": ["jsonrpc", "id"],
+      "properties": {
+        "jsonrpc": {"const": "2.0"},
+        "id": {"$ref": "common.schema.json#/$defs/uuidv7"},
+        "result": {},
+        "error": {"type": "object", "required": ["code", "message"], "properties": {"code": {"type": "integer"}, "message": {"type": "string"}, "data": {"type": "object"}}}
+      },
+      "oneOf": [{"required": ["result"]}, {"required": ["error"]}]
+    },
+    "a2a_event": {
+      "type": "object",
+      "required": ["a2a_version", "event"],
+      "properties": {
+        "a2a_version": {"const": "1.0"},
+        "event": {
+          "description": "An A2A v1.0 StreamResponse: exactly one of task, message, statusUpdate, artifactUpdate",
+          "type": "object",
+          "minProperties": 1,
+          "maxProperties": 1,
+          "properties": {
+            "task": {"type": "object", "properties": {"metadata": {"$ref": "#/$defs/task_metadata"}}},
+            "message": {"type": "object"},
+            "statusUpdate": {"type": "object", "properties": {"metadata": {"$ref": "#/$defs/task_metadata"}}},
+            "artifactUpdate": {"type": "object"}
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    "task_metadata": {
+      "description": "A task's or a status event's metadata; Batonly's members under its extension key (task-lifecycle.md#batonly-task-metadata). Only the members checked here are constrained; the rest are an open set.",
+      "type": "object",
+      "properties": {
+        "https://batonly.ai/ext/task/v1": {
+          "type": "object",
+          "properties": {
+            "web_pages": {"description": "How many web pages the card's agent read (card.md#web-pages-a-card-read, C73): only a number, at least 1, on a completed card", "type": "integer", "minimum": 1, "maximum": 4294967295}
+          }
+        }
+      }
+    },
+    "task_sidecar": {
+      "description": "Batonly task sidecar on SendMessage (task-lifecycle.md#submitting-a-task). Never reaches the runtime.",
+      "type": "object",
+      "properties": {
+        "grant_id": {"$ref": "common.schema.json#/$defs/uuidv7"},
+        "grant_revision": {"type": "integer", "minimum": 1},
+        "agent_id": {"$ref": "common.schema.json#/$defs/slug"},
+        "skill_id": {"type": "string", "minLength": 1, "maxLength": 128},
+        "mode": {"$ref": "common.schema.json#/$defs/mode"},
+        "caps": {"$ref": "common.schema.json#/$defs/caps"},
+        "credential": {"$ref": "#/$defs/credential"},
+        "mode3": {"$ref": "#/$defs/mode3"},
+        "resubmit_of": {"type": "string", "minLength": 1},
+        "card": {"$ref": "#/$defs/card_pass"}
+      },
+      "if": {"not": {"required": ["resubmit_of"]}},
+      "then": {"required": ["grant_id", "grant_revision", "agent_id", "mode"]},
+      "dependentSchemas": {
+        "mode": {"if": {"properties": {"mode": {"enum": [2, 3]}}, "not": {"required": ["resubmit_of"]}}, "then": {"required": ["credential", "caps"], "properties": {"caps": {"required": ["spend_usd"]}}}},
+        "mode3": {"properties": {"mode": {"const": 3}}}
+      },
+      "allOf": [
+        {"$comment": "A new Mode 3 task carries the mode3 block (mode3.md#21-the-mode3-sidecar-block).",
+         "if": {"properties": {"mode": {"const": 3}}, "required": ["mode"], "not": {"required": ["resubmit_of"]}}, "then": {"required": ["mode3"]}}
+      ]
+    },
+    "card_pass": {
+      "description": "Phase 2D (card.md § Passing a card): the words for each gap of a first pass, or the card a change asks about. Closed for security: there is no member for finished text, so the page cannot send the sentence's fixed words. The character rule, the empty-gap rule, the gap count and card_chars are checked by the connector against the sentence it holds (card.md § What the connector refuses), not here.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "gaps": {"type": "array", "minItems": 1, "items": {"type": "string"}, "$comment": "No maxItems or maxLength here: a count that does not match the sentence is card_gaps, and a gap over card_gap_chars is input_too_large, both REJECTED with a reason the page can show, not a malformed request (card.md § What the connector refuses)"},
+        "card_revision": {"type": "integer", "minimum": 1, "maximum": 9007199254740991, "description": "The Agent Card's card_revision the friend typed against; a sentence changed since is card_gaps"},
+        "change_of": {"type": "string", "minLength": 1, "maxLength": 256, "description": "The card ID: Version 1's task ID. referenceTaskIds names the same ID"}
+      },
+      "oneOf": [{"required": ["gaps", "card_revision"], "not": {"required": ["change_of"]}}, {"required": ["change_of"], "not": {"anyOf": [{"required": ["gaps"]}, {"required": ["card_revision"]}]}}]
+    },
+    "mode3": {
+      "description": "What A approved for a Mode 3 sandbox (mode3.md#21-the-mode3-sidecar-block). Closed: these fields decide what runs in A's sandbox, and B can't honour a field it doesn't understand. B's connector reads the block only at admission (Mode3Request::from_sidecar): a block that fails this schema, an unknown field included, rejects the task with mode3_mismatch rather than making the request malformed; only a block over 16 KiB of JSON is malformed.",
+      "type": "object",
+      "required": ["image", "platform", "resources", "egress", "keep_s"],
+      "additionalProperties": false,
+      "properties": {
+        "image": {"$ref": "agent-card-extension.schema.json#/$defs/image"},
+        "platform": {"$ref": "agent-card-extension.schema.json#/$defs/platform"},
+        "resources": {
+          "type": "object",
+          "required": ["vcpus", "memory_mib", "disk_mib"],
+          "additionalProperties": false,
+          "properties": {
+            "vcpus": {"type": "integer", "minimum": 1, "maximum": 9007199254740991},
+            "memory_mib": {"type": "integer", "minimum": 128, "maximum": 9007199254740991},
+            "disk_mib": {"type": "integer", "minimum": 128, "maximum": 9007199254740991}
+          }
+        },
+        "egress": {"$ref": "agent-card-extension.schema.json#/$defs/egress"},
+        "keep_s": {"type": "integer", "minimum": 0, "maximum": 86400}
+      }
+    },
+    "tunnel_request": {
+      "description": "B asks A for the task's sandbox (mode3.md#22-tunnel-payload-types). Closed for security.",
+      "type": "object",
+      "required": ["task_id", "client_key"],
+      "additionalProperties": false,
+      "properties": {
+        "task_id": {"type": "string", "minLength": 1},
+        "client_key": {"$ref": "common.schema.json#/$defs/key32", "description": "B's per-attempt Ed25519 SSH public key, raw 32 bytes", "$comment": "Rust also refuses a key that is not a curve point or is a small-order (weak) point."}
+      }
+    },
+    "tunnel_offer": {
+      "description": "A's sandbox is up (mode3.md#22-tunnel-payload-types). Closed for security. stream_secret is secret: never logged.",
+      "type": "object",
+      "required": ["task_id", "tunnel_id", "stream_secret", "host_key", "expires_at"],
+      "additionalProperties": false,
+      "properties": {
+        "task_id": {"type": "string", "minLength": 1},
+        "tunnel_id": {"$ref": "common.schema.json#/$defs/uuidv7"},
+        "prev_tunnel_id": {"$ref": "common.schema.json#/$defs/uuidv7", "$comment": "Rust also refuses prev_tunnel_id equal to tunnel_id."},
+        "stream_secret": {"$ref": "common.schema.json#/$defs/key32"},
+        "host_key": {"$ref": "common.schema.json#/$defs/key32", "description": "The sandbox sshd's Ed25519 public key, raw 32 bytes", "$comment": "Rust also refuses a key that is not a curve point or is a small-order (weak) point."},
+        "expires_at": {"$ref": "common.schema.json#/$defs/timestamp", "$comment": "Rust also refuses a date that does not exist in the calendar (2026-02-30)."}
+      }
+    },
+    "tunnel_close": {
+      "description": "The tunnel ended (mode3.md#22-tunnel-payload-types). Closed for security. tunnel_id is absent when no offer exists (start_timeout, a refused request) and required for unreachable and sandbox_lost; detail goes with error only and is a short code, never text (mode3.md#22-tunnel-payload-types).",
+      "type": "object",
+      "required": ["task_id", "reason"],
+      "additionalProperties": false,
+      "properties": {
+        "task_id": {"type": "string", "minLength": 1},
+        "tunnel_id": {"$ref": "common.schema.json#/$defs/uuidv7"},
+        "reason": {"enum": ["task_ended", "start_timeout", "unreachable", "sandbox_lost", "error"]},
+        "detail": {"type": "string", "pattern": "^[a-z][a-z0-9_]{0,63}$"}
+      },
+      "allOf": [
+        {"if": {"properties": {"reason": {"enum": ["unreachable", "sandbox_lost"]}}, "required": ["reason"]}, "then": {"required": ["tunnel_id"]}},
+        {"if": {"properties": {"reason": {"const": "error"}}, "required": ["reason"]}, "then": {"required": ["detail"]}, "else": {"not": {"required": ["detail"]}}}
+      ]
+    },
+    "invite_request": {
+      "description": "Handshake 3, friend to owner (invite.md § Messages). Closed for security: the friend's side sends no free text about itself, so nothing it sends can become a name on the owner's side (N15).",
+      "type": "object",
+      "required": ["token", "enc_key", "kind", "versions", "proof"],
+      "additionalProperties": false,
+      "properties": {
+        "token": {"$ref": "common.schema.json#/$defs/key32", "description": "b64u(T), the link's relay token: tells the owner which invite this is"},
+        "enc_key": {"$ref": "enc-key-statement.schema.json", "description": "The joiner's encryption key statement, signed by the envelope's sender"},
+        "kind": {"$ref": "#/$defs/joiner_kind"},
+        "versions": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "integer", "minimum": 1}, "contains": {"const": 1}},
+        "features": {"type": "array", "items": {"type": "string", "pattern": "^[a-z0-9]+([.-][a-z0-9]+)*$"}},
+        "proof": {"$ref": "common.schema.json#/$defs/key32", "description": "b64u BLAKE2b-256(key=S, 'batonly-invite-request-v3' 0x00 JCS(transcript))"}
+      }
+    },
+    "invite_accept": {
+      "description": "Handshake 3, owner to friend (invite.md § Messages). name is absent exactly when the link had none.",
+      "type": "object",
+      "required": ["token", "enc_key", "versions", "proof"],
+      "properties": {
+        "token": {"$ref": "common.schema.json#/$defs/key32"},
+        "enc_key": {"$ref": "enc-key-statement.schema.json", "description": "The owner's statement; its enc_pk must equal the link's"},
+        "name": {"type": "string", "minLength": 1, "maxLength": 64, "description": "Exactly the link's name"},
+        "versions": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "integer", "minimum": 1}, "contains": {"const": 1}},
+        "features": {"type": "array", "items": {"type": "string", "pattern": "^[a-z0-9]+([.-][a-z0-9]+)*$"}},
+        "proof": {"$ref": "common.schema.json#/$defs/key32", "description": "b64u BLAKE2b-256(key=S, 'batonly-invite-accept-v3' 0x00 JCS(transcript))"}
+      }
+    },
+    "invite_decline": {
+      "description": "Handshake 3, owner to friend: why this device was not let in (invite.md § The owner's answer). Every reason but agent_busy is final for that device on that link.",
+      "type": "object",
+      "required": ["token", "reason"],
+      "properties": {
+        "token": {"$ref": "common.schema.json#/$defs/key32"},
+        "reason": {"enum": ["link_used", "link_withdrawn", "link_expired", "removed", "agent_busy"]}
+      }
+    },
+    "pair_remove": {
+      "description": "Unpairing (pairing.md § Unpairing). reason replaced: an invite link moved to another device before this one passed a card (invite.md § A second device); absent: removed or unpaired. An older receiver ignores reason.",
+      "type": "object",
+      "properties": {
+        "reason": {"enum": ["replaced"]}
+      }
+    },
+    "joiner_kind": {
+      "description": "The kind of device, as the joining side says of itself: a hint, never checked, and never shown as a person's name (invite.md § The kind of device). other shows as \"A web browser\".",
+      "enum": ["iphone", "ipad", "android_phone", "android_tablet", "mac", "windows", "linux", "chromebook", "other"]
+    },
+    "credential": {
+      "description": "Mode 2 capped key (usage.md#mode-2-credential). Secret: never logged or written to agent config.",
+      "type": "object",
+      "required": ["credential_id", "provider", "format", "base_url", "api_key", "limit_usd", "expires_at"],
+      "properties": {
+        "credential_id": {"$ref": "common.schema.json#/$defs/uuidv7"},
+        "provider": {"enum": ["openrouter"]},
+        "format": {"enum": ["openai-chat-completions"]},
+        "base_url": {"type": "string", "pattern": "^https://"},
+        "api_key": {"type": "string", "minLength": 8},
+        "limit_usd": {"$ref": "common.schema.json#/$defs/usd"},
+        "expires_at": {"$ref": "common.schema.json#/$defs/timestamp"}
+      }
+    }
+  }
+}

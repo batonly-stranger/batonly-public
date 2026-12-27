@@ -1,0 +1,4 @@
+{
+  "_comment": "Confirmed tests by people outside the project, shown in docs/works-with.md with their name and a link to their report. Add one entry per test to \"tests\"; see docs/works-with.md, 'Confirmed tests by outside people'. Dates are YYYY-MM-DD.",
+  "tests": []
+}

@@ -1,0 +1,85 @@
+[package]
+name = "batonly-client"
+description = "A's side of Batonly, shared by the desktop app and the CLI: task view model, Agent Card offers, pre-send checks, results folder, and the backend seam (#15)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[features]
+# A local OpenRouter stand-in for tests (`credentials::mock`).
+mock-openrouter = ["dep:axum"]
+# Hooks for this crate's own integration tests (a fact held in memory
+# only). Never on in an app build: scripts/ci/check-test-features.sh checks
+# it, and a release build with it does not compile (lib.rs).
+test-support = []
+
+[dependencies]
+async-trait.workspace = true
+axum = { workspace = true, optional = true, features = ["query"] }
+# The OS key store backend (#285): A's side moves its data directory's
+# secrets into it, and follows a directory moved already.
+batonly-core = { workspace = true, features = ["os-key-store", "sqlite"] }
+batonly-proxy.workspace = true
+batonly-relay-client.workspace = true
+# A's Mode 3 sandboxes (Apache-2.0, like this crate): the tunnel end
+# serves each stream connection from the sandbox's host-side SSH server (#22).
+batonly-sandbox.workspace = true
+bytes.workspace = true
+ed25519-dalek.workspace = true
+# Random names for the management key store's temporary files.
+getrandom.workspace = true
+http.workspace = true
+http-body-util.workspace = true
+rusqlite.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+# The management key's fingerprint (which key minted which task key).
+sha2 = { workspace = true, features = ["zeroize"] }
+thiserror.workspace = true
+tokio = { workspace = true, features = ["rt", "sync", "time", "process", "io-util", "macros"] }
+zeroize.workspace = true
+unicode-normalization = "0.1"
+# RFC 3339 date-times in OpenRouter's answers (a minted key's expiry).
+time = { version = "0.3", default-features = false, features = ["std", "parsing"] }
+
+[target.'cfg(unix)'.dependencies]
+# O_NOFOLLOW and O_NONBLOCK differ by OS and architecture (aarch64 Linux included).
+libc = "0.2"
+# The effective user ID, without `unsafe` (the management key file's owner, #142);
+# free disk space before saving result files (`blobs::free_bytes`).
+rustix = { version = "1", default-features = false, features = ["std", "process", "fs"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+# The quarantine attribute on saved result files (#143).
+xattr = "1"
+
+[target.'cfg(any(target_os = "macos", windows))'.dependencies]
+# Mode 3 keep-awake (`power`): a safe wrapper over IOPMAssertionCreateWithName
+# (macOS) and SetThreadExecutionState (Windows).
+keepawake = "0.6"
+
+[target.'cfg(windows)'.dependencies]
+# Whether A runs on battery (`power::on_battery`), without `unsafe`.
+starship-battery = { version = "0.12", default-features = false }
+
+[dev-dependencies]
+# SSH key encoding in the live Mode 3 tunnel test.
+base64.workspace = true
+# The relay server, in process, for end-to-end tests only. Never a normal
+# dependency: apps use batonly-relay-client (#327, scripts/check-relay-deps.sh).
+batonly-relay.workspace = true
+batonly-client = { path = ".", features = ["mock-openrouter", "test-support"] }
+# Makes one peer file's save fail in a re-verification test.
+batonly-relay-client = { workspace = true, features = ["test-hooks"] }
+# Property tests of the result file name rule (#605).
+proptest.workspace = true
+tempfile = "3"
+# A paused clock for timing tests that must not depend on machine speed.
+tokio = { workspace = true, features = ["test-util"] }
+
+[lints]
+workspace = true

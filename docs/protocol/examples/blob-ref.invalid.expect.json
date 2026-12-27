@@ -1,0 +1,12 @@
+{
+  "description": "Blob reference rules (envelope.md#large-payloads-and-blobs). Every listed error must occur, and no other.",
+  "errors": [
+    {"path": "", "keyword": "not", "why": "a blob part carries no inline text, raw or data"},
+    {"path": "/url", "keyword": "pattern", "why": "the url is batonly-blob:<id>, never a fetchable URL from a peer"},
+    {"path": "/metadata/https:~1~1batonly.ai~1ext~1task~1v1/blob", "keyword": "required", "property": "key", "why": "the content key travels in the reference"},
+    {"path": "/metadata/https:~1~1batonly.ai~1ext~1task~1v1/blob/size", "keyword": "minimum", "why": "size is a byte count"},
+    {"path": "/metadata/https:~1~1batonly.ai~1ext~1task~1v1/blob/sha256", "keyword": "pattern", "why": "sha256 is base64url of 32 bytes"},
+    {"path": "/metadata/https:~1~1batonly.ai~1ext~1task~1v1/blob/alg", "keyword": "const", "why": "chunked-xchacha20poly1305-v1 is the only v1 blob algorithm"},
+    {"path": "/metadata/https:~1~1batonly.ai~1ext~1task~1v1/blob/chunk", "keyword": "const", "why": "chunks are 65,536 plaintext bytes"}
+  ]
+}

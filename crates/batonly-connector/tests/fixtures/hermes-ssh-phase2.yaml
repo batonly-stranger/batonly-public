@@ -1,0 +1,16 @@
+# PHASE 2 FIXTURE, REFUSED FOR NOW: remote execution backends are Mode 3,
+# which is Phase 2, so the Phase 1 template refuses an SSH terminal.
+# Spike #5's Hermes shared profile: the terminal runs in A's sandbox over SSH.
+# Spike #5 reached the sandbox through a loopback port; the template needs a
+# host that is not B's machine, so this uses a remote name. Other host
+# toolsets are disabled; the file toolset is left on, and file tools are not
+# known to follow the terminal backend.
+model: { provider: custom, base_url: http://127.0.0.1:18104/v1, api_key: fake, default: fake-model }
+terminal:
+  backend: ssh
+  ssh_host: sandbox.a.example
+  ssh_user: sandbox
+  ssh_port: 22
+  cwd: /home/sandbox/work
+agent:
+  disabled_toolsets: [code_execution, browser, browser-use, browser-cdp, computer_use, desktop_ui, delegation, cronjob]

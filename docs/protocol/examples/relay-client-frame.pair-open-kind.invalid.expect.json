@@ -1,0 +1,10 @@
+{
+  "description": "pair.open kind is pair or invite (relay.md § pair.open and pair.close); the relay answers any other kind relay.bad_request.",
+  "errors": [
+    {
+      "path": "/kind",
+      "keyword": "enum",
+      "why": "a token is for a six-word link or an invite link, nothing else"
+    }
+  ]
+}

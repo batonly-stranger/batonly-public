@@ -1,0 +1,9 @@
+# boot  host=darwin-arm64  msb=msb 0.7.14  date=2026-11-11T18:31:50Z
+[alpine] run (create+boot+exec+teardown): n=20 min=350 p50=387 p95=398 max=401 mean=385 ms
+[alpine] create to ready:                  n=20 min=270 p50=279 p95=289 max=291 mean=281 ms
+[alpine] exec in running sandbox:          n=60 min=47 p50=53 p95=57 max=59 mean=52 ms
+[alpine] stop+remove:                      n=20 min=80 p50=82 p95=84 max=86 mean=82 ms
+[python:3.12-slim] run (create+boot+exec+teardown): n=20 min=368 p50=389 p95=403 max=405 mean=387 ms
+[python:3.12-slim] create to ready:                  n=20 min=267 p50=277 p95=288 max=292 mean=278 ms
+[python:3.12-slim] exec in running sandbox:          n=60 min=46 p50=52 p95=57 max=58 mean=52 ms
+[python:3.12-slim] stop+remove:                      n=20 min=81 p50=82 p95=84 max=85 mean=82 ms

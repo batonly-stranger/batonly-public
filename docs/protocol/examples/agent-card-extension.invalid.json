@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "agent_id": "Research Agent",
+  "provider": "_BgVrUQAQABSoFL7u3fE4uRoh1nd585rFQanIXZMFt4",
+  "grant_id": "019a7a3e-4000-7000-8000-000000000001",
+  "grant_revision": 3,
+  "card_revision": 5,
+  "issued_at": "2026-11-12T14:05:00Z",
+  "modes": [
+    {"mode": 2, "formats": ["openai-chat-completions"], "providers": ["openrouter"]},
+    {"mode": 3, "own_device": "yes", "sandbox": {"image": "ghcr.io/example/research-tools:latest"}}
+  ],
+  "default_mode": 1,
+  "caps": {"spend_usd": "2.00"},
+  "limits": {"max_inline_text_bytes": 65536, "max_result_inline_bytes": 131072},
+  "behaviour": {"progress": "state-only"},
+  "isolation": "per_requester",
+  "skills": {"summarise": {"runs_in": ["shell"]}, "pdf-report": {}}
+}

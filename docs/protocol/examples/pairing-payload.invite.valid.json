@@ -1,0 +1,16 @@
+{
+  "v": 3,
+  "type": "batonly-pair",
+  "versions": [
+    1
+  ],
+  "relay": "wss://relay.batonly.ai/v1/ws",
+  "device_id": "_BgVrUQAQABSoFL7u3fE4uRoh1nd585rFQanIXZMFt4",
+  "enc_pk": "dqQ5It1NQE-3Cn8BWWfa8OLYs6W2GFxecgRvj3WeZVc",
+  "secret": "vyZWNGbWkn-kScEMscg6Nwg3FcYX55c5vrAgZuQKWew",
+  "expires_at": "2026-11-13T14:00:00Z",
+  "name": "Sam",
+  "features": [
+    "blob.v1"
+  ]
+}

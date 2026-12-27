@@ -1,0 +1,16 @@
+# Spike #2's shared profile (spikes/2-hermes-a2a/run.sh, phase 4): private
+# memory off, but terminal and file tools still enabled. platform_toolsets.a2a
+# had no effect on served turns.
+model:
+  provider: custom
+  default: fake-model
+  model: fake-model
+  base_url: http://127.0.0.1:18102/v1
+  api_key: "fake-key-not-real"
+platform_toolsets:
+  a2a: [terminal, file]
+agent:
+  disabled_toolsets: [browser, browser-use, browser-cdp, computer_use, web, delegation, code_execution]
+memory:
+  memory_enabled: false
+  user_profile_enabled: false

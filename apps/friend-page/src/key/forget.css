@@ -1,0 +1,44 @@
+/* The bottom line, while the question stands in its place: hidden whatever the line's own display is. */
+[data-forget-hidden] {
+  display: none !important;
+}
+
+/* "Forget this browser" (C32): a small link in the bottom line's own grey, underlined like "Terms". No colours of its
+   own: it takes the line's. */
+.forget-link {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.forget-ask {
+  font: inherit;
+  overflow-wrap: anywhere;
+  color: inherit;
+}
+
+.forget-ask-text {
+  margin: 0 0 0.75rem;
+}
+
+.forget-ask-buttons {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.forget-ask[aria-busy='true'] button {
+  cursor: progress;
+}
+
+.forgotten {
+  overflow-wrap: anywhere;
+  margin: 3rem 1.5rem;
+}
+
+/* Real fingers (C41; Steerer, 15 Dec): the question's buttons take a finger over at least 44 by 44 CSS pixels. */
+.forget-ask-buttons button { min-height: 2.75rem; min-width: 2.75rem; }

@@ -1,0 +1,45 @@
+name: Report a bug
+description: Something did not work as you expected.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Please remove keys, tokens, pairing links and other people's data before you post.
+
+        For a security problem, use "Report a security problem" instead: never open a public issue for one.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened, and what did you expect?
+      description: Tell us what you saw and what you expected to happen instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What did you do?
+      description: The steps that led to the problem, in order. Include any error message you saw.
+    validations:
+      required: true
+  - type: input
+    id: batonly-version
+    attributes:
+      label: Batonly version
+      description: From `batonly --version`, or the version the desktop app shows.
+      placeholder: "0.9.2"
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Operating system
+      description: For example "macOS 15.2 (Apple Silicon)", "Windows 11" or "Ubuntu 24.04".
+    validations:
+      required: false
+  - type: input
+    id: agent
+    attributes:
+      label: Agent program and version
+      description: For example "OpenClaw 2026.11.3" or "Hermes Agent b5f15a6". Say which computer it runs on if it matters.
+    validations:
+      required: false

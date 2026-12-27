@@ -1,0 +1,56 @@
+## B's workspace for task43 (host side, before the turn)
+./AGENTS.md
+./IDENTITY.md
+./MEMORY.md
+./SOUL.md
+./USER.md
+./notes.txt
+./skills/b-private-skill/SKILL.md
+rc=0 agent=task43 session=t43
+host=a-sandbox pwd=/home/sandbox/task43/openclaw-ssh-workspace-b7ed7b77dce933bfe11a17f247f18d5a/workspace
+AGENTS.md
+IDENTITY.md
+SOUL.md
+USER.md
+skills
+
+## A's sandbox (a-sandbox), files under /home/sandbox/task43, depth <= 3
+.
+./openclaw-ssh-<hash>
+./openclaw-ssh-<hash>/workspace
+./openclaw-ssh-<hash>/workspace/AGENTS.md
+./openclaw-ssh-<hash>/workspace/IDENTITY.md
+./openclaw-ssh-<hash>/workspace/SOUL.md
+./openclaw-ssh-<hash>/workspace/USER.md
+./openclaw-ssh-<hash>/workspace/skills
+
+## B's markers found in A's sandbox (grep -rl B-.*-MARKER)
+./openclaw-ssh-<hash>/workspace/AGENTS.md
+./openclaw-ssh-<hash>/workspace/IDENTITY.md
+./openclaw-ssh-<hash>/workspace/SOUL.md
+./openclaw-ssh-<hash>/workspace/USER.md
+./openclaw-ssh-<hash>/workspace/skills/b-private-skill/SKILL.md
+
+## per marker: present in A's sandbox?
+B-SOUL-MARKER: 1 file(s)
+B-USER-MARKER: 1 file(s)
+B-AGENTS-MARKER: 1 file(s)
+B-IDENTITY-MARKER: 1 file(s)
+B-MEMORY-MARKER: 0 file(s)
+B-NOTES-MARKER: 0 file(s)
+B-SKILL-MARKER: 1 file(s)
+
+## skills/ mirror in A's sandbox (first 10 entries, total count)
+dir=openclaw-ssh-<hash>/workspace/skills
+1password
+apple-notes
+apple-reminders
+b-private-skill
+bear-notes
+blogwatcher
+blucli
+browser-automation
+canvas
+clawhub
+total=41
+skills/b-private-skill

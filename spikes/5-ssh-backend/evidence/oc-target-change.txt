@@ -1,0 +1,20 @@
+rc=0 agent=shared session=g-tc-1794453108
+turn=1 host=a-sandbox
+Updated agents.entries.shared.sandbox.ssh.target. Change will apply without restarting the gateway.
+rc=0 agent=shared session=g-tc-1794453108
+turn=2 host=a-sandbox-2
+
+## gateway log after the target change (reload lines)
+2026-11-11T22:13:24.001-05:00 [gateway] config.patch write actor=cli device=unknown-device ip=unknown-ip conn=4269eb9d-d422-4c6d-9ce5-1ed41617445f changedPaths=agents.entries.shared.sandbox.ssh.target restartReason=config.patch
+2026-11-11T22:13:25.306-05:00 [reload] config hot reload applied (agents.entries.shared.sandbox.ssh.target)
+2026-11-11T22:13:28.951-05:00 [ws] ⇄ res ✓ config.patch 5036ms bytes=4046 conn=4269eb9d…445f id=2:0135f072-1…2c30
+
+## both turns ran in the same session (from openclaw agent --json)
+turn 1 sessionKey = agent:shared:explicit:g-tc-1794453108 sandboxed = True
+turn 2 sessionKey = agent:shared:explicit:g-tc-1794453108 sandboxed = True
+
+## same gateway process? pid before=27907 after=27907 -> same
+
+## session dirs on each sandbox (seeded per target)
+batonly-spike5-sshd: openclaw-ssh-workspace-<hash> openclaw-ssh-workspace-<hash> openclaw-ssh-workspace-<hash> 
+batonly-spike5-sshd-2: openclaw-ssh-workspace-<hash> openclaw-ssh-workspace-<hash> 

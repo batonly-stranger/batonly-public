@@ -1,0 +1,26 @@
+# This crate's clippy settings. Clippy reads the nearest clippy.toml only,
+# so the workspace file's settings are repeated here.
+
+# Product names that clippy's doc_markdown lint would otherwise ask to backtick.
+doc-valid-idents = ["OpenClaw", "OpenRouter", "OpenAI", ".."]
+
+# A connector store opened beside a running connector goes through
+# `sqlite_open` (#1337): there, an open whose first read can't open the
+# `-wal` or `-shm` file is tried again for a moment. A direct open is allowed
+# only with `#[allow(clippy::disallowed_methods)]` and the reason beside it.
+#
+# The list is every function of rusqlite 0.42's `Connection` that opens a
+# file by its path: `open`, `open_with_flags` and `open_with_flags_and_vfs`.
+# Left out on purpose:
+# - the in-memory forms (`open_in_memory`, `open_in_memory_with_flags`,
+#   `open_in_memory_with_flags_and_vfs`): they open no file, so they have no
+#   `-wal` or `-shm`;
+# - `from_handle` and `from_handle_owned`: they are `unsafe`, which this
+#   workspace forbids (`unsafe_code = "forbid"`).
+# SQL that opens a file (`ATTACH`, `VACUUM INTO`) is not a method, so no lint
+# can see it; the connector uses neither.
+disallowed-methods = [
+    { path = "rusqlite::Connection::open", reason = "open the connector's stores through crate::sqlite_open (#1337); for another program's file, allow it here with the reason" },
+    { path = "rusqlite::Connection::open_with_flags", reason = "open the connector's stores through crate::sqlite_open (#1337); for another program's file, allow it here with the reason" },
+    { path = "rusqlite::Connection::open_with_flags_and_vfs", reason = "open the connector's stores through crate::sqlite_open (#1337); for another program's file, allow it here with the reason" },
+]

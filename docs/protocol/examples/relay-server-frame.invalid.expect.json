@@ -1,0 +1,20 @@
+{
+  "description": "Relay-to-client frame rules (relay.md#deliver-relay-to-client). Every listed error must occur, and no other.",
+  "errors": [
+    {
+      "path": "",
+      "keyword": "oneOf",
+      "why": "a mailbox item is an envelope or a notice, never both"
+    },
+    {
+      "path": "/cursor",
+      "keyword": "minimum",
+      "why": "cursors are positive integers"
+    },
+    {
+      "path": "/notice/type",
+      "keyword": "const",
+      "why": "expired is the only notice type in v1"
+    }
+  ]
+}

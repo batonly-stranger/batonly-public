@@ -1,0 +1,10 @@
+# mount  host=darwin-arm64  msb=msb 0.7.14  date=2026-11-11T18:33:32Z
+read host file in guest:   hello-from-host
+guest write seen on host:  from-guest  owner=<user>:staff
+parent of mount visible?:  bin dev etc home lib media mnt opt proc root run sbin srv sys tmp usr var work 
+host home visible?:        ls: /Users/<user>: No such file or directory
+host symlink to /etc/hosts read in guest: 127.0.0.1	localhost mnt ::1	localhost ip6-localhost ip6-loop
+guest symlink on host -> /etc/shadow (host resolves against host FS: risk if A's app follows links)
+256 MiB write via mount: 136 ms (1868 MiB/s), read: 143 ms (1777 MiB/s)
+2000 small files: mount 927 ms vs guest rootfs 67 ms
+host-native 256 MiB write for comparison: 160 ms

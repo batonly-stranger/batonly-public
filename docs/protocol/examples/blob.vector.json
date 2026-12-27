@@ -1,0 +1,56 @@
+{
+  "description": "Blob encryption (envelope.md#large-payloads-and-blobs). TEST KEY ONLY: one key and nonce prefix for every case, which a real sender never does. nonce_i = prefix || be32(i) || final_i; aad = header.",
+  "key": "0B9pqVkjDG5FNp0F9GwkSpi3Z4LIU69t_vNV9aRcv6o",
+  "nonce_prefix": "q6uGzpkGSiPBBjVqQ64-cgBsYw",
+  "cases": [
+    {
+      "name": "empty",
+      "plaintext_utf8": "",
+      "ciphertext": "QlRZQgGrq4bOmQZKI8EGNWpDrj5yAGxjPpgbDK8YyVN9btt3_nbcjA",
+      "ref": {
+        "id": "019a7a3e-6000-7000-8000-0000000000b1",
+        "size": 0,
+        "sha256": "47DEQpj8HBSa-_TImW-5JCeuQeRkm5NMpJWZG3hSuFU",
+        "key": "0B9pqVkjDG5FNp0F9GwkSpi3Z4LIU69t_vNV9aRcv6o",
+        "alg": "chunked-xchacha20poly1305-v1",
+        "chunk": 65536,
+        "expires_at": "2026-11-19T14:02:00Z"
+      }
+    },
+    {
+      "name": "short",
+      "plaintext_utf8": "Q3 revenue: 1.2M. Summarise the attached notes.",
+      "ciphertext": "QlRZQgGrq4bOmQZKI8EGNWpDrj5yAGxjdPATIJ8nIxPe2YYgglMk5-IQ3Qb6gLUmh4ej-HG001vhwwbzOrSvulRiMJjbcYQ4sj9WgmJld5XSS0rUQJlV",
+      "ref": {
+        "id": "019a7a3e-6000-7000-8000-0000000000b1",
+        "size": 47,
+        "sha256": "WaWRi4TeSAfNNg5NSNEaV8w1Yvkj-P_iSO8ehP0889g",
+        "key": "0B9pqVkjDG5FNp0F9GwkSpi3Z4LIU69t_vNV9aRcv6o",
+        "alg": "chunked-xchacha20poly1305-v1",
+        "chunk": 65536,
+        "expires_at": "2026-11-19T14:02:00Z"
+      }
+    },
+    {
+      "name": "two chunks",
+      "plaintext_length": 65546,
+      "plaintext_rule": "byte i is i mod 251",
+      "ciphertext_length": 65602,
+      "ciphertext_sha256": "JMVKSp3jLs3U2063NnrXimXTcBkWP9s2iHW0oayC314",
+      "header": "QlRZQgGrq4bOmQZKI8EGNWpDrj5yAGxj",
+      "chunk_tags": [
+        "zGUGNG7yydL4z8P1Nhrsfg",
+        "yLdNM6Wd1iCjGyJtSjdKvQ"
+      ],
+      "ref": {
+        "id": "019a7a3e-6000-7000-8000-0000000000b1",
+        "size": 65546,
+        "sha256": "phucIGtPrByqLKwhuHPyUCckqqpeGt9ojcMqrcctgoY",
+        "key": "0B9pqVkjDG5FNp0F9GwkSpi3Z4LIU69t_vNV9aRcv6o",
+        "alg": "chunked-xchacha20poly1305-v1",
+        "chunk": 65536,
+        "expires_at": "2026-11-19T14:02:00Z"
+      }
+    }
+  ]
+}

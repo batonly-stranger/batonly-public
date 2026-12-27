@@ -1,0 +1,68 @@
+[package]
+name = "batonly-relay"
+description = "Batonly relay: end-to-end encrypted mailbox with store-and-forward delivery"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+# Business Source License 1.1 (see LICENSE in this folder); its Change License
+# is AGPL-3.0-only, four years after each version is first published.
+license = "BUSL-1.1"
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "batonly-relay"
+path = "src/main.rs"
+
+[features]
+default = ["tls"]
+# Serve wss:// directly with rustls. Without it the relay serves plain ws://,
+# which it allows only on loopback or behind a TLS-terminating proxy.
+tls = ["dep:tokio-rustls"]
+
+[dependencies]
+async-trait.workspace = true
+axum.workspace = true
+batonly-core.workspace = true
+batonly-relay-client.workspace = true
+bytes.workspace = true
+clap = { workspace = true, features = ["env"] }
+ed25519-dalek.workspace = true
+futures-util.workspace = true
+getrandom.workspace = true
+hmac.workspace = true
+http.workspace = true
+http-body-util.workspace = true
+hyper.workspace = true
+hyper-rustls.workspace = true
+hyper-util.workspace = true
+rusqlite.workspace = true
+# Server-side TLS needs it under `tls`; the S3 blob store (#12) always does.
+rustls.workspace = true
+serde.workspace = true
+serde_json = { workspace = true, features = ["raw_value"] }
+sha2.workspace = true
+subtle.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tokio-rustls = { workspace = true, optional = true }
+toml.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+# Only to tell an oversized stream frame (close 1009) from other read errors;
+# the same version axum's WebSocket uses.
+tungstenite.workspace = true
+zeroize.workspace = true
+
+[dev-dependencies]
+rcgen.workspace = true
+tempfile.workspace = true
+tokio = { workspace = true, features = ["test-util"] }
+tokio-tungstenite.workspace = true
+
+[lints]
+workspace = true

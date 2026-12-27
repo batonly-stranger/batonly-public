@@ -1,0 +1,26 @@
+{
+  "description": "tunnel.offer body rules (mode3.md#22-tunnel-payload-types, envelope.md#inner-payload). Every listed error must occur, and no other.",
+  "errors": [
+    {
+      "path": "/body",
+      "keyword": "additionalProperties",
+      "why": "the tunnel.* field sets are closed: nothing A sends may become a user name, command or path on B"
+    },
+    {
+      "path": "/body",
+      "keyword": "required",
+      "property": "expires_at",
+      "why": "an offer names the sandbox's hard end"
+    },
+    {
+      "path": "/body/host_key",
+      "keyword": "pattern",
+      "why": "the host key is a raw 32-byte Ed25519 public key"
+    },
+    {
+      "path": "/body/tunnel_id",
+      "keyword": "pattern",
+      "why": "tunnel IDs are UUIDv7"
+    }
+  ]
+}

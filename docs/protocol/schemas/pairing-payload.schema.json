@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://batonly.ai/schemas/v1/pairing-payload.schema.json",
+  "title": "Batonly pairing payload: handshake 2 (six words) or handshake 3 (invite link)",
+  "description": "Encoded as base64url(JSON) in the fragment of https://batonly.ai/pair#<payload> (pairing.md; invite.md for v 3). Unsigned: trusted because it arrives out of band. The same members for both versions; v says which handshake the link is for, and a device checks it before anything else.",
+  "type": "object",
+  "required": ["v", "type", "versions", "relay", "device_id", "enc_pk", "secret", "expires_at"],
+  "properties": {
+    "v": {"description": "pairing handshake version (pairing.md#handshake-versions): 2 for the six-word pairing, 3 for an invite link (invite.md); not a wire version", "enum": [2, 3]},
+    "type": {"const": "batonly-pair"},
+    "versions": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "integer", "minimum": 1}, "contains": {"const": 1}},
+    "relay": {"description": "wss:// URL with an ASCII host; ws:// only for a loopback host (tests)", "type": "string", "pattern": "^(wss://[!-.0-~]+|ws://(127\\.0\\.0\\.1|\\[::1\\]|localhost)(:[0-9]{1,5})?)(/[!-~]*)?$", "maxLength": 256},
+    "device_id": {"$ref": "common.schema.json#/$defs/device_id"},
+    "enc_pk": {"$ref": "common.schema.json#/$defs/key32"},
+    "secret": {"$ref": "common.schema.json#/$defs/key32"},
+    "expires_at": {"$ref": "common.schema.json#/$defs/timestamp"},
+    "name": {"type": "string", "minLength": 1, "maxLength": 64},
+    "features": {"type": "array", "items": {"type": "string", "pattern": "^[a-z0-9]+([.-][a-z0-9]+)*$"}}
+  }
+}

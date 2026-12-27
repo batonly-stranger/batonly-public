@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://batonly.ai/schemas/v1/envelope.schema.json",
+  "title": "Batonly v1 envelope (outer)",
+  "description": "See envelope.md. The header is what the relay sees; everything else is in ct.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["h", "ct", "sig"],
+  "properties": {
+    "h": {"$ref": "#/$defs/header"},
+    "ct": {
+      "description": "base64url ciphertext with the 16-byte tag; decoded at most 262144 bytes, at least 272 (256-byte bucket + tag)",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]+$",
+      "minLength": 363,
+      "maxLength": 349526
+    },
+    "sig": {"$ref": "common.schema.json#/$defs/ed25519_sig"}
+  },
+  "$defs": {
+    "header": {
+      "description": "Closed in v1: everything in the header is visible to the relay, so new fields need a new wire version",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["v", "id", "from", "to", "ts", "ttl", "alg", "rkid", "epk", "nonce"],
+      "properties": {
+        "v": {"$ref": "common.schema.json#/$defs/version"},
+        "id": {"$ref": "common.schema.json#/$defs/uuidv7"},
+        "from": {"$ref": "common.schema.json#/$defs/device_id"},
+        "to": {"$ref": "common.schema.json#/$defs/device_id"},
+        "ts": {"type": "integer", "minimum": 1700000000000, "maximum": 9007199254740991},
+        "ttl": {"type": "integer", "minimum": 60, "maximum": 2592000},
+        "alg": {"const": "x25519-blake2b-xchacha20poly1305"},
+        "rkid": {"$ref": "common.schema.json#/$defs/key_id"},
+        "epk": {"$ref": "common.schema.json#/$defs/key32"},
+        "nonce": {"type": "string", "pattern": "^[A-Za-z0-9_-]{32}$"}
+      }
+    }
+  }
+}

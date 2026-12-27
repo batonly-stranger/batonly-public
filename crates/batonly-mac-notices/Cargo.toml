@@ -1,0 +1,31 @@
+[package]
+name = "batonly-mac-notices"
+description = "macOS: the desktop app's notice for a waiting card through the system's newer notification centre (UNUserNotificationCenter), which can remove a delivered notice and reports a click from Notification Center (C71, #1534). Empty on other systems"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+# All already in the tree through Tauri (wry, tao, muda), at the same
+# versions, so nothing more is downloaded or built twice.
+[target.'cfg(target_os = "macos")'.dependencies]
+block2 = "0.6"
+objc2 = "0.6"
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSArray", "NSBundle", "NSError", "NSString"] }
+objc2-user-notifications = { version = "0.3", default-features = false, features = ["std", "block2", "bitflags", "UNNotification", "UNNotificationContent", "UNNotificationRequest", "UNNotificationResponse", "UNNotificationTrigger", "UNUserNotificationCenter"] }
+
+# Not the workspace's lints: the workspace forbids `unsafe_code`, which no
+# crate can allow again. Here it is denied, and allowed only on three items
+# of src/macos.rs, each with its SAFETY note (as batonly-sharing-icon): the
+# delegate class, the read of the framework's default-action constant, and
+# the delegate's `init`.
+[lints.rust]
+unsafe_code = "deny"
+missing_docs = "deny"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+undocumented_unsafe_blocks = "deny"

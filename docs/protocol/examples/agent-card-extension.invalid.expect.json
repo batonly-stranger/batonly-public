@@ -1,0 +1,71 @@
+{
+  "description": "Compute extension params rules (agent-card.md#the-batonly-compute-extension). Every listed error must occur, and no other.",
+  "errors": [
+    {
+      "path": "",
+      "keyword": "required",
+      "property": "conversation_epoch",
+      "why": "a per_requester card that offers Mode 1 or 2 says its epoch"
+    },
+    {
+      "path": "",
+      "keyword": "required",
+      "property": "retention",
+      "why": "a per_requester card that offers Mode 1 or 2 says its retention"
+    },
+    {
+      "path": "/agent_id",
+      "keyword": "pattern",
+      "why": "agent IDs are slugs"
+    },
+    {
+      "path": "/limits/max_inline_text_bytes",
+      "keyword": "maximum",
+      "why": "inline text is capped at 32 KiB"
+    },
+    {
+      "path": "/modes",
+      "keyword": "contains",
+      "why": "default_mode (1) is not one of modes[].mode"
+    },
+    {
+      "path": "/modes/0",
+      "keyword": "required",
+      "property": "models",
+      "why": "a mode 2 entry lists the models it calls"
+    },
+    {
+      "path": "/modes/1/own_device",
+      "keyword": "type",
+      "why": "own_device is a boolean; anything else is not a mark"
+    },
+    {
+      "path": "/modes/1/sandbox/image",
+      "keyword": "pattern",
+      "why": "a sandbox image must be pinned by digest"
+    },
+    {
+      "path": "/modes/1/sandbox",
+      "keyword": "required",
+      "property": "size_mib",
+      "why": "a sandbox names the image's uncompressed size"
+    },
+    {
+      "path": "/modes/1/sandbox",
+      "keyword": "required",
+      "property": "platforms",
+      "why": "a sandbox names the platforms its image runs on"
+    },
+    {
+      "path": "/skills/pdf-report",
+      "keyword": "required",
+      "property": "runs_in",
+      "why": "a per-skill entry says where the skill runs"
+    },
+    {
+      "path": "/skills/summarise/runs_in/0",
+      "keyword": "enum",
+      "why": "a skill runs in chat (Modes 1 and 2) or mode3"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "sessionKey": "agent:shared:a2a:default:direct:bt-p1:nope",
+  "messages": [],
+  "hasMore": false,
+  "totalMessages": 0,
+  "pendingInputs": {
+    "items": [],
+    "total": 0
+  },
+  "defaults": {
+    "modelProvider": "fake",
+    "model": "fake-model",
+    "contextTokens": null,
+    "agentRuntime": {
+      "id": "auto",
+      "cloudPlacementSupported": false,
+      "devicePlacementSupported": false,
+      "source": "implicit"
+    },
+    "communication": {
+      "send": "always",
+      "receive": "always"
+    },
+    "modelSelectionTarget": "session"
+  },
+  "sessionInfo": {
+    "key": "agent:shared:a2a:default:direct:bt-p1:nope",
+    "sessionModelRevision": "PAMqRKL_G7h7DNpaPuSMZRE2Zpj0yJ5aMOyrZhaMw14",
+    "effectiveCommunication": {
+      "send": "always",
+      "receive": "always"
+    },
+    "permissionModePending": false,
+    "kind": "direct",
+    "classification": "direct",
+    "agentId": "shared",
+    "accountId": "default",
+    "peerKind": "direct",
+    "isMain": false,
+    "isDock": false,
+    "isBackground": false,
+    "updatedAt": null,
+    "archived": false,
+    "pinned": false,
+    "sidebarRoot": false,
+    "unread": false,
+    "effectiveFastMode": false,
+    "effectiveFastModeSource": "default",
+    "fastAutoOnSeconds": 60,
+    "effectiveResponseUsage": "off",
+    "effectiveQueueMode": "steer",
+    "modelProvider": "fake",
+    "model": "fake-model",
+    "modelOverrideSource": null,
+    "runtimeSelectionLocked": false,
+    "agentRuntime": {
+      "id": "auto",
+      "cloudPlacementSupported": false,
+      "devicePlacementSupported": false,
+      "source": "implicit"
+    },
+    "snapshotAt": 1794516293846,
+    "totalTokensFresh": false,
+    "hasActiveRun": false,
+    "activeRunIds": [],
+    "activeLeafEntryId": null
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "description": "A first pass carries the words for each gap, not a sentence (card.md § Passing a card). Every listed error must occur, and no other.",
+  "errors": [
+    {
+      "path": "/body/task/card",
+      "keyword": "additionalProperties",
+      "why": "a sentence is the owner's, kept on the owner's computer; the page sends only the words for the gaps"
+    },
+    {
+      "path": "/body/task/card/gaps",
+      "keyword": "minItems",
+      "why": "every sentence has at least one gap, so a first pass sends at least one word"
+    },
+    {
+      "path": "/body/task/card",
+      "keyword": "oneOf",
+      "why": "a first pass names the card_revision it was typed against, so words never land in a changed sentence"
+    }
+  ]
+}

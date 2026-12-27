@@ -1,0 +1,21 @@
+{
+  "description": "A per_requester card's epoch and retention (instances.md § 6.1). Every listed error must occur, and no other.",
+  "errors": [
+    {
+      "path": "/conversation_epoch",
+      "keyword": "pattern",
+      "why": "the epoch is exactly 12 lowercase hex digits"
+    },
+    {
+      "path": "/retention",
+      "keyword": "required",
+      "property": "after_expiry_days",
+      "why": "retention states both periods"
+    },
+    {
+      "path": "/retention/after_revoke_days",
+      "keyword": "maximum",
+      "why": "B's retention settings are 0 to 365 days"
+    }
+  ]
+}

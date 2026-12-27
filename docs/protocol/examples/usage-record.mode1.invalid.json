@@ -1,0 +1,37 @@
+{
+  "v": 1,
+  "record_id": "019a7a3e-7000-7000-8000-0000000000d2",
+  "provider": "_BgVrUQAQABSoFL7u3fE4uRoh1nd585rFQanIXZMFt4",
+  "requester": "ORzrGjr8HgyE59W8BZKqsK4e62nHDagZVoualL-iw9k",
+  "grant_id": "019a7a3e-4000-7000-8000-000000000001",
+  "task_id": "tsk_9a1b2c",
+  "context_id": "019a7a3e-5c00-7000-8000-0000000000c1",
+  "attempt": 1,
+  "mode": 1,
+  "payer": "requester",
+  "seq": 3,
+  "final": true,
+  "started_at": "2026-11-12T15:00:00Z",
+  "as_of": "2026-11-12T15:04:10Z",
+  "wall_clock_s": 250,
+  "turns": 12,
+  "model": {
+    "requests": 12,
+    "input_tokens": 40210,
+    "output_tokens": 3120,
+    "cost_usd": "0.0079",
+    "cost_source": "provider_reported"
+  },
+  "caps": {
+    "spend_usd": "0.01",
+    "wall_clock_s": 3600,
+    "turns": 200
+  },
+  "cap_hit": "cap_spend",
+  "signatures": [
+    {
+      "protected": "eyJhbGciOiJFZERTQSIsImJ0eSI6InVzYWdlLXJlY29yZCIsImtpZCI6Il9CZ1ZyVVFBUUFCU29GTDd1M2ZFNHVSb2gxbmQ1ODVyRlFhbklYWk1GdDQiLCJ0eXAiOiJKT1NFIn0",
+      "signature": "hDLpOCS8SmgtLRDJbVjYxjcZqwo-oDIcXKz6gGZbvDNf_2S8Qzo6oy2selmXhjR_KjGPj7xW4XmyaN_DEnWTCA"
+    }
+  ]
+}

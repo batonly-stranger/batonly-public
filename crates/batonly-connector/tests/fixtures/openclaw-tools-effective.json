@@ -1,0 +1,737 @@
+{
+  "agentId": "shared",
+  "profile": "full",
+  "groups": [],
+  "toolAccess": {
+    "checked": "live-session",
+    "profiles": [],
+    "tools": [
+      {
+        "id": "ls",
+        "status": "excluded",
+        "reasons": [
+          {
+            "kind": "deny",
+            "label": "Denied by agents.entries.shared.tools.deny",
+            "source": "agents.entries.shared.tools.deny"
+          }
+        ]
+      },
+      {
+        "id": "read",
+        "status": "excluded",
+        "reasons": [
+          {
+            "kind": "deny",
+            "label": "Denied by agents.entries.shared.tools.deny",
+            "source": "agents.entries.shared.tools.deny"
+          }
+        ]
+      },
+      {
+        "id": "write",
+        "status": "excluded",
+        "reasons": [
+          {
+            "kind": "deny",
+            "label": "Denied by agents.entries.shared.tools.deny",
+            "source": "agents.entries.shared.tools.deny"
+          }
+        ]
+      },
+      {
+        "id": "edit",
+        "status": "excluded",
+        "reasons": [
+          {
+            "kind": "deny",
+            "label": "Denied by agents.entries.shared.tools.deny",
+            "source": "agents.entries.shared.tools.deny"
+          }
+        ]
+      },
+      {
+        "id": "apply_patch",
+        "status": "excluded",
+        "reasons": [
+          {
+            "kind": "deny",
+            "label": "Denied by agents.entries.shared.tools.deny",
+            "source": "agents.entries.shared.tools.deny"
+          }
+        ]
+      },
+      {
+        "id": "exec",
+        "status": "excluded",
+        "reasons": [
+          {
+            "kind": "deny",
+            "label": "Denied by agents.entries.shared.tools.deny",
+            "source": "agents.entries.shared.tools.deny"
+          }
+        ]
+      },
+      {
+        "id": "process",
+        "status": "excluded",
+        "reasons": [
+          {
+            "kind": "deny",
+            "label": "Denied by agents.entries.shared.tools.deny",
+            "source": "agents.entries.shared.tools.deny"
+          }
+        ]
+      },
+      {
+        "id": "code_execution",
+        "status": "excluded",
+        "reasons": [
+          {
+            "kind": "deny",
+            "label": "Denied by agents.entries.shared.tools.deny",
+            "source": "agents.entries.shared.tools.deny"
+          }
+        ]
+      },
+      {
+        "id": "secrets",
+        "status": "excluded",
+        "reasons": [
+          {
+            "kind": "deny",
+            "label": "Denied by agents.entries.shared.tools.deny",
+            "source": "agents.entries.shared.tools.deny"
+          }
+        ]
+      },
+      {
+        "id": "web_search",
+        "status": "excluded",
+        "reasons": [
+          {
+            "kind": "deny",
+            "label": "Denied by agents.entries.shared.tools.deny",
+            "source": "agents.entries.shared.tools.deny"
+          }
+        ]
+      },
+      {
+        "id": "web_fetch",
+        "status": "excluded",
+        "reasons": [
+          {
+            "kind": "deny",
+            "label": "Denied by agents.entries.shared.tools.deny",
+            "source": "agents.entries.shared.tools.deny"
+          }
+        ]
+      },
+      {
+        "id": "x_search",
+        "status": "excluded",
+        "reasons": [
+          {
+            "kind": "deny",
+            "label": "Denied by agents.entries.shared.tools.deny",
+            "source": "agents.entries.shared.tools.deny"
+          }
+        ]
+      },
+      {
+        "id": "memory_search",
+        "status": "excluded",
+        "reasons": [
+          {
+            "kind": "deny",
+            "label": "Denied by agents.entries.shared.tools.deny",
+            "source": "agents.entries.shared.tools.deny"
+          }
+        ]
+      },
+      {
+        "id": "memory_get",
+        "status": "excluded",
+        "reasons": [
+          {
+            "kind": "deny",
+            "label": "Denied by agents.entries.shared.tools.deny",
+            "source": "agents.entries.shared.tools.deny"
+          }
+        ]
+      },
+      {
+        "id": "presence",
+        "status": "excluded",
+        "reasons": [
+          {
+            "kind": "deny",
+            "label": "Denied by agents.entries.shared.tools.deny",
+            "source": "agents.entries.shared.tools.deny"
+          }
+        ]
+      },
+      {
+        "id": "sessions",
+        "status": "excluded",
+        "reasons": [
+          {
+            "kind": "deny",
+            "label": "Denied by agents.entries.shared.tools.deny",
+            "source": "agents.entries.shared.tools.deny"
+          }
+        ]
+      },
+      {
+        "id": "sessions_list",
+        "status": "excluded",
+        "reasons": [
+          {
+            "kind": "deny",
+            "label": "Denied by agents.entries.shared.tools.deny",
+            "source": "agents.entries.shared.tools.deny"
+          }
+        ]
+      },
+      {
+        "id": "sessions_history",
+        "status": "excluded",
+        "reasons": [
+          {
+            "kind": "deny",
+            "label": "Denied by agents.entries.shared.tools.deny",
+            "source": "agents.entries.shared.tools.deny"
+          }
+        ]
+      },
+      {
+        "id": "sessions_search",
+        "status": "excluded",
+        "reasons": [
+          {
+            "kind": "deny",
+            "label": "Denied by agents.entries.shared.tools.deny",
+            "source": "agents.entries.shared.tools.deny"
+          }
+        ]
+      },
+      {
+        "id": "conversations_list",
+        "status": "excluded",
+        "reasons": [
+          {
+            "kind": "deny",
+            "label": "Denied by agents.entries.shared.tools.deny",
+            "source": "agents.entries.shared.tools.deny"
+          }
+        ]
+      },
+      {
+        "id": "conversations_send",
+        "status": "excluded",
+        "reasons": [
+          {
+            "kind": "deny",
+            "label": "Denied by agents.entries.shared.tools.deny",
+            "source": "agents.entries.shared.tools.deny"
+          }
+        ]
+      },
+      {
+        "id": "conversations_turn",
+        "status": "excluded",
+        "reasons": [
+          {
+            "kind": "deny",
+            "label": "Denied by agents.entries.shared.tools.deny",
+            "source": "agents.entries.shared.tools.deny"
+          }
+        ]
+      },
+      {
+        "id": "sessions_send",
+        "status": "excluded",
+        "reasons": [
+          {
+            "kind": "deny",
+            "label": "Denied by agents.entries.shared.tools.deny",
+            "source": "agents.entries.shared.tools.deny"
+          }
+        ]
+      },
+      {
+        "id": "sessions_spawn",
+        "status": "excluded",
+        "reasons": [
+          {
+            "kind": "deny",
+            "label": "Denied by agents.entries.shared.tools.deny",
+            "source": "agents.entries.shared.tools.deny"
+          }
+        ]
+      },
+      {
+        "id": "github_identity_status",
+        "status": "excluded",
+        "reasons": [
+          {
+            "kind": "deny",
+            "label": "Denied by agents.entries.shared.tools.deny",
+            "source": "agents.entries.shared.tools.deny"
+          }
+        ]
+      },
+      {
+        "id": "github_publish",
+        "status": "excluded",
+        "reasons": [
+          {
+            "kind": "deny",
+            "label": "Denied by agents.entries.shared.tools.deny",
+            "source": "agents.entries.shared.tools.deny"
+          }
+        ]
+      },
+      {
+        "id": "sessions_yield",
+        "status": "excluded",
+        "reasons": [
+          {
+            "kind": "deny",
+            "label": "Denied by agents.entries.shared.tools.deny",
+            "source": "agents.entries.shared.tools.deny"
+          }
+        ]
+      },
+      {
+        "id": "subagents",
+        "status": "excluded",
+        "reasons": [
+          {
+            "kind": "deny",
+            "label": "Denied by agents.entries.shared.tools.deny",
+            "source": "agents.entries.shared.tools.deny"
+          }
+        ]
+      },
+      {
+        "id": "session_status",
+        "status": "excluded",
+        "reasons": [
+          {
+            "kind": "deny",
+            "label": "Denied by agents.entries.shared.tools.deny",
+            "source": "agents.entries.shared.tools.deny"
+          }
+        ]
+      },
+      {
+        "id": "suggest_task",
+        "status": "excluded",
+        "reasons": [
+          {
+            "kind": "deny",
+            "label": "Denied by agents.entries.shared.tools.deny",
+            "source": "agents.entries.shared.tools.deny"
+          }
+        ]
+      },
+      {
+        "id": "dismiss_task",
+        "status": "excluded",
+        "reasons": [
+          {
+            "kind": "deny",
+            "label": "Denied by agents.entries.shared.tools.deny",
+            "source": "agents.entries.shared.tools.deny"
+          }
+        ]
+      },
+      {
+        "id": "browser",
+        "status": "excluded",
+        "reasons": [
+          {
+            "kind": "deny",
+            "label": "Denied by agents.entries.shared.tools.deny",
+            "source": "agents.entries.shared.tools.deny"
+          }
+        ]
+      },
+      {
+        "id": "screen",
+        "status": "excluded",
+        "reasons": [
+          {
+            "kind": "deny",
+            "label": "Denied by agents.entries.shared.tools.deny",
+            "source": "agents.entries.shared.tools.deny"
+          }
+        ]
+      },
+      {
+        "id": "theme",
+        "status": "excluded",
+        "reasons": [
+          {
+            "kind": "deny",
+            "label": "Denied by agents.entries.shared.tools.deny",
+            "source": "agents.entries.shared.tools.deny"
+          }
+        ]
+      },
+      {
+        "id": "dashboard",
+        "status": "excluded",
+        "reasons": [
+          {
+            "kind": "deny",
+            "label": "Denied by agents.entries.shared.tools.deny",
+            "source": "agents.entries.shared.tools.deny"
+          }
+        ]
+      },
+      {
+        "id": "terminal",
+        "status": "excluded",
+        "reasons": [
+          {
+            "kind": "deny",
+            "label": "Denied by agents.entries.shared.tools.deny",
+            "source": "agents.entries.shared.tools.deny"
+          }
+        ]
+      },
+      {
+        "id": "portal",
+        "status": "excluded",
+        "reasons": [
+          {
+            "kind": "deny",
+            "label": "Denied by agents.entries.shared.tools.deny",
+            "source": "agents.entries.shared.tools.deny"
+          }
+        ]
+      },
+      {
+        "id": "canvas",
+        "status": "excluded",
+        "reasons": [
+          {
+            "kind": "deny",
+            "label": "Denied by agents.entries.shared.tools.deny",
+            "source": "agents.entries.shared.tools.deny"
+          }
+        ]
+      },
+      {
+        "id": "show_widget",
+        "status": "excluded",
+        "reasons": [
+          {
+            "kind": "deny",
+            "label": "Denied by agents.entries.shared.tools.deny",
+            "source": "agents.entries.shared.tools.deny"
+          }
+        ]
+      },
+      {
+        "id": "message",
+        "status": "excluded",
+        "reasons": [
+          {
+            "kind": "deny",
+            "label": "Denied by agents.entries.shared.tools.deny",
+            "source": "agents.entries.shared.tools.deny"
+          }
+        ]
+      },
+      {
+        "id": "heartbeat_respond",
+        "status": "excluded",
+        "reasons": [
+          {
+            "kind": "deny",
+            "label": "Denied by agents.entries.shared.tools.deny",
+            "source": "agents.entries.shared.tools.deny"
+          }
+        ]
+      },
+      {
+        "id": "automations",
+        "status": "excluded",
+        "reasons": [
+          {
+            "kind": "deny",
+            "label": "Denied by agents.entries.shared.tools.deny",
+            "source": "agents.entries.shared.tools.deny"
+          }
+        ]
+      },
+      {
+        "id": "gateway",
+        "status": "excluded",
+        "reasons": [
+          {
+            "kind": "deny",
+            "label": "Denied by agents.entries.shared.tools.deny",
+            "source": "agents.entries.shared.tools.deny"
+          }
+        ]
+      },
+      {
+        "id": "plugins",
+        "status": "excluded",
+        "reasons": [
+          {
+            "kind": "deny",
+            "label": "Denied by agents.entries.shared.tools.deny",
+            "source": "agents.entries.shared.tools.deny"
+          }
+        ]
+      },
+      {
+        "id": "openclaw",
+        "status": "excluded",
+        "reasons": [
+          {
+            "kind": "deny",
+            "label": "Denied by agents.entries.shared.tools.deny",
+            "source": "agents.entries.shared.tools.deny"
+          }
+        ]
+      },
+      {
+        "id": "nodes",
+        "status": "excluded",
+        "reasons": [
+          {
+            "kind": "deny",
+            "label": "Denied by agents.entries.shared.tools.deny",
+            "source": "agents.entries.shared.tools.deny"
+          }
+        ]
+      },
+      {
+        "id": "computer",
+        "status": "excluded",
+        "reasons": [
+          {
+            "kind": "deny",
+            "label": "Denied by agents.entries.shared.tools.deny",
+            "source": "agents.entries.shared.tools.deny"
+          }
+        ]
+      },
+      {
+        "id": "mobile_ui",
+        "status": "excluded",
+        "reasons": [
+          {
+            "kind": "deny",
+            "label": "Denied by agents.entries.shared.tools.deny",
+            "source": "agents.entries.shared.tools.deny"
+          }
+        ]
+      },
+      {
+        "id": "decision_evaluate",
+        "status": "excluded",
+        "reasons": [
+          {
+            "kind": "deny",
+            "label": "Denied by agents.entries.shared.tools.deny",
+            "source": "agents.entries.shared.tools.deny"
+          }
+        ]
+      },
+      {
+        "id": "agents_list",
+        "status": "excluded",
+        "reasons": [
+          {
+            "kind": "deny",
+            "label": "Denied by agents.entries.shared.tools.deny",
+            "source": "agents.entries.shared.tools.deny"
+          }
+        ]
+      },
+      {
+        "id": "get_goal",
+        "status": "excluded",
+        "reasons": [
+          {
+            "kind": "deny",
+            "label": "Denied by agents.entries.shared.tools.deny",
+            "source": "agents.entries.shared.tools.deny"
+          }
+        ]
+      },
+      {
+        "id": "create_goal",
+        "status": "excluded",
+        "reasons": [
+          {
+            "kind": "deny",
+            "label": "Denied by agents.entries.shared.tools.deny",
+            "source": "agents.entries.shared.tools.deny"
+          }
+        ]
+      },
+      {
+        "id": "update_goal",
+        "status": "excluded",
+        "reasons": [
+          {
+            "kind": "deny",
+            "label": "Denied by agents.entries.shared.tools.deny",
+            "source": "agents.entries.shared.tools.deny"
+          }
+        ]
+      },
+      {
+        "id": "progress_card",
+        "status": "excluded",
+        "reasons": [
+          {
+            "kind": "deny",
+            "label": "Denied by agents.entries.shared.tools.deny",
+            "source": "agents.entries.shared.tools.deny"
+          }
+        ]
+      },
+      {
+        "id": "ask_user",
+        "status": "excluded",
+        "reasons": [
+          {
+            "kind": "deny",
+            "label": "Denied by agents.entries.shared.tools.deny",
+            "source": "agents.entries.shared.tools.deny"
+          }
+        ]
+      },
+      {
+        "id": "skill_workshop",
+        "status": "excluded",
+        "reasons": [
+          {
+            "kind": "deny",
+            "label": "Denied by agents.entries.shared.tools.deny",
+            "source": "agents.entries.shared.tools.deny"
+          }
+        ]
+      },
+      {
+        "id": "skills_search",
+        "status": "excluded",
+        "reasons": [
+          {
+            "kind": "deny",
+            "label": "Denied by agents.entries.shared.tools.deny",
+            "source": "agents.entries.shared.tools.deny"
+          }
+        ]
+      },
+      {
+        "id": "skills_read",
+        "status": "excluded",
+        "reasons": [
+          {
+            "kind": "deny",
+            "label": "Denied by agents.entries.shared.tools.deny",
+            "source": "agents.entries.shared.tools.deny"
+          }
+        ]
+      },
+      {
+        "id": "view_image",
+        "status": "excluded",
+        "reasons": [
+          {
+            "kind": "deny",
+            "label": "Denied by agents.entries.shared.tools.deny",
+            "source": "agents.entries.shared.tools.deny"
+          }
+        ]
+      },
+      {
+        "id": "image_generate",
+        "status": "excluded",
+        "reasons": [
+          {
+            "kind": "deny",
+            "label": "Denied by agents.entries.shared.tools.deny",
+            "source": "agents.entries.shared.tools.deny"
+          }
+        ]
+      },
+      {
+        "id": "music_generate",
+        "status": "excluded",
+        "reasons": [
+          {
+            "kind": "deny",
+            "label": "Denied by agents.entries.shared.tools.deny",
+            "source": "agents.entries.shared.tools.deny"
+          }
+        ]
+      },
+      {
+        "id": "video_generate",
+        "status": "excluded",
+        "reasons": [
+          {
+            "kind": "deny",
+            "label": "Denied by agents.entries.shared.tools.deny",
+            "source": "agents.entries.shared.tools.deny"
+          }
+        ]
+      },
+      {
+        "id": "transcripts",
+        "status": "excluded",
+        "reasons": [
+          {
+            "kind": "deny",
+            "label": "Denied by agents.entries.shared.tools.deny",
+            "source": "agents.entries.shared.tools.deny"
+          }
+        ]
+      },
+      {
+        "id": "tts",
+        "status": "excluded",
+        "reasons": [
+          {
+            "kind": "deny",
+            "label": "Denied by agents.entries.shared.tools.deny",
+            "source": "agents.entries.shared.tools.deny"
+          }
+        ]
+      },
+      {
+        "id": "pdf",
+        "status": "excluded",
+        "reasons": [
+          {
+            "kind": "deny",
+            "label": "Denied by agents.entries.shared.tools.deny",
+            "source": "agents.entries.shared.tools.deny"
+          }
+        ]
+      },
+      {
+        "id": "agents_wait",
+        "status": "excluded",
+        "reasons": [
+          {
+            "kind": "deny",
+            "label": "Denied by agents.entries.shared.tools.deny",
+            "source": "agents.entries.shared.tools.deny"
+          }
+        ]
+      }
+    ]
+  }
+}

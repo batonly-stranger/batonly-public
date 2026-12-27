@@ -1,0 +1,20 @@
+{
+  "description": "A card that is not per_requester has no copy (instances.md § 6.1). Every listed error must occur, and no other.",
+  "errors": [
+    {
+      "path": "/isolation",
+      "keyword": "enum",
+      "why": "isolation is per_requester or shared; a receiver reads anything else as shared"
+    },
+    {
+      "path": "/conversation_epoch",
+      "keyword": "not",
+      "why": "only a per_requester card carries an epoch"
+    },
+    {
+      "path": "/retention",
+      "keyword": "not",
+      "why": "only a per_requester card carries retention"
+    }
+  ]
+}

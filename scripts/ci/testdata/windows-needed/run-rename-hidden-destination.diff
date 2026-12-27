@@ -1,0 +1,4 @@
+diff --git a/docs/a.md b/docs/foo.md b/crates/x.md
+similarity index 100%
+rename from docs/a.md b/docs/foo.md
+rename to crates/x.md

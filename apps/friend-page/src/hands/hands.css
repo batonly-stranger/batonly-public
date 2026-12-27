@@ -1,0 +1,46 @@
+/* The table of the six moments (C36). Black and white like the card (C34) and the list (C33); the hands have the
+   colour (glove/tokens.mjs). A slip of a card that came back not done is pale red (#1437); its words stay black. */
+/* The table, its Pass button and the terms line fit one phone screen (the line is seen without scrolling): the page's
+   top margin is smaller on this screen. */
+:is(main, .page-frame):has(.hands) { padding-top: .5rem; }
+.hands { color: #000; background: #fff; overflow-wrap: anywhere; } /* a long name wraps, never past the screen */
+/* "‹ All cards" is the way back, a quiet link in the page's link purple, not a boxed button (#1791; Dee, 16 Dec, on
+   Tess's real Pixel and iPhone). Its press area stays 44 by 44 px (below). The keyboard focus ring stays. */
+.hands .hands-back { color: var(--gap-purple, #5546e8); background: none; border: 0; font: inherit; padding: 0 .25rem; text-decoration: underline; text-underline-offset: .15em; cursor: pointer; display: inline-flex; align-items: center; }
+.hands .card > .back { display: none; } /* the table has its own "‹ All cards", reachable in every moment */
+.hands .hands-heading { font-size: 1.25rem; margin: .5rem 0; text-align: center; }
+/* "Done in …" of the piece: one grey line under the heading, outside the card (#1791, Dee, 16 Dec). */
+.hands .hands-took { font-size: .875rem; line-height: 1.25; color: #595959; text-align: center; margin: -.25rem 0 .5rem; }
+.hands .hands-took[hidden] { display: none; }
+.hands .hands-heading[hidden], .hands .hands-pass[hidden], .hands .hands-slip[hidden], .hands .hands-actions[hidden] { display: none; }
+.hands .hands-extra { display: flex; justify-content: center; }
+.hands .hands-extra:empty { display: none; }
+.hands .hands-card { height: 100%; overflow: auto; padding: .75rem; box-sizing: border-box; }
+.hands .hands-card .sentence { font-size: 1.125rem; }
+
+/* The Pass button, the slide's hint directly under it, and the terms line directly under the hint: centred, all on
+   the screen with the card. The hint and the line are the same small size and the same grey, readable on the page's
+   background (Sam, 15 Dec, item 606). */
+.hands .hands-pass { text-align: center; margin: .25rem 0; }
+.hands .hands-pass .pass { color: #000; background: #fff; border: 1px solid #000; font: inherit; line-height: 1.25; padding: .375rem 1rem; }
+.hands .hands-pass .slide-hint, .hands .hands-pass .terms-line { font-size: .875rem; line-height: 1.25; color: #595959; margin: .125rem 0 0; }
+.hands .hands-pass .terms-line-link { color: inherit; text-decoration: underline; }
+
+/* The line under the card; empty, it takes no room. */
+.hands .hands-line { text-align: center; margin: .5rem 0; }
+/* What a screen reader says when the moment changes (C41, announce.mjs): the words already on screen, so it is not
+   shown a second time. */
+.hands .hands-said { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.hands .hands-line:empty { margin: 0; }
+
+.hands .hands-slip { margin: .75rem 0; padding: .75rem 1rem; border: 1px solid #000; }
+.hands .hands-slip[data-tone="red"] { background: #fde8e8; }
+.hands .hands-slip p { margin: 0 0 .5rem; }
+.hands .hands-answer { width: 100%; box-sizing: border-box; color: #000; background: #fff; border: 1px solid #000; font: inherit; }
+.hands .hands-answer[aria-invalid="true"] { border-style: dotted; }
+.hands .hands-pass-back, .hands .hands-take-back, .hands .hands-pass-again, .hands .hands-start-another { color: #000; background: #fff; border: 1px solid #000; font: inherit; }
+.hands .hands-actions { text-align: center; margin: .75rem 0; }
+
+/* Real fingers (C41, #1442; Steerer, 15 Dec): every button of the table takes a finger over at least 44 by 44 CSS
+   pixels, on a phone and on a computer. The gaps stand inside the card's sentence and keep the sentence's own height. */
+.hands .hands-back, .hands .hands-take-back, .hands .hands-pass-again, .hands .hands-start-another, .hands .hands-pass-back, .hands .hands-pass .pass { min-height: 2.75rem; min-width: 2.75rem; }

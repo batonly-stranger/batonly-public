@@ -1,0 +1,125 @@
+[package]
+name = "batonly-connector"
+description = "Batonly connector: the daemon on B's machine that dials out to the relay and fronts local agents"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "batonly-connector"
+path = "src/main.rs"
+
+# Mode 3's SSH wrapper (#22, mode3.md § 7.3): the `ssh` a runtime calls, and
+# its `scp` shim when called by that name.
+[[bin]]
+name = "batonly-ssh"
+path = "src/bin/batonly-ssh.rs"
+
+[features]
+# Fault injection for crash tests (`TaskStore::crash_after_state`).
+test-util = []
+
+[dependencies]
+async-trait.workspace = true
+base64.workspace = true
+# The OS key store backend (#285): B's connector follows a data directory
+# whose secrets were moved there; it doesn't move them itself.
+batonly-core = { workspace = true, features = ["os-key-store", "sqlite"] }
+batonly-proxy.workspace = true
+batonly-relay-client.workspace = true
+bytes.workspace = true
+clap.workspace = true
+ed25519-dalek.workspace = true
+futures-util.workspace = true
+getrandom.workspace = true
+hmac.workspace = true
+http.workspace = true
+http-body-util.workspace = true
+hyper.workspace = true
+hyper-util.workspace = true
+tower-service.workspace = true
+json5.workspace = true
+rusqlite.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+subtle.workspace = true
+thiserror.workspace = true
+toml.workspace = true
+# `config.update` edits connector.toml in place, keeping B's comments and
+# layout (#387 PR H2; the same version is already in Cargo.lock).
+toml_edit = { version = "0.25", default-features = false, features = ["parse", "display"] }
+# Reply check (#846): NFKC folding of the text that is compared (already a
+# dependency of batonly-client).
+unicode-normalization = "0.1"
+# The proxy logs through `tracing`; the daemon prints it (#345).
+tracing-subscriber.workspace = true
+tokio = { workspace = true, features = ["process", "io-util", "io-std", "fs"] }
+tokio-tungstenite.workspace = true
+uuid.workspace = true
+yaml-rust2.workspace = true
+zeroize.workspace = true
+# The lookup tool (C26): the strict address parser, the computer's own
+# networks, TLS on a connection the tool opens itself, the system's roots.
+url = "2"
+if-addrs.workspace = true
+rustls.workspace = true
+rustls-native-certs.workspace = true
+tokio-rustls.workspace = true
+
+# Windows: the gateway supervisor's check that the process answering on the
+# Hermes control pipe descends from the launcher it started (#438).
+[target.'cfg(windows)'.dependencies]
+# The owner's region for friends' cards (C16, `owner_region`).
+winreg = { version = "0.56", default-features = false }
+sysinfo = { version = "0.37", default-features = false, features = ["system", "user"] }
+# Which process created the Hermes control pipe the connector talks to.
+batonly-winpipe.workspace = true
+
+# The owner's region for friends' cards (C16, `owner_region`).
+[target.'cfg(target_os = "macos")'.dependencies]
+plist = { version = "1.10", default-features = false }
+
+[target.'cfg(unix)'.dependencies]
+libc.workspace = true
+# `net`: the lookup tool's route on Linux, asked of the kernel over netlink
+# with safe calls (#1581).
+rustix = { version = "1", default-features = false, features = ["std", "process", "fs", "net"] }
+nix = { version = "0.31", default-features = false, features = ["time", "user"] }
+
+[dev-dependencies]
+# The sharing icon's rules (#1316), to check the keeper's copy of them
+# (`sharing_icon.rs`). Tests only: the connector never links the icon crate,
+# so no tray code reaches the program that holds the key.
+batonly-sharing-icon = { path = "../batonly-sharing-icon", default-features = false }
+# The relay server, in process, for end-to-end tests only. Never a normal
+# dependency: apps use batonly-relay-client (#327, scripts/check-relay-deps.sh).
+batonly-relay.workspace = true
+axum.workspace = true
+batonly-client = { workspace = true, features = ["mock-openrouter"] }
+batonly-connector = { path = ".", features = ["test-util"] }
+proptest.workspace = true
+tempfile.workspace = true
+tracing.workspace = true
+tokio = { workspace = true, features = ["rt-multi-thread", "test-util"] }
+# The lookup tool's TLS test (C26): a certificate for a test name.
+rcgen.workspace = true
+
+# The port-gate cost measurement's stand-in start-time reader (#599); tests only.
+[target.'cfg(not(windows))'.dev-dependencies]
+sysinfo = { version = "0.37", default-features = false, features = ["system"] }
+
+# Windows: the contract tests' process cleanup (tests/contract/reap_windows.rs).
+# Tests only: nothing of it is in the connector.
+[target.'cfg(windows)'.dev-dependencies]
+batonly-winjob.workspace = true
+
+[lints]
+workspace = true

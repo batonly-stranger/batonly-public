@@ -1,0 +1,10 @@
+{
+  "description": "Usage record rules for Mode 1 (usage.md \u00a7 Mode 1 caps). Every listed error must occur, and no other.",
+  "errors": [
+    {
+      "path": "/payer",
+      "keyword": "const",
+      "why": "in Mode 1 the provider (B) pays"
+    }
+  ]
+}

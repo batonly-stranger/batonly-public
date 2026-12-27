@@ -1,0 +1,22 @@
+{
+  "description": "Client-to-relay frame rules (relay.md#operations). Every listed error must occur, and no other.",
+  "errors": [
+    {
+      "path": "",
+      "keyword": "required",
+      "property": "rid",
+      "why": "every request carries a rid so the relay can answer it"
+    },
+    {
+      "path": "/env",
+      "keyword": "required",
+      "property": "sig",
+      "why": "the relay accepts only signed envelopes (push rule 1)"
+    },
+    {
+      "path": "/pair_token",
+      "keyword": "pattern",
+      "why": "a pairing token is base64url of 32 bytes"
+    }
+  ]
+}

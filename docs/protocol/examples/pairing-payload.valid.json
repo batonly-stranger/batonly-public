@@ -1,0 +1,16 @@
+{
+  "v": 2,
+  "type": "batonly-pair",
+  "versions": [
+    1
+  ],
+  "relay": "wss://relay.batonly.ai/v1/ws",
+  "device_id": "_BgVrUQAQABSoFL7u3fE4uRoh1nd585rFQanIXZMFt4",
+  "enc_pk": "dqQ5It1NQE-3Cn8BWWfa8OLYs6W2GFxecgRvj3WeZVc",
+  "secret": "x_e7Bkwg3-nU4yVjhSqkBs_JZkmWxIKXtahyp-HYBSE",
+  "expires_at": "2026-11-12T14:17:00Z",
+  "name": "Sam's MacBook",
+  "features": [
+    "blob.v1"
+  ]
+}

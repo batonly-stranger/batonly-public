@@ -1,0 +1,94 @@
+import { describe, expect, it, vi } from "vitest";
+import appSource from "../App.svelte?raw";
+import {
+  CHECK_AGAIN,
+  LINUX_LINK,
+  LOOKING,
+  LOOKING_AFTER_MS,
+  NO_AGENT_TEXT,
+  NO_AGENT_TITLE,
+  NO_CARDS,
+  OFFERS,
+  OFF_LINE,
+  PROGRAM_ORDER,
+  SHOW_WHERE,
+  TURN_ON,
+  notSetUpText,
+  notSetUpTitle,
+  readMyAgent,
+  type MyAgentReads,
+} from "./myAgent";
+import type { DetectView, FoundRuntime } from "./shareSetup";
+
+const ready = (runtime: "openclaw" | "hermes"): FoundRuntime => ({ runtime, version: "1.0", verdict: "reviewed" });
+const view = (found: FoundRuntime[], more: Partial<DetectView> = {}): DetectView => ({ found, existing: null, ...more });
+function reads(o: { running?: boolean; off?: boolean; found?: DetectView | Error }): MyAgentReads & { detect: ReturnType<typeof vi.fn> } {
+  return {
+    running: async () => o.running ?? false,
+    setUpOff: async () => o.off ?? false,
+    detect: vi.fn(async () => {
+      if (o.found instanceof Error) throw o.found;
+      return o.found ?? view([]);
+    }),
+  };
+}
+
+describe("Dee's words for My agent (C44 part 3a)", () => {
+  it("are exact", () => {
+    expect(NO_AGENT_TITLE).toBe("No agent found on this computer");
+    expect(NO_AGENT_TEXT).toBe("Batonly lends an agent you already run with OpenClaw or Hermes. Set one up, then check again.");
+    expect(CHECK_AGAIN).toBe("Check again");
+    expect(SHOW_WHERE).toBe("Show Batonly where it is");
+    expect(notSetUpTitle("openclaw")).toBe("OpenClaw isn't set up yet");
+    expect(notSetUpTitle("hermes")).toBe("Hermes isn't set up yet");
+    expect(notSetUpText("openclaw")).toBe("There's nothing to share until OpenClaw is set up on this computer.");
+    expect(notSetUpText("hermes")).toBe("There's nothing to share until Hermes is set up on this computer.");
+    expect(LOOKING).toBe("Looking for your agent…");
+    expect(LOOKING_AFTER_MS).toBe(1000);
+    expect(NO_CARDS).toBe("No cards right now. When a friend passes one, it shows here.");
+    expect(OFFERS).toBe("What your agent offers");
+    expect(OFF_LINE).toBe("Sharing is off. Nobody can pass you a card until you turn it on.");
+    expect(TURN_ON).toBe("Turn sharing on");
+    expect(LINUX_LINK).toBe("How to set it up");
+  });
+});
+
+describe("where My agent stands", () => {
+  it("is ready while sharing runs, and finds nothing more", async () => {
+    const r = reads({ running: true });
+    expect(await readMyAgent(r)).toEqual({ at: "ready" });
+    expect(r.detect).not.toHaveBeenCalled();
+  });
+  it("is off when set up and switched off, or set up from the command line", async () => {
+    expect(await readMyAgent(reads({ off: true }))).toEqual({ at: "off" });
+    expect(await readMyAgent(reads({ found: view([ready("openclaw")], { setUp: true }) }))).toEqual({ at: "off" });
+    expect(await readMyAgent(reads({ found: view([], { existing: { from_cli: true, runtime: null } }) }))).toEqual({ at: "off" });
+  });
+  it("opens with the program the docs name first when both are ready, and the ready one otherwise", async () => {
+    expect(PROGRAM_ORDER).toEqual(["openclaw", "hermes"]);
+    expect(await readMyAgent(reads({ found: view([ready("hermes"), ready("openclaw")]) }))).toEqual({ at: "new", runtime: "openclaw" });
+    const hermesReady = view([{ runtime: "openclaw", version: null, verdict: "reviewed", problem: "node_not_found" }, ready("hermes")]);
+    expect(await readMyAgent(reads({ found: hermesReady }))).toEqual({ at: "new", runtime: "hermes" });
+  });
+  it("says a program is there but not set up when none is ready", async () => {
+    const found = view([{ runtime: "hermes", version: null, verdict: "unknown" }]);
+    expect(await readMyAgent(reads({ found }))).toEqual({ at: "not_set_up", runtime: "hermes" });
+  });
+  it("says no agent when no program is found", async () => {
+    expect(await readMyAgent(reads({}))).toEqual({ at: "none" });
+  });
+  it("is the one C50 screen, with 'Check again', when a read fails", async () => {
+    const s = await readMyAgent(reads({ found: Object.assign(new Error("x"), { code: "share_detect_busy" }) }));
+    expect(s.at).toBe("failed");
+    if (s.at === "failed") expect(s.failure.fix.label).toBe("Check again");
+  });
+});
+
+describe("where the main window shows My agent", () => {
+  it("is above the list and the task, so it shows with a task selected too", () => {
+    const at = appSource.indexOf("<MyAgentStart");
+    expect(at).toBeGreaterThan(0);
+    expect(at).toBeLessThan(appSource.indexOf('<main class="body">'));
+    expect(appSource.match(/<MyAgentStart/g)?.length).toBe(1);
+  });
+});

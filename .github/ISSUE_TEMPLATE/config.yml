@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security problem
+    url: https://github.com/rehatch-ai/batonly-public/security/advisories/new
+    about: Report a vulnerability privately. Please never report a security problem in a public issue.
+  - name: Ask a question or suggest an idea
+    url: https://github.com/rehatch-ai/batonly-public/discussions
+    about: Ask a question or talk through an idea before opening an issue.

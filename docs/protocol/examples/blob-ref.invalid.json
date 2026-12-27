@@ -1,0 +1,17 @@
+{
+  "url": "https://storage.example/019a7a3e-6000-7000-8000-0000000000b1",
+  "text": "inline content does not belong in a blob part",
+  "filename": "notes.txt",
+  "metadata": {
+    "https://batonly.ai/ext/task/v1": {
+      "blob": {
+        "id": "019a7a3e-6000-7000-8000-0000000000b1",
+        "size": -1,
+        "sha256": "not base64url!",
+        "alg": "secretstream-xchacha20poly1305",
+        "chunk": 4096,
+        "expires_at": "2026-11-19T14:02:00Z"
+      }
+    }
+  }
+}

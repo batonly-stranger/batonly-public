@@ -1,0 +1,298 @@
+// "+ Add a file" (C38, #1439) on the table: the line before choosing, Dee's refusals under the button, the chosen file
+// on the card with its "×", a pass whose file did not go, and a piece that is a file opened, shown and saved. The
+// page's channel is played by the test (`seal_file`, `drop_file`, `open_file` out; `file_sealed`, `file_refused`,
+// `file` in), as owner-channel.mjs answers them.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createFakeDocument } from './fake-dom.mjs';
+import { mountHands } from '../hands-view.mjs';
+import { FILE_NAME_SHOWN, chooseFile, createDrafts, fileKindOf, fileLine, shortName, toPassMessage, view } from '../../card/card-model.mjs';
+import { createPieceDrafts, fileToOpen, openedFile, pieceView } from '../../card/piece-model.mjs';
+import { words } from '../../card/strings.mjs';
+
+const CARD = { id: 'summarise', title: 'Summarise', pieceTitle: 'Your summary', allowsFile: true, sentence: [{ text: 'Summarise ' }, { gap: 'what', options: ['this'], value: 'this' }] };
+
+function setup({ card = CARD, task = null, ownerName = 'Sam' } = {}) {
+  const { doc, win, container } = createFakeDocument();
+  const sent = [];
+  let n = 0;
+  const h = mountHands(container, { card, task, ownerName, store: null, send: (m) => sent.push(m), newId: () => `t${++n}`, matchMedia: () => ({ matches: true }) });
+  const q = (sel) => container.querySelector(sel);
+  const choose = (file) => {
+    const pick = q('.file-pick');
+    pick.files = [file];
+    pick.fire('change');
+  };
+  return { doc, win, container, h, sent, q, choose };
+}
+
+// ---------------------------------------------------------------- Dee's words (15 Dec)
+
+test('the words are Dee\'s, quoted exactly, with and without the owner\'s first name', () => {
+  const w = words('Sam');
+  const y = words(null);
+  assert.equal(w.addFile, '+ Add a file');
+  assert.equal(w.fileLimits, 'A text document, up to about 5 pages.');
+  assert.equal(w.fileTooLong, "This file is too long. Sam's agent takes a text document of up to about 5 pages. Choose a shorter one.");
+  assert.equal(y.fileTooLong, "This file is too long. Your friend's agent takes a text document of up to about 5 pages. Choose a shorter one.");
+  assert.equal(w.filePhoto, "Sam's agent can't read photos yet. Choose a text file.");
+  assert.equal(y.filePhoto, "Your friend's agent can't read photos yet. Choose a text file.");
+  assert.equal(w.filePdf, "Sam's agent can't read PDFs yet. Copy the text into your note instead.");
+  assert.equal(w.fileWord, "Sam's agent can't read Word documents yet. Copy the text into your note instead.");
+  assert.equal(w.fileKind, "Sam's agent can read only plain text files for now. Choose a text file.");
+  assert.equal(w.fileNotText, "This file can't be read as plain text. Choose another one.");
+  assert.equal(w.fileName, "This file's name can't be used. Rename it, then choose it again.");
+  assert.equal(w.fileNotSent, "Your file couldn't be sent. Check your internet connection, then pass the card again.");
+  assert.equal(w.fileTooMany, "You've sent many files lately, so this one can't go yet. Pass the card without it, or try again in a few days.");
+  assert.equal(w.fileBrowserOut, "Sam's agent can't take cards from this browser any more. Ask Sam for a new link.");
+  assert.equal(y.fileBrowserOut, "Your friend's agent can't take cards from this browser any more. Ask your friend for a new link.");
+  assert.equal(w.fileRemove('notes.md'), 'notes.md, remove');
+});
+
+test('every code the channel can give has Dee\'s line; a code nobody named says the file could not be sent', () => {
+  const w = words('Sam');
+  const want = {
+    photo: w.filePhoto, pdf: w.filePdf, word: w.fileWord, 'file.too_large': w.fileTooLong, 'file.kind': w.fileKind,
+    'file.not_text': w.fileNotText, 'file.name': w.fileName, 'relay.quota_exceeded': w.fileTooMany, 'relay.not_allowed': w.fileBrowserOut,
+    'relay.transfer': w.fileNotSent, 'relay.rate_limited': w.fileNotSent, 'relay.bad_url': w.fileNotSent, 'file.unknown': w.fileNotSent,
+  };
+  for (const [code, line] of Object.entries(want)) assert.equal(fileLine(code, w), line, code);
+});
+
+test('a photo, a PDF or a Word document is told by its ending (a photo by its type too); anything else is the core\'s to check', () => {
+  for (const n of ['IMG_0012.JPG', 'a.jpeg', 'a.png', 'a.heic', 'a.webp']) assert.equal(fileKindOf(n), 'photo', n);
+  assert.equal(fileKindOf('scan', 'image/png'), 'photo');
+  assert.equal(fileKindOf('report.PDF'), 'pdf');
+  for (const n of ['a.doc', 'a.docx', 'a.odt', 'a.rtf', 'a.pages']) assert.equal(fileKindOf(n), 'word', n);
+  for (const n of ['notes.md', 'a.txt', 'a.zip', 'a.xlsx', 'README']) assert.equal(fileKindOf(n), null, n);
+});
+
+test('a long name is cut in the middle with "…", so its ending stays', () => {
+  assert.equal(shortName('notes.md'), 'notes.md');
+  const long = `${'a'.repeat(40)}-final.md`;
+  const s = shortName(long);
+  assert.equal([...s].length, FILE_NAME_SHOWN);
+  assert.ok(s.includes('…') && s.endsWith('-final.md') && s.startsWith('aaaa'), s);
+});
+
+test('the pass carries the chosen file\'s handle, only on a card whose switch is on', () => {
+  const d = createDrafts().get(CARD);
+  chooseFile(d, { handle: 'h1', name: 'notes.md' });
+  assert.equal(toPassMessage(CARD, d, 'p1').file, 'h1');
+  assert.equal(toPassMessage({ ...CARD, allowsFile: false }, d, 'p1').file, undefined);
+  const v = view(CARD, d, { ownerName: 'Sam' }).addFile;
+  assert.deepEqual(v, { label: '+ Add a file', limits: null, chosen: { name: 'notes.md', shown: 'notes.md', removeLabel: 'notes.md, remove' }, said: null });
+});
+
+// ---------------------------------------------------------------- on the table
+
+test('before choosing: the button and the line that says what may be added, read with the button', () => {
+  const s = setup();
+  const b = s.q('.add-file');
+  assert.equal(b.textContent, '+ Add a file');
+  assert.equal(s.q('.file-limits').textContent, 'A text document, up to about 5 pages.');
+  assert.equal(b.getAttribute('aria-describedby'), s.q('.file-limits').id);
+  assert.equal(s.q('.file-pick').getAttribute('type'), 'file');
+  assert.equal(s.q('.file-pick').hidden, true);
+});
+
+test('a photo is said at once under the button and never sent; a PDF and a Word document get their own lines', () => {
+  const s = setup();
+  s.choose({ name: 'beach.jpg', type: 'image/jpeg' });
+  assert.equal(s.q('.file-said').textContent, "Sam's agent can't read photos yet. Choose a text file.");
+  assert.equal(s.q('.add-file').getAttribute('aria-describedby'), `${s.q('.file-said').id} ${s.q('.file-limits').id}`);
+  assert.equal(s.q('.file-chosen'), null, 'not put on the card');
+  s.choose({ name: 'report.pdf', type: 'application/pdf' });
+  assert.equal(s.q('.file-said').textContent, "Sam's agent can't read PDFs yet. Copy the text into your note instead.");
+  s.choose({ name: 'letter.docx', type: '' });
+  assert.equal(s.q('.file-said').textContent, "Sam's agent can't read Word documents yet. Copy the text into your note instead.");
+  assert.deepEqual(s.sent, []);
+});
+
+test('any other file is sealed by the page\'s core; refused, its line shows; sealed, its name shows on the card with "×"', () => {
+  const s = setup();
+  const big = { name: 'long.txt', type: 'text/plain' };
+  s.choose(big);
+  assert.deepEqual(s.sent.at(-1), { type: 'seal_file', id: 't1', file: big });
+  s.h.receive({ type: 'file_refused', replyTo: 't1', code: 'file.too_large' });
+  assert.equal(s.q('.file-said').textContent, "This file is too long. Sam's agent takes a text document of up to about 5 pages. Choose a shorter one.");
+  // An answer for another request changes nothing.
+  s.h.receive({ type: 'file_sealed', replyTo: 'other', file: 'hX' });
+  assert.equal(s.q('.file-chosen'), null);
+  const evil = '<img src=x onerror=alert(1)>.md';
+  s.choose({ name: evil, type: 'text/markdown' });
+  s.h.receive({ type: 'file_sealed', replyTo: 't2', file: 'h2' });
+  const chip = s.q('.file-chosen');
+  assert.ok(chip);
+  assert.equal(s.q('.file-name').textContent, evil, 'the name as text');
+  assert.ok(s.q('.file-name').kids.every((k) => k.isText));
+  assert.equal(s.q('.file-said'), null);
+  assert.equal(s.q('.file-limits'), null);
+  assert.equal(s.q('.add-file'), null, 'one file a card');
+  const rm = s.q('.remove-file');
+  assert.equal(rm.getAttribute('aria-label'), `${evil}, remove`);
+  rm.click();
+  assert.deepEqual(s.sent.at(-1), { type: 'drop_file', file: 'h2' });
+  assert.equal(s.q('.file-chosen'), null);
+  assert.ok(s.q('.add-file'));
+});
+
+test('a pass with a file goes with its handle; refused because of its file, the card comes back with the file and the line', () => {
+  const s = setup();
+  s.choose({ name: 'notes.md', type: 'text/markdown' });
+  s.h.receive({ type: 'file_sealed', replyTo: 't1', file: 'h1' });
+  s.q('.pass').click();
+  const pass = s.sent.at(-1);
+  assert.equal(pass.type, 'pass_card');
+  assert.equal(pass.file, 'h1');
+  s.h.receive({ type: 'error', replyTo: pass.id, code: 'relay.transfer' });
+  assert.equal(s.q('.file-said').textContent, "Your file couldn't be sent. Check your internet connection, then pass the card again.");
+  assert.equal(s.q('.file-name').textContent, 'notes.md', 'the file stays on the card');
+  assert.equal(s.q('.hands-slip-text'), null, 'no slip: the line is under the button');
+  assert.equal(s.h.task(), null, 'the card is the friend\'s again');
+  // Too many files lately: Dee's line; the file stays with its "×".
+  s.q('.pass').click();
+  s.h.receive({ type: 'error', replyTo: s.sent.at(-1).id, code: 'relay.quota_exceeded' });
+  assert.equal(s.q('.file-said').textContent, "You've sent many files lately, so this one can't go yet. Pass the card without it, or try again in a few days.");
+  assert.ok(s.q('.remove-file'));
+  // It went: the card no longer holds the file (the page's core let it go with the pass).
+  s.q('.pass').click();
+  const id = s.sent.at(-1).id;
+  s.h.receive({ type: 'task', task: { id, cardId: CARD.id, hand: 'agent', state: 'working', versions: [] } });
+  assert.equal(s.h.task().id, id);
+});
+
+// ---------------------------------------------------------------- a piece that is a file
+
+const fileTask = (file, text = '') => ({ id: 'p1', cardId: CARD.id, hand: 'friend', state: 'done', reason: null, cause: null, question: null, versions: [{ n: 1, title: 'Your summary', text, tookSeconds: 60, file }] });
+
+test('the model: which version to open, and each line in the piece\'s place', () => {
+  const t = fileTask({ name: 'summary.md', mediaType: 'text/markdown', refused: null });
+  const d = createPieceDrafts().get(t);
+  assert.equal(fileToOpen(t, d), 1);
+  d.files[1] = 'opening';
+  assert.equal(fileToOpen(t, d), null, 'asked once');
+  assert.equal(pieceView(t, d, { ownerName: 'Sam' }).fileLine, '', 'nothing under a second');
+  assert.equal(pieceView(t, d, { ownerName: 'Sam' }).file, null, 'no Save before it opens');
+  d.files[1] = 'slow';
+  assert.equal(pieceView(t, d, { ownerName: 'Sam' }).fileLine, 'Opening…');
+  const line = (code, name = 'Sam') => { openedFile(d, 1, { code }); return pieceView(t, d, { ownerName: name }).fileLine; };
+  assert.equal(line('relay.not_found'), 'This file is no longer here. Ask Sam to send it another way.');
+  assert.equal(line('relay.not_found', null), 'This file is no longer here. Ask your friend to send it another way.');
+  for (const c of ['file.decrypt', 'file.integrity', 'file.malformed']) assert.equal(line(c), "This file didn't arrive whole. Ask Sam to send it another way.", c);
+  for (const c of ['relay.transfer', 'file.unknown', 'relay.stopped']) assert.equal(line(c), "This file can't be opened here. Ask Sam to send it another way.", c);
+  openedFile(d, 1, { name: 'chart.png', mediaType: 'image/png', text: null });
+  const notText = pieceView(t, d, { ownerName: 'Sam' });
+  assert.equal(notText.fileLine, "chart.png can't be shown on this page. Ask Sam to send it another way.");
+  assert.equal(notText.file, null, 'no Save for a file that is not text');
+  openedFile(d, 1, { name: null, text: null });
+  assert.equal(pieceView(t, d, { ownerName: 'Sam' }).fileLine, "summary.md can't be shown on this page. Ask Sam to send it another way.");
+  const nameless = fileTask({ name: null, mediaType: null, refused: null });
+  const d2 = createPieceDrafts().get(nameless);
+  openedFile(d2, 1, { name: null, text: null });
+  assert.equal(pieceView(nameless, d2, { ownerName: 'Sam' }).fileLine, "This file can't be shown on this page. Ask Sam to send it another way.");
+  // Refused by the core: C68's line over 8 MiB, else damaged; never asked for.
+  const big = fileTask({ name: 'big.txt', mediaType: 'text/plain', refused: 'file.too_large' });
+  assert.equal(fileToOpen(big, createPieceDrafts().get(big)), null);
+  assert.equal(pieceView(big, createPieceDrafts().get(big), { ownerName: 'Sam' }).fileLine, 'big.txt is too big to open on this page. Ask Sam to send it another way.');
+});
+
+test('on the table: the file is asked for once, "Opening…" only after a second, then its text as the piece and Save saves it', () => {
+  const saved = [];
+  const { win, container } = createFakeDocument();
+  const sent = [];
+  const h = mountHands(container, {
+    card: CARD, task: fileTask({ name: 'summary.md', mediaType: 'text/markdown', refused: null }), ownerName: 'Sam', store: null,
+    send: (m) => sent.push(m), newId: () => 'x', onSave: (f) => saved.push(f), matchMedia: () => ({ matches: true }),
+  });
+  const q = (sel) => container.querySelector(sel);
+  assert.deepEqual(sent.filter((m) => m.type === 'open_file'), [{ type: 'open_file', id: 'p1', version: 1 }]);
+  assert.equal(q('.file-line'), null);
+  assert.equal(q('.save'), null);
+  // A second passes (the fake page's timers run by hand).
+  for (const f of win.timers.splice(0)) f();
+  assert.equal(q('.file-line')?.textContent, 'Opening…');
+  const evil = '# Summary\n<script>alert(1)</script>';
+  h.receive({ type: 'file', replyTo: 'p1', version: 1, name: 'summary.md', mediaType: 'text/markdown', text: evil });
+  // #882: a .md file is drawn as markdown; its HTML stays text, and no element is made from it.
+  assert.equal(q('.piece h1').textContent, 'Summary');
+  assert.equal(q('.piece p').textContent, '<script>alert(1)</script>');
+  assert.deepEqual(q('.piece').all().filter((k) => !k.isText).map((k) => k.tag), ['div', 'h1', 'p']);
+  assert.equal(q('.file-line'), null);
+  q('.save').click();
+  assert.deepEqual(saved, [{ name: 'summary.md', type: 'text/plain;charset=utf-8', text: evil }]);
+  assert.equal(sent.filter((m) => m.type === 'open_file').length, 1, 'asked once');
+});
+
+test('on the table: a file that is not text shows its line and no Save', () => {
+  const { container } = createFakeDocument();
+  const h = mountHands(container, {
+    card: CARD, task: fileTask({ name: 'chart.png', mediaType: 'image/png', refused: null }), ownerName: 'Sam', store: null,
+    send: () => {}, newId: () => 'x', matchMedia: () => ({ matches: true }),
+  });
+  h.receive({ type: 'file', replyTo: 'p1', version: 1, name: 'chart.png', mediaType: 'image/png', text: null });
+  assert.equal(container.querySelector('.file-line').textContent, "chart.png can't be shown on this page. Ask Sam to send it another way.");
+  assert.equal(container.querySelector('.save'), null);
+  assert.ok(container.querySelector('.ask-change'));
+});
+
+// ---------------------------------------------------------------- the self-review's edges
+
+test('a sealed file nobody waits for any more is let go: another file chosen, the card passed meanwhile, the table closed', () => {
+  const s = setup();
+  s.choose({ name: 'a.md', type: '' });
+  s.choose({ name: 'b.md', type: '' });
+  s.h.receive({ type: 'file_sealed', replyTo: 't1', file: 'hA' });
+  assert.deepEqual(s.sent.at(-1), { type: 'drop_file', file: 'hA' });
+  assert.equal(s.q('.file-chosen'), null);
+  // Passed while b.md is still being sealed: it does not go, and its answer lets the core forget it.
+  s.q('.pass').click();
+  assert.equal(s.sent.at(-1).type, 'pass_card');
+  assert.equal(s.sent.at(-1).file, undefined);
+  s.h.receive({ type: 'file_sealed', replyTo: 't2', file: 'hB' });
+  assert.deepEqual(s.sent.at(-1), { type: 'drop_file', file: 'hB' });
+  // A file chosen and the table closed.
+  const c = setup();
+  c.choose({ name: 'c.md', type: '' });
+  c.h.receive({ type: 'file_sealed', replyTo: 't1', file: 'hC' });
+  c.h.destroy();
+  assert.deepEqual(c.sent.at(-1), { type: 'drop_file', file: 'hC' });
+});
+
+test('the reason a file is not on the card, or did not go, is read with the button or the "×"', () => {
+  const s = setup();
+  s.choose({ name: 'beach.png', type: '' });
+  assert.equal(s.q('.add-file').getAttribute('aria-describedby'), 'file-said file-limits');
+  s.choose({ name: 'notes.md', type: '' });
+  s.h.receive({ type: 'file_sealed', replyTo: 't1', file: 'h1' });
+  assert.equal(s.q('.remove-file').getAttribute('aria-describedby'), null);
+  s.q('.pass').click();
+  s.h.receive({ type: 'error', replyTo: s.sent.at(-1).id, code: 'relay.quota_exceeded' });
+  assert.equal(s.q('.remove-file').getAttribute('aria-describedby'), 'file-said');
+});
+
+test('a pass answered through update() (a reload\'s tasks) also takes the file off the card', () => {
+  const s = setup();
+  s.choose({ name: 'notes.md', type: '' });
+  s.h.receive({ type: 'file_sealed', replyTo: 't1', file: 'h1' });
+  s.q('.pass').click();
+  const id = s.sent.at(-1).id;
+  s.h.update({ id, cardId: CARD.id, hand: 'friend', state: 'not_done', cause: { code: 'declined' }, versions: [], reason: null, question: null });
+  assert.equal(s.h.task().id, id);
+  s.h.update(null);
+  assert.equal(s.q('.file-chosen'), null, 'the file went with the pass');
+});
+
+test('a file the owner\'s computer will not give now ends its wait; an answer that comes while the back is not drawn is kept', () => {
+  const { win, container } = createFakeDocument();
+  const pieceDrafts = createPieceDrafts();
+  const task = fileTask({ name: 'summary.md', mediaType: 'text/markdown', refused: null });
+  const h = mountHands(container, { card: CARD, task, ownerName: 'Sam', store: null, send: () => {}, newId: () => 'x', pieceDrafts, matchMedia: () => ({ matches: true }) });
+  for (const f of win.timers.splice(0)) f();
+  h.receive({ type: 'error', replyTo: 'p1', code: 'grant_revoked' });
+  assert.equal(container.querySelector('.file-line').textContent, "This file can't be opened here. Ask Sam to send it another way.");
+  // Another task object for the same card: an answer is kept in its draft whether or not the back is drawn.
+  pieceDrafts.get(task).files = { 1: 'opening' };
+  h.receive({ type: 'file', replyTo: 'p1', version: 1, name: 'summary.md', mediaType: 'text/markdown', text: 'Kept.' });
+  assert.deepEqual(pieceDrafts.get(task).files[1], { text: 'Kept.', name: 'summary.md' });
+});

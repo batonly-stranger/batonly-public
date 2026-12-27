@@ -1,0 +1,35 @@
+{
+  "about": "What must be shown before the friend's page is released at pair.batonly.ai (C42, #1443; the go-live list of the phase plan's section 6). Each gate is done only with its evidence: where the test message or the passing run can be seen. Filled in by a pull request, which Sam approves; .github/workflows/friend-page-release.yml refuses to release while any gate is not done (node deploy/go-live.mjs). The terms pages' own release check (C75) and the redirect's live check are separate and run in the same workflow.",
+  "gates": [
+    {
+      "id": "mail-security",
+      "what": "Mail to security@batonly.ai reaches Sam and Steerer, shown by a test message from an outside address",
+      "done": true,
+      "evidence": "Test mail from an outside address sent 25 Dec 2026 15:23Z (a Friday): it reached the shared security mailbox within about a minute and the deputy acknowledged it; Sam confirmed his copy arrived (record: issue #1979). The weekend acknowledgement is still to be shown by the weekend check (R15 section 4), not by this test."
+    },
+    {
+      "id": "mail-privacy",
+      "what": "Mail to privacy@batonly.ai (the Privacy Officer address on the privacy page) reaches Sam, shown by a test message from an outside address",
+      "done": true,
+      "evidence": "Test mail from an outside address (Sam's Gmail) sent 26 Dec 2026 UTC, one of three separate mails to abuse@, privacy@ and hello@; Sam confirmed all three arrived (record: issue #1987, step 8)."
+    },
+    {
+      "id": "mail-hello",
+      "what": "Mail to hello@batonly.ai reaches Sam, shown by a test message from an outside address",
+      "done": true,
+      "evidence": "Test mail from an outside address (Sam's Gmail) sent 26 Dec 2026 UTC, one of three separate mails to abuse@, privacy@ and hello@; Sam confirmed all three arrived (record: issue #1987, step 8)."
+    },
+    {
+      "id": "mail-abuse",
+      "what": "Mail to abuse@batonly.ai reaches Sam, shown by a test message from an outside address",
+      "done": true,
+      "evidence": "Test mail from an outside address (Sam's Gmail) sent 26 Dec 2026 UTC, one of three separate mails to abuse@, privacy@ and hello@; Sam confirmed all three arrived (record: issue #1987, step 8)."
+    },
+    {
+      "id": "sealed-card",
+      "what": "The C67 test that shows a card passed from the page reaches the relay sealed passes on the commit released ('a card passed from the page reaches the relay sealed', apps/friend-page/tests/engine-e2e.mjs)",
+      "done": false,
+      "evidence": ""
+    }
+  ]
+}

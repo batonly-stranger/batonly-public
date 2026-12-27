@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "agent_id": "research",
+  "provider": "_BgVrUQAQABSoFL7u3fE4uRoh1nd585rFQanIXZMFt4",
+  "grant_id": "019a7a3e-4000-7000-8000-000000000001",
+  "grant_revision": 3,
+  "card_revision": 5,
+  "issued_at": "2026-11-12T14:05:00Z",
+  "runtime": {"kind": "openclaw"},
+  "modes": [
+    {"mode": 1},
+    {"mode": 3, "own_device": true, "sandbox": {"image": "ghcr.io/example/research-tools@sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945", "size_mib": 1200, "platforms": ["linux/arm64", "linux/amd64"], "resources": {"vcpus": 2, "memory_mib": 2048, "disk_mib": 8192}, "egress": ["api.github.com:443"], "tool_tunnel": "ssh"}}
+  ],
+  "default_mode": 1,
+  "caps": {"spend_usd": "2.00", "wall_clock_s": 3600, "turns": 400},
+  "limits": {"max_inline_text_bytes": 32768, "max_result_inline_bytes": 131072, "accepts_files": true, "max_file_bytes": 104857600, "file_media_types": ["text/*", "application/pdf"]},
+  "behaviour": {"progress": "state-only", "runtime_may_rerun_after_restart": true},
+  "features": ["blob.v1"],
+  "isolation": "per_requester",
+  "conversation_epoch": "5f0c1a2b3d4e",
+  "retention": {"after_revoke_days": 0, "after_expiry_days": 30},
+  "skills": {"summarise": {"runs_in": ["chat"]}, "web-research": {"runs_in": ["chat", "mode3"]}, "pdf-report": {"runs_in": ["mode3"]}}
+}

@@ -1,0 +1,36 @@
+{
+  "description": "Usage record rules (usage.md). Every listed error must occur, and no other.",
+  "errors": [
+    {
+      "path": "",
+      "keyword": "required",
+      "property": "turns",
+      "why": "a Mode 2 record counts turns"
+    },
+    {
+      "path": "/as_of",
+      "keyword": "pattern",
+      "why": "timestamps are UTC with Z"
+    },
+    {
+      "path": "/cap_hit",
+      "keyword": "oneOf",
+      "why": "cap_hit is null or a known cap or key reason"
+    },
+    {
+      "path": "/model/cost_usd",
+      "keyword": "type",
+      "why": "money is a decimal string, never a JSON float"
+    },
+    {
+      "path": "/payer",
+      "keyword": "const",
+      "why": "in Mode 2 the requester pays"
+    },
+    {
+      "path": "/signatures/0/signature",
+      "keyword": "pattern",
+      "why": "a signature is 64 bytes of base64url"
+    }
+  ]
+}

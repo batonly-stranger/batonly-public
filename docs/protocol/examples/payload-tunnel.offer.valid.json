@@ -1,0 +1,12 @@
+{
+  "v": 1,
+  "seq": 9,
+  "type": "tunnel.offer",
+  "body": {
+    "task_id": "019a7a3e-7000-7000-8000-0000000000d1",
+    "tunnel_id": "019a7a3e-7400-7000-8000-0000000000f1",
+    "stream_secret": "nN2D9tAW8h5kml-PQqNTh8y3AR7kEbzPSlqFwTm6H_g",
+    "host_key": "CkuFyogrUVPphMJ3fmHW5Kd39qoM4BBGbbAGgXkt0-o",
+    "expires_at": "2026-11-19T16:10:00Z"
+  }
+}

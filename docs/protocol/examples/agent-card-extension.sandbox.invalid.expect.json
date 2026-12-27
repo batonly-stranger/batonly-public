@@ -1,0 +1,20 @@
+{
+  "description": "The card's sandbox block is closed and needs a platform (mode3.md § 4.2, #597 Q5). Every listed error must occur, and no other.",
+  "errors": [
+    {
+      "path": "/modes/1/sandbox",
+      "keyword": "additionalProperties",
+      "why": "an unknown member of sandbox is refused, since A's sandbox runs what it names"
+    },
+    {
+      "path": "/modes/1/sandbox/platforms",
+      "keyword": "minItems",
+      "why": "a sandbox with no platform gives A nothing to run on"
+    },
+    {
+      "path": "/modes/1/sandbox/resources",
+      "keyword": "additionalProperties",
+      "why": "an unknown resource is refused"
+    }
+  ]
+}

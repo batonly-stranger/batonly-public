@@ -1,0 +1,100 @@
+[package]
+name = "batonly-desktop"
+description = "A's desktop app: task inbox, send, progress and results (#15)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lib]
+name = "batonly_desktop"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[[bin]]
+name = "batonly-desktop"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2.7", features = [] }
+
+[dependencies]
+# Reads an update package's signature (base64 of a minisign signature file) for its channel, `updates.rs`.
+base64.workspace = true
+batonly-client.workspace = true
+batonly-connector.workspace = true
+batonly-core.workspace = true
+batonly-relay-client.workspace = true
+# C52: the one answer both icon menus give (`switch.rs`), plain code; the
+# icon's own UI is a feature left out here.
+batonly-sharing-icon = { path = "../../../crates/batonly-sharing-icon", default-features = false }
+# The update feeds and where a request for one may be redirected: one set of rules for the app's updater and `batonly update` (`updates.rs`, `updates/fetch.rs`).
+batonly-update.workspace = true
+# Checks, before the download, that an update's signature comment is the release key's (`updates.rs` `comment_signed_by`); already in the tree through batonly-core.
+ed25519-dalek.workspace = true
+# A random token for a restore of files, and the hash that says a file is still the one that was sent.
+getrandom.workspace = true
+# The updater plugin's own signature parser, same version as `batonly-update`: `updates.rs` reads the channel a package was signed for.
+minisign-verify = "0.3"
+qrcode = { version = "0.14", default-features = false, features = ["svg"] }
+# The updater's own downloads, with size limits (`updates/fetch.rs`): the HTTP client the updater plugin uses, with the plugin's features, so proxies and certificates behave as they did.
+reqwest = { version = "0.13", default-features = false, features = ["rustls-no-provider", "system-proxy"] }
+# The TLS provider for that client, installed as the updater plugin does.
+rustls.workspace = true
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2.workspace = true
+tauri = { version = "2.12", features = ["tray-icon"] }
+tauri-plugin-deep-link = "2"
+# GTK 3 on Linux and the BSDs, pinned: its message dialog reads the message
+# as a printf format, which `confirm::message_text` escapes for (a test checks
+# this line). The desktop portal backend would show it through zenity.
+tauri-plugin-dialog = { version = "2.8", default-features = false, features = ["gtk3"] }
+tauri-plugin-notification = "2.8"
+tauri-plugin-opener = "2.7"
+tauri-plugin-updater = "2.14"
+thiserror.workspace = true
+# Folds styled letter forms when two device names are compared.
+unicode-normalization = "0.1"
+zeroize.workspace = true
+
+
+# One copy at a time. Not on macOS, where the app keeps its own guard in a
+# folder of the user's (`instance.rs`).
+[target.'cfg(not(target_os = "macos"))'.dependencies]
+tauri-plugin-single-instance = { version = "2.5", features = ["deep-link"] }
+
+[target.'cfg(unix)'.dependencies]
+# O_NOFOLLOW and O_NONBLOCK for opening a file to attach (they differ by OS and architecture).
+libc = "0.2"
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+# The local OpenRouter stand-in, for the "Test key" tests.
+batonly-client = { workspace = true, features = ["mock-openrouter"] }
+rusqlite.workspace = true
+tempfile.workspace = true
+tokio = { workspace = true, features = ["rt"] }
+tauri = { version = "2.12", features = ["test", "tray-icon"] }
+
+# Windows only: the app's "it runs" sign (#1316), a named mutex, which has no
+# safe binding; and in tests, the control client serves a real pipe with the
+# connector's own pipe code (owner-only descriptor, its user checks). The
+# crate is already in the app's tree through batonly-connector.
+[target.'cfg(windows)'.dependencies]
+batonly-winpipe.workspace = true
+# A card notice of the app's own (C71, #1534): tagged, removed from Windows'
+# list when its card is answered, and opening `batonly://card/<key>` when
+# clicked (`card_notice/windows.rs`). The version and features the
+# notification plugin's toast crate already builds.
+windows = { version = "0.62", features = ["Data_Xml_Dom", "UI_Notifications", "Foundation_Collections"] }
+
+# The card notice through the system's newer notification centre (C71,
+# #1534): it can remove a delivered notice and hears a click from
+# Notification Center. Its own crate, the only place its `unsafe` is allowed.
+[target.'cfg(target_os = "macos")'.dependencies]
+batonly-mac-notices = { path = "../../../crates/batonly-mac-notices" }

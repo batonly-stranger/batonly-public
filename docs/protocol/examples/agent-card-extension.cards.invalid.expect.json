@@ -1,0 +1,37 @@
+{
+  "description": "Cards in the Agent Card (card.md § How cards travel to the friend). Every listed error must occur, and no other.",
+  "errors": [
+    {
+      "path": "/cards",
+      "keyword": "required",
+      "property": "lookups",
+      "why": "lookups is always written, false included, so the card says what the friend's agent can do"
+    },
+    {
+      "path": "/skills/trip-planner/card/sentence",
+      "keyword": "contains",
+      "why": "a sentence has at least one gap; the fallback is the card's name and one gap"
+    },
+    {
+      "path": "/skills/summarise/card",
+      "keyword": "required",
+      "property": "files",
+      "why": "the card's file switch is always written"
+    },
+    {
+      "path": "/skills/recipe-ideas/card/sentence/1",
+      "keyword": "oneOf",
+      "why": "a part is fixed words or a gap, never both"
+    },
+    {
+      "path": "/skills/recipe-ideas/card/sentence",
+      "keyword": "contains",
+      "why": "with its only gap malformed, the sentence has no gap"
+    },
+    {
+      "path": "/skills/recipe-ideas/card",
+      "keyword": "additionalProperties",
+      "why": "card is closed: the friend's page shows exactly the sentence and the switch"
+    }
+  ]
+}

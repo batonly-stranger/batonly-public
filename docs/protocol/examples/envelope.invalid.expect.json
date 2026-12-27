@@ -1,0 +1,41 @@
+{
+  "description": "Envelope header and outer shape rules (envelope.md#format). Every listed error must occur, and no other.",
+  "errors": [
+    {
+      "path": "",
+      "keyword": "required",
+      "property": "sig",
+      "why": "an envelope without a signature"
+    },
+    {
+      "path": "/ct",
+      "keyword": "minLength",
+      "why": "ciphertext shorter than the smallest bucket (256 bytes) plus the 16-byte tag"
+    },
+    {
+      "path": "/h",
+      "keyword": "additionalProperties",
+      "why": "the header field set is closed in v1 (task_id must not leak to the relay)"
+    },
+    {
+      "path": "/h/alg",
+      "keyword": "const",
+      "why": "only x25519-blake2b-xchacha20poly1305 in v1"
+    },
+    {
+      "path": "/h/id",
+      "keyword": "pattern",
+      "why": "id must be a UUIDv7 (this one is v4)"
+    },
+    {
+      "path": "/h/nonce",
+      "keyword": "pattern",
+      "why": "nonce must be 24 bytes (32 base64url chars)"
+    },
+    {
+      "path": "/h/ttl",
+      "keyword": "minimum",
+      "why": "ttl below 60 s"
+    }
+  ]
+}

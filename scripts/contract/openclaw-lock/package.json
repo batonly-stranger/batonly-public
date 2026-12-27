@@ -1,0 +1,8 @@
+{
+  "name": "batonly-contract-openclaw",
+  "private": true,
+  "description": "The pinned OpenClaw for the runtime contract tests (#45); scripts/contract/install-openclaw.sh installs it with npm ci.",
+  "dependencies": {
+    "openclaw": "2026.11.3"
+  }
+}

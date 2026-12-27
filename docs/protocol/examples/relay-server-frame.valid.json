@@ -1,0 +1,47 @@
+{
+  "op": "hello",
+  "v": 1,
+  "versions": [
+    1
+  ],
+  "relay_id": "relay.batonly.ai",
+  "nonce": "BIDUKvXcI8k19O16J5nxmHfbfdANhtrSLe6JwvlD_Jo",
+  "time": 1794492120000,
+  "limits": {
+    "max_frame": 393216,
+    "max_ttl": 1209600,
+    "push_per_min": 60,
+    "push_burst": 120,
+    "push_bytes_per_hour": 20971520,
+    "mailbox_items": 5000,
+    "mailbox_bytes": 104857600,
+    "mailbox_items_per_sender": 1000,
+    "mailbox_bytes_per_sender": 20971520,
+    "peers": 256,
+    "pair_open_per_hour": 10,
+    "new_devices_per_ip_per_hour": 10,
+    "fetch_per_min": 120,
+    "ack_per_min": 600,
+    "auth_per_hour": 300,
+    "dedup_per_sender": 50000,
+    "blob_max_size": 134217728,
+    "blob_bytes": 1073741824,
+    "blob_items": 1000,
+    "blob_max_ttl": 604800,
+    "blob_ops_per_min": 60,
+    "control_ops_per_min": 60,
+    "stream_max_open": 8,
+    "stream_opens_per_peer_per_hour": 300,
+    "stream_bytes_per_hour": 2147483648,
+    "stream_pair_bytes_per_hour": 1073741824,
+    "stream_rate": 4194304,
+    "stream_idle_s": 900,
+    "stream_rendezvous_s": 120,
+    "stream_hold_s": 300,
+    "stream_frame_max": 65600
+  },
+  "features": [
+    "stream"
+  ],
+  "stream_url": "wss://stream.relay.batonly.ai/v1/stream"
+}

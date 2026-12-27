@@ -1,0 +1,10 @@
+{
+  "description": "web_pages is only a number (card.md § Web pages a card read). Every listed error must occur, and no other.",
+  "errors": [
+    {
+      "path": "/body/event/statusUpdate/metadata/https:~1~1batonly.ai~1ext~1task~1v1/web_pages",
+      "keyword": "type",
+      "why": "only the count goes to the friend: never a web address, page title or page text"
+    }
+  ]
+}

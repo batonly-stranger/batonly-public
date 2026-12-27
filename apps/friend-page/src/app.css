@@ -1,0 +1,30 @@
+/* The friend's page is light only in this phase (C41, #1442): a browser or phone in dark mode still gets black on
+   white, its own controls included. */
+:root {
+  color-scheme: light;
+  color: #000;
+  background: #fff;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+body {
+  margin: 0;
+}
+
+/* A focus ring only when the friend moves through the page with a keyboard (#1791), in the page's black; a tap or a
+   focus the page moves itself shows none. */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+:focus-visible {
+  outline: 2px solid #000;
+  outline-offset: 2px;
+}
+
+/* main, and the frame the page draws its list and table in (App.svelte; #1791) */
+main,
+.page-frame {
+  max-width: 32rem;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}

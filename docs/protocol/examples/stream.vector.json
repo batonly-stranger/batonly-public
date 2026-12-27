@@ -1,0 +1,107 @@
+{
+  "description": "Mode 3 stream (mode3.md#3-the-stream-relay-feature). TEST SECRET AND NONCES ONLY: a real sender draws a fresh random nonce for every frame. sid = BLAKE2b-256(key=stream_secret, 'batonly-stream-id-v1' 0x00 || tunnel_id (16 bytes) || be32(conn)); key = BLAKE2b-256(key=stream_secret, 'batonly-stream-key-v1' 0x00 || tunnel_id || be32(conn) || sender device ID (32 raw bytes)); frame = nonce || XChaCha20-Poly1305(key, nonce, aad = 'batonly-stream-v1' || sid, inner); inner = type (1 byte) || be64(offset) || be64(ack) || payload.",
+  "stream_secret": "DToQGkqb1NUszX5rYwjzRtvOEYNWPczKH5kNl6J_SiI",
+  "tunnel_id": "019a7a3e-7400-7000-8000-0000000000f1",
+  "devices": {
+    "A": "ORzrGjr8HgyE59W8BZKqsK4e62nHDagZVoualL-iw9k",
+    "B": "_BgVrUQAQABSoFL7u3fE4uRoh1nd585rFQanIXZMFt4"
+  },
+  "sids": [
+    {
+      "conn": 0,
+      "sid": "tDyoq-Qxh2gROQv5Kx1kxHVedqwOeyxXefT7le6pjxw"
+    },
+    {
+      "conn": 1,
+      "sid": "95lLAJUwwppAgrBj3f1Ym0hrjlICVhiAK0IV0QNPOzA"
+    },
+    {
+      "conn": 4294967295,
+      "sid": "2QveLcBUU6kriyBRpCkMMT47LLI2UEz4JQDnPM9mpI0"
+    }
+  ],
+  "keys": [
+    {
+      "conn": 0,
+      "sender": "ORzrGjr8HgyE59W8BZKqsK4e62nHDagZVoualL-iw9k",
+      "key": "5savMxAzB_sO9v2yDIiP4r4-PiYfpo9GvufbcDuyNck"
+    },
+    {
+      "conn": 0,
+      "sender": "_BgVrUQAQABSoFL7u3fE4uRoh1nd585rFQanIXZMFt4",
+      "key": "kX3HMlTCv7pLU6-50eeFKU5iTAOM7bu_agKynSExkPg"
+    },
+    {
+      "conn": 1,
+      "sender": "ORzrGjr8HgyE59W8BZKqsK4e62nHDagZVoualL-iw9k",
+      "key": "z3aRU-SjLlMhmtpVYKRJX5V95JfIadvZYK65ge2XwzY"
+    },
+    {
+      "conn": 1,
+      "sender": "_BgVrUQAQABSoFL7u3fE4uRoh1nd585rFQanIXZMFt4",
+      "key": "WnUBa-iR-tq9u6lX68E3yGIj1IzsmGCrpJdCWDsRLg8"
+    }
+  ],
+  "frames": [
+    {
+      "name": "RESUME from A",
+      "conn": 0,
+      "sender": "ORzrGjr8HgyE59W8BZKqsK4e62nHDagZVoualL-iw9k",
+      "type": "RESUME",
+      "offset": 0,
+      "ack": 0,
+      "payload": "",
+      "nonce": "mzX2yFqJctDuFvKP5aot7agSGQHMe6BB",
+      "inner": "AwAAAAAAAAAAAAAAAAAAAAA",
+      "frame": "mzX2yFqJctDuFvKP5aot7agSGQHMe6BBDtWnkOhyrfJM5YstNYiObf43T5CH6Y_bDAvaymJ_QY8W"
+    },
+    {
+      "name": "DATA from A",
+      "conn": 0,
+      "sender": "ORzrGjr8HgyE59W8BZKqsK4e62nHDagZVoualL-iw9k",
+      "type": "DATA",
+      "offset": 0,
+      "ack": 0,
+      "payload": "U1NILTIuMC1PcGVuU1NIXzkuOQ0K",
+      "nonce": "TtGHOx4zS0ookf4aJRlaRSjXYCXesor_",
+      "inner": "AQAAAAAAAAAAAAAAAAAAAABTU0gtMi4wLU9wZW5TU0hfOS45DQo",
+      "frame": "TtGHOx4zS0ookf4aJRlaRSjXYCXesor_8mBXwUlQO1uXpikmrtletKQhg3QNsGFxK2aSETJ6LPoprwxBn8Ol6LF-t_vBav6CZ0ThK5y5"
+    },
+    {
+      "name": "ACK from B",
+      "conn": 0,
+      "sender": "_BgVrUQAQABSoFL7u3fE4uRoh1nd585rFQanIXZMFt4",
+      "type": "ACK",
+      "offset": 0,
+      "ack": 21,
+      "payload": "",
+      "nonce": "VYdyizaJviPXf2F6e3Yr1hGVD4ywOU5q",
+      "inner": "AgAAAAAAAAAAAAAAAAAAABU",
+      "frame": "VYdyizaJviPXf2F6e3Yr1hGVD4ywOU5qiaFiqLG5HVFfSRHucy3VFpJo7tdn0zVWaJBVNHR8jAlO"
+    },
+    {
+      "name": "FIN from B",
+      "conn": 0,
+      "sender": "_BgVrUQAQABSoFL7u3fE4uRoh1nd585rFQanIXZMFt4",
+      "type": "FIN",
+      "offset": 4096,
+      "ack": 21,
+      "payload": "",
+      "nonce": "EudlMIh8z0aLKcn1wYzU_LjMKtIFqjVw",
+      "inner": "BAAAAAAAABAAAAAAAAAAABU",
+      "frame": "EudlMIh8z0aLKcn1wYzU_LjMKtIFqjVwFd4UYp4mKbN63kYeSgdPYAUROd9qEG5EcWBlczQab_2H"
+    },
+    {
+      "name": "RST from A on connection 1",
+      "conn": 1,
+      "sender": "ORzrGjr8HgyE59W8BZKqsK4e62nHDagZVoualL-iw9k",
+      "type": "RST",
+      "offset": 0,
+      "ack": 0,
+      "payload": "",
+      "nonce": "YJgFkXCXSReVIORRq2JdVclGhLOGR8rG",
+      "inner": "BQAAAAAAAAAAAAAAAAAAAAA",
+      "frame": "YJgFkXCXSReVIORRq2JdVclGhLOGR8rGjW2bOprD8yAJtYgi-vSxoVW2z0Hyz14jSI-pCTwp4jXI"
+    }
+  ]
+}

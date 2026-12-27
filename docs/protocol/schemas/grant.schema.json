@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://batonly.ai/schemas/v1/grant.schema.json",
+  "title": "Batonly v1 grant",
+  "description": "B's signed policy for one A (grant.md). Skill policies (plain_chat included), modes and status are closed enums: an unknown value must never be read as permissive.",
+  "type": "object",
+  "required": ["v", "grant_id", "revision", "status", "provider", "requester", "issued_at", "expires_at", "agents", "caps", "concurrent_tasks", "timeouts", "restart", "signatures"],
+  "properties": {
+    "v": {"$ref": "common.schema.json#/$defs/version"},
+    "grant_id": {"$ref": "common.schema.json#/$defs/uuidv7"},
+    "revision": {"type": "integer", "minimum": 1},
+    "status": {"enum": ["active", "revoked"]},
+    "provider": {"$ref": "common.schema.json#/$defs/device_id"},
+    "requester": {"$ref": "common.schema.json#/$defs/device_id"},
+    "issued_at": {"$ref": "common.schema.json#/$defs/timestamp"},
+    "expires_at": {"oneOf": [{"$ref": "common.schema.json#/$defs/timestamp"}, {"type": "null"}]},
+    "agents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["agent_id", "skills", "default_skill_policy", "modes", "default_mode"],
+        "properties": {
+          "agent_id": {"$ref": "common.schema.json#/$defs/slug"},
+          "skills": {
+            "type": "object",
+            "propertyNames": {"type": "string", "minLength": 1, "maxLength": 128},
+            "additionalProperties": {"$ref": "#/$defs/skill_policy"}
+          },
+          "plain_chat": {"$comment": "Optional (#444): policy for a task with no skill_id. Absent: default_skill_policy applies (grant.md#plain-chat).", "$ref": "#/$defs/skill_policy"},
+          "default_skill_policy": {"$comment": "Policy for a skill not in skills; also for a task with no skill_id when plain_chat is absent.", "$ref": "#/$defs/skill_policy"},
+          "modes": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "common.schema.json#/$defs/mode"}},
+          "default_mode": {"$ref": "common.schema.json#/$defs/mode"},
+          "caps": {"$ref": "common.schema.json#/$defs/caps"},
+          "starter": {"$comment": "Optional: B pays for this requester's first tasks on this agent, in Mode 1, each capped at spend_usd (starter-tasks.md). Issued only on an agent whose modes hold 2 and no 1 (one A-paid copy to run in); ignored on any other agent.", "$ref": "#/$defs/agent_starter"}
+        },
+        "allOf": [
+          {"$comment": "default_mode must be one of modes; modes are a closed enum, so one clause per value.",
+           "if": {"properties": {"default_mode": {"const": 1}}, "required": ["default_mode"]}, "then": {"properties": {"modes": {"contains": {"const": 1}}}}},
+          {"if": {"properties": {"default_mode": {"const": 2}}, "required": ["default_mode"]}, "then": {"properties": {"modes": {"contains": {"const": 2}}}}},
+          {"if": {"properties": {"default_mode": {"const": 3}}, "required": ["default_mode"]}, "then": {"properties": {"modes": {"contains": {"const": 3}}}}}
+        ]
+      }
+    },
+    "caps": {"$ref": "common.schema.json#/$defs/caps"},
+    "concurrent_tasks": {"type": "integer", "minimum": 1, "maximum": 64},
+    "timeouts": {
+      "type": "object",
+      "required": ["approval_s", "input_s"],
+      "properties": {
+        "approval_s": {"type": "integer", "minimum": 300, "maximum": 604800},
+        "input_s": {"type": "integer", "minimum": 300, "maximum": 604800}
+      }
+    },
+    "restart": {
+      "type": "object",
+      "properties": {"auto_resubmit_max": {"type": "integer", "minimum": 0, "maximum": 3}}
+    },
+    "mode2": {
+      "type": "object",
+      "required": ["providers", "formats"],
+      "properties": {
+        "providers": {"type": "array", "minItems": 1, "items": {"enum": ["openrouter"]}},
+        "formats": {"type": "array", "minItems": 1, "items": {"enum": ["openai-chat-completions"]}},
+        "via_a": {"type": "boolean"}
+      }
+    },
+    "mode3": {
+      "type": "object",
+      "description": "B's limits for Mode 3 tasks; only with an agent that allows mode 3. Not closed: an unknown member is ignored",
+      "required": ["max_keep_s"],
+      "properties": {
+        "max_keep_s": {"type": "integer", "minimum": 0, "maximum": 86400, "description": "The longest keep_s a Mode 3 task may ask for; required, so 0 is written"}
+      }
+    },
+    "signatures": {"$ref": "common.schema.json#/$defs/jws_signatures"}
+  },
+  "if": {"properties": {"agents": {"contains": {"properties": {"modes": {"contains": {"const": 2}}}}}}},
+  "then": {"required": ["mode2"]},
+  "$defs": {
+    "skill_policy": {"enum": ["auto", "ask", "never"]},
+    "agent_starter": {
+      "type": "object",
+      "$comment": "The Rust parser is stricter than this schema: `integer` accepts tasks 3.0, Rust refuses it (starter-tasks.md section 2).",
+      "required": ["tasks", "spend_usd"],
+      "properties": {
+        "tasks": {"type": "integer", "minimum": 0, "maximum": 100},
+        "spend_usd": {"allOf": [{"$ref": "common.schema.json#/$defs/usd"}, {"not": {"pattern": "^0(\\.0+)?$"}}]}
+      }
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "v": 1,
+  "seq": 9,
+  "type": "a2a.event",
+  "body": {
+    "a2a_version": "1.0",
+    "event": {
+      "task": {
+        "id": "tsk-019a7a3e-7000-7000-8000-0000000001f1",
+        "contextId": "019a7a3e-5c00-7000-8000-0000000001c1",
+        "status": {
+          "state": "TASK_STATE_COMPLETED",
+          "timestamp": "2026-12-15T10:03:00Z"
+        },
+        "artifacts": [
+          {
+            "artifactId": "result",
+            "name": "Your trip plan",
+            "parts": [
+              {
+                "text": "Day 1: the old town. The museum opens at 9."
+              }
+            ]
+          }
+        ],
+        "metadata": {
+          "https://batonly.ai/ext/task/v1": {
+            "grant_id": "019a7a3e-4000-7000-8000-000000000101",
+            "agent_id": "shared",
+            "skill_id": "trip-planner",
+            "mode": 1,
+            "attempt": 1,
+            "card_id": "tsk-019a7a3e-7000-7000-8000-0000000001f1",
+            "version": 1,
+            "received_at": "2026-12-15T09:59:58Z",
+            "wall_clock_started_at": "2026-12-15T10:00:00Z",
+            "ended_at": "2026-12-15T10:03:00Z",
+            "web_pages": 2
+          }
+        }
+      }
+    }
+  }
+}

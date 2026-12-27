@@ -1,0 +1,4 @@
+# density  host=windows-amd64-server2025-azure (Microsoft Windows Server 2025 Datacenter)  msb=msb 0.7.14  date=2026-11-12T02:23:19Z
+parallel create of 10 sandboxes: 9702 ms
+10 idle sandboxes (512M each): total host WS=1159 MiB (per sandbox 116), private=5440 MiB (per sandbox 544)
+responsive: 10/10

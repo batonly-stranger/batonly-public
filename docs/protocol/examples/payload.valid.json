@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "seq": 17,
+  "type": "a2a.request",
+  "body": {
+    "a2a_version": "1.0",
+    "extensions": ["https://batonly.ai/ext/task/v1"],
+    "rpc": {
+      "jsonrpc": "2.0",
+      "id": "019a7a3e-5c00-7000-8000-0000000000a1",
+      "method": "SendMessage",
+      "params": {
+        "message": {
+          "messageId": "019a7a3e-5c00-7000-8000-0000000000a2",
+          "contextId": "019a7a3e-5c00-7000-8000-0000000000c1",
+          "role": "ROLE_USER",
+          "parts": [
+            {"text": "Summarise the attached report in five bullet points."},
+            {
+              "url": "batonly-blob:019a7a3e-6000-7000-8000-0000000000b1",
+              "filename": "report.pdf",
+              "mediaType": "application/pdf",
+              "metadata": {
+                "https://batonly.ai/ext/task/v1": {
+                  "blob": {
+                    "id": "019a7a3e-6000-7000-8000-0000000000b1",
+                    "size": 1048576,
+                    "sha256": "47DEQpj8HBSa-_TImW-5JCeuQeRkm5NMpJWZG3hSuFU",
+                    "key": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8",
+                    "alg": "chunked-xchacha20poly1305-v1",
+                    "chunk": 65536,
+                    "expires_at": "2026-11-19T14:02:00Z"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "configuration": {"acceptedOutputModes": ["text/plain", "text/markdown"], "returnImmediately": true}
+      }
+    },
+    "task": {
+      "grant_id": "019a7a3e-4000-7000-8000-000000000001",
+      "grant_revision": 3,
+      "agent_id": "research",
+      "skill_id": "summarise",
+      "mode": 2,
+      "caps": {"spend_usd": "0.50", "wall_clock_s": 7200, "turns": 200},
+      "credential": {
+        "credential_id": "019a7a3e-5c00-7000-8000-0000000000e1",
+        "provider": "openrouter",
+        "format": "openai-chat-completions",
+        "base_url": "https://openrouter.ai/api/v1",
+        "api_key": "sk-or-v1-EXAMPLE-NOT-A-REAL-KEY",
+        "limit_usd": "0.50",
+        "expires_at": "2026-11-13T16:06:00Z"
+      }
+    }
+  }
+}

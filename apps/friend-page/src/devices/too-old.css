@@ -1,0 +1,11 @@
+/* The one sentence for a browser too old for the friend's page (C41, #1442; browser-check.mjs). Light, like the page.
+   It shows by itself, with no script, in a browser that lacks `:has()` or `contain-intrinsic-size: auto` (older than
+   every promised browser, N8); in a browser that has both it shows only when the page's start-up check fails
+   (<html data-too-old>). While Dee's sentence is not given it is empty and shows nothing. */
+.too-old { margin: 2rem 1rem; color: #000; background: #fff; font-size: 1.125rem; line-height: 1.4; }
+.too-old:empty { display: none; }
+@supports selector(:has(a)) and (contain-intrinsic-size: auto 1px) {
+  .too-old { display: none; }
+}
+html[data-too-old] .too-old:not(:empty) { display: block; }
+html[data-too-old] #app { display: none; }

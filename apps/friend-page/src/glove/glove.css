@@ -1,0 +1,88 @@
+/* The glove and the pass (C35). No colour and no time lives here: tokens.mjs sets them as custom properties
+   (--glove-line, --glove-pale, --glove-name on a glove; --t-* and --e-* on the stage). Only shapes and places. */
+
+.glove { position: absolute; width: var(--glove-size, 104px); height: var(--glove-size, 104px); pointer-events: none; }
+.glove.small { --glove-size: 36px; position: relative; display: inline-block; }
+.glove-layer { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.glove.flip .glove-layer { transform: rotate(180deg); }
+.glove-layer.back { z-index: 1; }
+.glove-layer.front { z-index: 3; }
+.glove .line { fill: var(--glove-line); stroke: var(--glove-line); }
+.glove .pale { fill: var(--glove-pale); stroke: none; }
+.glove .th { transform: rotate(0deg); transition: transform var(--t-thumb, 300ms) var(--e-thumb, ease) var(--thumb-delay, 0ms); }
+.glove[data-held] .th { transform: rotate(-92deg); }
+
+.glove-tag {
+  position: absolute; z-index: 4; left: 50%; transform: translateX(-50%); white-space: nowrap;
+  font-size: 10.5px; font-weight: 700; letter-spacing: .01em; line-height: 1.3;
+  background: #fff; color: var(--glove-name); border-radius: 999px; padding: 2px 9px; box-shadow: 0 1px 3px rgba(0, 0, 0, .18);
+  /* A long owner name (shortened to 30 characters, C33) still fits the table on a narrow phone: the tag ends in an
+     ellipsis at the table's width (the stage is its container). */
+  max-width: calc(100cqw - 16px); overflow: hidden; text-overflow: ellipsis; box-sizing: border-box;
+}
+.glove.small .glove-tag { font-size: 9px; padding: 1px 6px; bottom: -14px; }
+.glove-tag:empty { display: none; }
+
+/* the table */
+.pass-stage {
+  --H: 528px; --cw: 236px; --ch: 300px; --ct: 166px;
+  --fy: calc(46px + var(--ch) * var(--hs, .42) / 2 - var(--ct) - var(--ch) / 2);
+  position: relative; height: var(--H); flex: none; overflow: hidden; container-type: inline-size; perspective: 1200px; user-select: none; -webkit-user-select: none;
+}
+.slot { position: absolute; left: 0; right: 0; height: 0; }
+.slot .glove { left: calc(50% - var(--glove-size) / 2); }
+.slot.near { top: calc(var(--ct) + var(--ch) - 54px); }
+.slot.near .glove { --glove-size: 104px; }
+.slot.near .glove-tag { top: 87px; }
+.slot.far { top: 9.5px; }
+.slot.far .glove { --glove-size: 76px; }
+.slot.far .glove-tag { top: -3.5px; }
+
+.crd {
+  position: absolute; z-index: 2; left: calc(50% - var(--cw) / 2); top: var(--ct); width: var(--cw); height: var(--ch);
+  transform-style: preserve-3d; touch-action: none; cursor: grab;
+  transform: translate(var(--tx, 0px), var(--ty, 0px)) scale(var(--sc, 1)) rotateZ(var(--rz, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform var(--t-cross, 950ms) var(--e-card, ease) var(--t-cross-delay, 100ms);
+}
+/* A finger's slide on the card's face (C41): the face, and the card drawn in it, are scroll boxes, and a scroll box
+   decides its own touch-action, so the card's `none` above did not reach them: a phone took a slide started on the
+   face for a scroll and cancelled it (pointercancel), and the card went back. While the card can be slid (in the
+   friend's hand, front side up) they take a one-finger slide too; two fingers still zoom the page. A box to type in
+   keeps its own scrolling.
+   A card whose front is taller than its face has the slide off (data-no-slide, C41; Dee, 15 Dec): one finger scrolls it. */
+.pass-stage[data-hold="friend"][data-face="f"]:not([data-no-slide]) .face.ft,
+.pass-stage[data-hold="friend"][data-face="f"]:not([data-no-slide]) .face.ft > * { touch-action: pinch-zoom; }
+.pass-stage[data-no-slide] .crd { cursor: default; }
+.pass-stage[data-hold="far"] .crd { --tx: 0px; --ty: var(--fy); --sc: var(--hs, .42); --rz: var(--tilt, -3deg); cursor: default; touch-action: auto; }
+.pass-stage[data-face="b"] .crd { --ry: 180deg; }
+.pass-stage.drag .crd { transition: none; cursor: grabbing; }
+.pass-stage.enter .crd { animation: glove-rise var(--t-rise, 500ms) var(--e-rise, ease) both; }
+@keyframes glove-rise { from { transform: translate(0px, 70px) scale(.94); opacity: 0; } }
+
+.face { position: absolute; inset: 0; background: #fff; border-radius: 16px; overflow: auto; -webkit-backface-visibility: hidden; backface-visibility: hidden; box-shadow: 0 12px 30px rgba(0, 0, 0, .13), 0 1px 3px rgba(0, 0, 0, .06); }
+.face.bk { transform: rotateY(180deg); padding: .75rem; box-sizing: border-box; } /* the piece clears the round corners */
+.pass-stage[data-face="f"] .face.bk, .pass-stage[data-face="b"] .face.ft { pointer-events: none; }
+
+/* Reading the piece (C37 on a phone; #1791, Tess on a real Android phone): once the card has turned over into the
+   friend's hand (pass-view.mjs sets data-reading after the turn), it lies flat in the page, as wide as the table and as
+   tall as the piece, so the piece is read in full in the page's own scroll, not in a box inside the card. The friend's
+   glove sits under the card and never covers it. Nothing is slid from here. */
+.pass-stage[data-reading] { height: auto; overflow: visible; perspective: none; }
+.pass-stage[data-reading] .crd {
+  /* its own top, not the turning card's (--ct): the space under the agent's glove halved (Dee, 16 Dec) */
+  position: relative; left: auto; top: auto; width: auto; height: auto; margin: 126px 0 0;
+  transform: none; transition: none; animation: none; touch-action: auto; cursor: auto;
+}
+.pass-stage[data-reading] .face.ft { display: none; }
+.pass-stage[data-reading] .face.bk { position: relative; inset: auto; transform: none; overflow: visible; padding: 1rem; }
+.pass-stage[data-reading] .slot.near { position: relative; top: auto; height: 7.5rem; margin-top: .75rem; }
+
+/* the words under the card (C36) fade in after the card has crossed: put class "glove-words" on them */
+.glove-words { opacity: 0; pointer-events: none; transition: opacity var(--t-words, 300ms) var(--e-words, ease) var(--t-words-delay, 750ms); }
+.pass-stage[data-hold="far"] .glove-words.when-far, .pass-stage[data-hold="friend"] .glove-words.when-friend { opacity: 1; pointer-events: auto; }
+
+/* Reduced motion: nothing moves; the card and thumbs change place at once. (tokens.mjs sets the times to 0 too.) */
+@media (prefers-reduced-motion: reduce) {
+  .glove .th, .crd, .glove-words { transition: none !important; }
+  .pass-stage.enter .crd { animation: none !important; }
+}

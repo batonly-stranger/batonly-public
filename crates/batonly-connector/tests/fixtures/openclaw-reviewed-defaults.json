@@ -1,0 +1,738 @@
+{
+ "hooks": {
+  "boot-md": "faecb3507099502fcf2fe5b890717ed6d84f3fee204d3bfe7ff5b3136b11d4a2",
+  "bootstrap-extra-files": "e737f2529b4a9d02f627dc8b106ba9df2b50ca0673396a5b1306f80bd4b56876",
+  "command-logger": "c2a3aafe8e978bb5b908e6021aed8cb8c3c0e3af6dccfd26933a6d3566fdcecb",
+  "compaction-notifier": "9d5a0580eb9036adc337a2ec7cd0159a6f4c6aa1216726a8c9ac9973a9241ebe",
+  "session-memory": "4302ed63e9653dca862cad43bb1ea49b818fb53a8e1f57a61a278a5f32b6d249"
+ },
+ "plugins": {
+  "alibaba": {
+   "activation": {
+    "onStartup": false
+   },
+   "autoEnableWhenConfiguredProviders": null,
+   "contracts": {
+    "videoGenerationProviders": [
+     "alibaba"
+    ]
+   },
+   "enabledByDefault": true,
+   "enabledByDefaultOnPlatforms": null,
+   "kind": null
+  },
+  "anthropic": {
+   "activation": {
+    "onStartup": true
+   },
+   "autoEnableWhenConfiguredProviders": null,
+   "contracts": {
+    "mediaUnderstandingProviders": [
+     "anthropic"
+    ],
+    "usageProviders": [
+     "anthropic"
+    ]
+   },
+   "enabledByDefault": true,
+   "enabledByDefaultOnPlatforms": null,
+   "kind": null
+  },
+  "apple-fm": {
+   "activation": {
+    "onStartup": false
+   },
+   "autoEnableWhenConfiguredProviders": [
+    "apple-fm"
+   ],
+   "contracts": null,
+   "enabledByDefault": null,
+   "enabledByDefaultOnPlatforms": [
+    "darwin"
+   ],
+   "kind": null
+  },
+  "azure-speech": {
+   "activation": {
+    "onStartup": false
+   },
+   "autoEnableWhenConfiguredProviders": null,
+   "contracts": {
+    "speechProviders": [
+     "azure-speech",
+     "azure"
+    ]
+   },
+   "enabledByDefault": true,
+   "enabledByDefaultOnPlatforms": null,
+   "kind": null
+  },
+  "bonjour": {
+   "activation": {
+    "onStartup": true
+   },
+   "autoEnableWhenConfiguredProviders": null,
+   "contracts": null,
+   "enabledByDefault": null,
+   "enabledByDefaultOnPlatforms": [
+    "darwin"
+   ],
+   "kind": null
+  },
+  "browser": {
+   "activation": {
+    "onConfigPaths": [
+     "browser"
+    ],
+    "onStartup": true
+   },
+   "autoEnableWhenConfiguredProviders": null,
+   "contracts": {
+    "tools": [
+     "browser"
+    ]
+   },
+   "enabledByDefault": true,
+   "enabledByDefaultOnPlatforms": null,
+   "kind": null
+  },
+  "canvas": {
+   "activation": {
+    "onStartup": true
+   },
+   "autoEnableWhenConfiguredProviders": null,
+   "contracts": {
+    "tools": [
+     "canvas"
+    ]
+   },
+   "enabledByDefault": true,
+   "enabledByDefaultOnPlatforms": null,
+   "kind": null
+  },
+  "clawrouter": {
+   "activation": {
+    "onConfigPaths": [
+     "models.providers.clawrouter"
+    ],
+    "onStartup": false
+   },
+   "autoEnableWhenConfiguredProviders": null,
+   "contracts": {
+    "usageProviders": [
+     "clawrouter"
+    ]
+   },
+   "enabledByDefault": true,
+   "enabledByDefaultOnPlatforms": null,
+   "kind": null
+  },
+  "copilot-proxy": {
+   "activation": {
+    "onStartup": false
+   },
+   "autoEnableWhenConfiguredProviders": [
+    "copilot-proxy"
+   ],
+   "contracts": null,
+   "enabledByDefault": true,
+   "enabledByDefaultOnPlatforms": null,
+   "kind": null
+  },
+  "cua-computer": {
+   "activation": {
+    "onStartup": true
+   },
+   "autoEnableWhenConfiguredProviders": null,
+   "contracts": null,
+   "enabledByDefault": true,
+   "enabledByDefaultOnPlatforms": null,
+   "kind": null
+  },
+  "deepgram": {
+   "activation": {
+    "onStartup": false
+   },
+   "autoEnableWhenConfiguredProviders": null,
+   "contracts": {
+    "mediaUnderstandingProviders": [
+     "deepgram"
+    ],
+    "realtimeTranscriptionProviders": [
+     "deepgram"
+    ]
+   },
+   "enabledByDefault": true,
+   "enabledByDefaultOnPlatforms": null,
+   "kind": null
+  },
+  "device-pair": {
+   "activation": {
+    "onStartup": true
+   },
+   "autoEnableWhenConfiguredProviders": null,
+   "contracts": null,
+   "enabledByDefault": true,
+   "enabledByDefaultOnPlatforms": null,
+   "kind": null
+  },
+  "document-extract": {
+   "activation": {
+    "onStartup": false
+   },
+   "autoEnableWhenConfiguredProviders": null,
+   "contracts": {
+    "documentExtractors": [
+     "pdf"
+    ]
+   },
+   "enabledByDefault": true,
+   "enabledByDefaultOnPlatforms": null,
+   "kind": null
+  },
+  "elevenlabs": {
+   "activation": {
+    "onStartup": false
+   },
+   "autoEnableWhenConfiguredProviders": null,
+   "contracts": {
+    "mediaUnderstandingProviders": [
+     "elevenlabs"
+    ],
+    "realtimeTranscriptionProviders": [
+     "elevenlabs"
+    ],
+    "speechProviders": [
+     "elevenlabs"
+    ]
+   },
+   "enabledByDefault": true,
+   "enabledByDefaultOnPlatforms": null,
+   "kind": null
+  },
+  "fal": {
+   "activation": {
+    "onStartup": false
+   },
+   "autoEnableWhenConfiguredProviders": null,
+   "contracts": {
+    "imageGenerationProviders": [
+     "fal"
+    ],
+    "musicGenerationProviders": [
+     "fal"
+    ],
+    "videoGenerationProviders": [
+     "fal"
+    ]
+   },
+   "enabledByDefault": true,
+   "enabledByDefaultOnPlatforms": null,
+   "kind": null
+  },
+  "file-transfer": {
+   "activation": {
+    "onStartup": true
+   },
+   "autoEnableWhenConfiguredProviders": null,
+   "contracts": {
+    "tools": [
+     "file_fetch",
+     "dir_list",
+     "dir_fetch",
+     "file_write"
+    ]
+   },
+   "enabledByDefault": true,
+   "enabledByDefaultOnPlatforms": null,
+   "kind": null
+  },
+  "geolocation": {
+   "activation": {
+    "onStartup": true
+   },
+   "autoEnableWhenConfiguredProviders": null,
+   "contracts": null,
+   "enabledByDefault": true,
+   "enabledByDefaultOnPlatforms": null,
+   "kind": null
+  },
+  "github": {
+   "activation": {
+    "onStartup": true
+   },
+   "autoEnableWhenConfiguredProviders": null,
+   "contracts": {
+    "gatewayMethodDispatch": [
+     "authenticated-request"
+    ]
+   },
+   "enabledByDefault": true,
+   "enabledByDefaultOnPlatforms": null,
+   "kind": null
+  },
+  "github-copilot": {
+   "activation": {
+    "onStartup": false
+   },
+   "autoEnableWhenConfiguredProviders": null,
+   "contracts": {
+    "embeddingProviders": [
+     "github-copilot"
+    ],
+    "usageProviders": [
+     "github-copilot"
+    ]
+   },
+   "enabledByDefault": true,
+   "enabledByDefaultOnPlatforms": null,
+   "kind": null
+  },
+  "google": {
+   "activation": {
+    "onStartup": false
+   },
+   "autoEnableWhenConfiguredProviders": [
+    "google",
+    "google-gemini-cli",
+    "google-vertex"
+   ],
+   "contracts": {
+    "embeddingProviders": [
+     "gemini"
+    ],
+    "imageGenerationProviders": [
+     "google"
+    ],
+    "mediaUnderstandingProviders": [
+     "google"
+    ],
+    "musicGenerationProviders": [
+     "google"
+    ],
+    "realtimeVoiceProviders": [
+     "google"
+    ],
+    "speechProviders": [
+     "google"
+    ],
+    "videoGenerationProviders": [
+     "google"
+    ],
+    "webSearchProviders": [
+     "gemini"
+    ]
+   },
+   "enabledByDefault": true,
+   "enabledByDefaultOnPlatforms": null,
+   "kind": null
+  },
+  "huggingface": {
+   "activation": {
+    "onStartup": false
+   },
+   "autoEnableWhenConfiguredProviders": null,
+   "contracts": null,
+   "enabledByDefault": true,
+   "enabledByDefaultOnPlatforms": null,
+   "kind": null
+  },
+  "kie": {
+   "activation": {
+    "onStartup": false
+   },
+   "autoEnableWhenConfiguredProviders": null,
+   "contracts": {
+    "videoGenerationProviders": [
+     "kie"
+    ]
+   },
+   "enabledByDefault": true,
+   "enabledByDefaultOnPlatforms": null,
+   "kind": null
+  },
+  "linux-node": {
+   "activation": {
+    "onStartup": true
+   },
+   "autoEnableWhenConfiguredProviders": null,
+   "contracts": null,
+   "enabledByDefault": true,
+   "enabledByDefaultOnPlatforms": null,
+   "kind": null
+  },
+  "litellm": {
+   "activation": {
+    "onStartup": false
+   },
+   "autoEnableWhenConfiguredProviders": null,
+   "contracts": {
+    "imageGenerationProviders": [
+     "litellm"
+    ]
+   },
+   "enabledByDefault": true,
+   "enabledByDefaultOnPlatforms": null,
+   "kind": null
+  },
+  "lmstudio": {
+   "activation": {
+    "onStartup": false
+   },
+   "autoEnableWhenConfiguredProviders": null,
+   "contracts": {
+    "embeddingProviders": [
+     "lmstudio"
+    ]
+   },
+   "enabledByDefault": true,
+   "enabledByDefaultOnPlatforms": null,
+   "kind": null
+  },
+  "memory-core": {
+   "activation": {
+    "onStartup": false
+   },
+   "autoEnableWhenConfiguredProviders": null,
+   "contracts": {
+    "tools": [
+     "intent",
+     "memory_get",
+     "memory_search"
+    ]
+   },
+   "enabledByDefault": null,
+   "enabledByDefaultOnPlatforms": null,
+   "kind": "memory"
+  },
+  "microsoft": {
+   "activation": {
+    "onStartup": false
+   },
+   "autoEnableWhenConfiguredProviders": null,
+   "contracts": {
+    "speechProviders": [
+     "microsoft",
+     "edge"
+    ]
+   },
+   "enabledByDefault": true,
+   "enabledByDefaultOnPlatforms": null,
+   "kind": null
+  },
+  "microsoft-foundry": {
+   "activation": {
+    "onStartup": false
+   },
+   "autoEnableWhenConfiguredProviders": null,
+   "contracts": {
+    "imageGenerationProviders": [
+     "microsoft-foundry"
+    ]
+   },
+   "enabledByDefault": true,
+   "enabledByDefaultOnPlatforms": null,
+   "kind": null
+  },
+  "minimax": {
+   "activation": {
+    "onStartup": false
+   },
+   "autoEnableWhenConfiguredProviders": [
+    "minimax",
+    "minimax-portal"
+   ],
+   "contracts": {
+    "imageGenerationProviders": [
+     "minimax",
+     "minimax-portal"
+    ],
+    "mediaUnderstandingProviders": [
+     "minimax",
+     "minimax-portal"
+    ],
+    "musicGenerationProviders": [
+     "minimax",
+     "minimax-portal"
+    ],
+    "speechProviders": [
+     "minimax"
+    ],
+    "usageProviders": [
+     "minimax"
+    ],
+    "videoGenerationProviders": [
+     "minimax",
+     "minimax-portal"
+    ],
+    "webSearchProviders": [
+     "minimax"
+    ]
+   },
+   "enabledByDefault": true,
+   "enabledByDefaultOnPlatforms": null,
+   "kind": null
+  },
+  "nvidia": {
+   "activation": {
+    "onStartup": false
+   },
+   "autoEnableWhenConfiguredProviders": null,
+   "contracts": null,
+   "enabledByDefault": true,
+   "enabledByDefaultOnPlatforms": null,
+   "kind": null
+  },
+  "ollama": {
+   "activation": {
+    "onStartup": true
+   },
+   "autoEnableWhenConfiguredProviders": null,
+   "contracts": {
+    "embeddingProviders": [
+     "ollama"
+    ],
+    "tools": [
+     "node_inference"
+    ],
+    "usageProviders": [
+     "ollama"
+    ],
+    "webSearchProviders": [
+     "ollama"
+    ]
+   },
+   "enabledByDefault": true,
+   "enabledByDefaultOnPlatforms": null,
+   "kind": null
+  },
+  "openai": {
+   "activation": {
+    "onStartup": true
+   },
+   "autoEnableWhenConfiguredProviders": null,
+   "contracts": {
+    "decisionProviders": [
+     "openai"
+    ],
+    "embeddingProviders": [
+     "openai"
+    ],
+    "imageGenerationProviders": [
+     "openai"
+    ],
+    "mediaUnderstandingProviders": [
+     "openai"
+    ],
+    "realtimeTranscriptionProviders": [
+     "openai"
+    ],
+    "realtimeVoiceProviders": [
+     "openai"
+    ],
+    "speechProviders": [
+     "openai"
+    ],
+    "usageProviders": [
+     "openai"
+    ]
+   },
+   "enabledByDefault": true,
+   "enabledByDefaultOnPlatforms": null,
+   "kind": null
+  },
+  "opencode-go": {
+   "activation": {
+    "onStartup": false
+   },
+   "autoEnableWhenConfiguredProviders": null,
+   "contracts": {
+    "mediaUnderstandingProviders": [
+     "opencode-go"
+    ]
+   },
+   "enabledByDefault": true,
+   "enabledByDefaultOnPlatforms": null,
+   "kind": null
+  },
+  "openrouter": {
+   "activation": {
+    "onStartup": false
+   },
+   "autoEnableWhenConfiguredProviders": null,
+   "contracts": {
+    "imageGenerationProviders": [
+     "openrouter"
+    ],
+    "mediaUnderstandingProviders": [
+     "openrouter"
+    ],
+    "musicGenerationProviders": [
+     "openrouter"
+    ],
+    "speechProviders": [
+     "openrouter"
+    ],
+    "usageProviders": [
+     "openrouter"
+    ],
+    "videoGenerationProviders": [
+     "openrouter"
+    ]
+   },
+   "enabledByDefault": true,
+   "enabledByDefaultOnPlatforms": null,
+   "kind": null
+  },
+  "runway": {
+   "activation": {
+    "onStartup": false
+   },
+   "autoEnableWhenConfiguredProviders": null,
+   "contracts": {
+    "videoGenerationProviders": [
+     "runway"
+    ]
+   },
+   "enabledByDefault": true,
+   "enabledByDefaultOnPlatforms": null,
+   "kind": null
+  },
+  "senseaudio": {
+   "activation": {
+    "onStartup": false
+   },
+   "autoEnableWhenConfiguredProviders": null,
+   "contracts": {
+    "mediaUnderstandingProviders": [
+     "senseaudio"
+    ]
+   },
+   "enabledByDefault": true,
+   "enabledByDefaultOnPlatforms": null,
+   "kind": null
+  },
+  "sglang": {
+   "activation": {
+    "onStartup": false
+   },
+   "autoEnableWhenConfiguredProviders": null,
+   "contracts": null,
+   "enabledByDefault": true,
+   "enabledByDefaultOnPlatforms": null,
+   "kind": null
+  },
+  "talk-voice": {
+   "activation": {
+    "onStartup": true
+   },
+   "autoEnableWhenConfiguredProviders": null,
+   "contracts": {
+    "tools": [
+     "talk_voice"
+    ]
+   },
+   "enabledByDefault": true,
+   "enabledByDefaultOnPlatforms": null,
+   "kind": null
+  },
+  "together": {
+   "activation": {
+    "onStartup": false
+   },
+   "autoEnableWhenConfiguredProviders": null,
+   "contracts": {
+    "videoGenerationProviders": [
+     "together"
+    ]
+   },
+   "enabledByDefault": true,
+   "enabledByDefaultOnPlatforms": null,
+   "kind": null
+  },
+  "tts-local-cli": {
+   "activation": {
+    "onStartup": false
+   },
+   "autoEnableWhenConfiguredProviders": null,
+   "contracts": {
+    "speechProviders": [
+     "tts-local-cli",
+     "cli"
+    ]
+   },
+   "enabledByDefault": true,
+   "enabledByDefaultOnPlatforms": null,
+   "kind": null
+  },
+  "vllm": {
+   "activation": {
+    "onStartup": false
+   },
+   "autoEnableWhenConfiguredProviders": null,
+   "contracts": null,
+   "enabledByDefault": true,
+   "enabledByDefaultOnPlatforms": null,
+   "kind": null
+  },
+  "web-readability": {
+   "activation": {
+    "onStartup": false
+   },
+   "autoEnableWhenConfiguredProviders": null,
+   "contracts": {
+    "webContentExtractors": [
+     "readability"
+    ]
+   },
+   "enabledByDefault": true,
+   "enabledByDefaultOnPlatforms": null,
+   "kind": null
+  },
+  "xai": {
+   "activation": {
+    "onStartup": false
+   },
+   "autoEnableWhenConfiguredProviders": null,
+   "contracts": {
+    "imageGenerationProviders": [
+     "xai"
+    ],
+    "mediaUnderstandingProviders": [
+     "xai"
+    ],
+    "realtimeTranscriptionProviders": [
+     "xai"
+    ],
+    "realtimeVoiceProviders": [
+     "xai",
+     "grok-voice",
+     "xai-realtime-voice"
+    ],
+    "speechProviders": [
+     "xai"
+    ],
+    "tools": [
+     "code_execution",
+     "x_search"
+    ],
+    "usageProviders": [
+     "xai"
+    ],
+    "videoGenerationProviders": [
+     "xai"
+    ],
+    "webSearchProviders": [
+     "grok"
+    ]
+   },
+   "enabledByDefault": true,
+   "enabledByDefaultOnPlatforms": null,
+   "kind": null
+  }
+ },
+ "slots": {
+  "contextEngine": "legacy",
+  "memory": "memory-core"
+ }
+}

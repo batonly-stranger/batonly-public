@@ -1,0 +1,135 @@
+{
+  "name": "Research assistant",
+  "description": "Reads, searches and summarises. Shared by Sam.",
+  "version": "1",
+  "supportedInterfaces": [
+    {
+      "url": "batonly:_BgVrUQAQABSoFL7u3fE4uRoh1nd585rFQanIXZMFt4/agents/research",
+      "protocolBinding": "JSONRPC",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "capabilities": {
+    "extensions": [
+      {
+        "uri": "https://batonly.ai/ext/compute/v1",
+        "description": "Batonly compute modes and caps",
+        "params": {
+          "v": 1,
+          "agent_id": "research",
+          "provider": "_BgVrUQAQABSoFL7u3fE4uRoh1nd585rFQanIXZMFt4",
+          "grant_id": "019a7a3e-4000-7000-8000-000000000001",
+          "grant_revision": 3,
+          "card_revision": 5,
+          "issued_at": "2026-11-12T14:05:00Z",
+          "runtime": {
+            "kind": "openclaw"
+          },
+          "modes": [
+            {
+              "mode": 1
+            },
+            {
+              "mode": 2,
+              "formats": [
+                "openai-chat-completions"
+              ],
+              "providers": [
+                "openrouter"
+              ],
+              "models": [
+                "openai/gpt-4o-mini"
+              ]
+            }
+          ],
+          "default_mode": 2,
+          "caps": {
+            "spend_usd": "2.00",
+            "wall_clock_s": 3600,
+            "turns": 400
+          },
+          "limits": {
+            "max_inline_text_bytes": 32768,
+            "max_result_inline_bytes": 131072,
+            "accepts_files": true,
+            "max_file_bytes": 104857600,
+            "file_media_types": [
+              "text/*",
+              "application/pdf"
+            ]
+          },
+          "isolation": "shared",
+          "behaviour": {
+            "progress": "state-only",
+            "runtime_may_rerun_after_restart": true
+          },
+          "features": [
+            "blob.v1"
+          ],
+          "skills": {
+            "summarise": {
+              "runs_in": [
+                "chat"
+              ]
+            },
+            "web-research": {
+              "runs_in": [
+                "chat",
+                "mode3"
+              ]
+            },
+            "send-email": {
+              "runs_in": [
+                "chat"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "uri": "https://batonly.ai/ext/task/v1",
+        "description": "Batonly task sidecar and metadata",
+        "required": true
+      }
+    ]
+  },
+  "defaultInputModes": [
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "text/plain",
+    "text/markdown"
+  ],
+  "skills": [
+    {
+      "id": "summarise",
+      "name": "Summarise",
+      "description": "Summarise a document or page",
+      "tags": [
+        "writing"
+      ]
+    },
+    {
+      "id": "web-research",
+      "name": "Web research",
+      "description": "Search the web and report with sources",
+      "tags": [
+        "research"
+      ]
+    },
+    {
+      "id": "send-email",
+      "name": "Send email",
+      "description": "Send an email from B's account (B approves each task)",
+      "tags": [
+        "email"
+      ]
+    }
+  ],
+  "signatures": [
+    {
+      "protected": "eyJhbGciOiJFZERTQSIsImJ0eSI6ImFnZW50LWNhcmQiLCJraWQiOiJfQmdWclVRQVFBQlNvRkw3dTNmRTR1Um9oMW5kNTg1ckZRYW5JWFpNRnQ0IiwidHlwIjoiSk9TRSJ9",
+      "signature": "R-3epi3jySdAq7UuFqM9yKmffJ2CF0WWNL03dcTyO3_8d-uCM1CXcUCCe9aNumAgh3F5eevCG6gwxaoFQ0ZIAw"
+    }
+  ]
+}

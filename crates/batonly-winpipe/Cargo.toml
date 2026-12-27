@@ -1,0 +1,34 @@
+[package]
+name = "batonly-winpipe"
+description = "Windows facts and settings with no safe binding (the server of a named pipe, the owners of TCP listeners and connections, owner-only folder access lists, the connector's owner-only control pipe and its same-user checks, the desktop app's running sign, a named mutex, a named event that asks the app to close, a child that inherits only its input pipe, the route to an address, and the console's echo while a key is typed): one of the four shipped crates in Batonly that may use unsafe, with batonly-sharing-icon, batonly-mac-notices and batonly-core-wasm"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lib]
+path = "src/lib.rs"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_System_Pipes", "Win32_System_Registry", "Win32_System_SystemInformation", "Win32_NetworkManagement_IpHelper", "Win32_NetworkManagement_Ndis", "Win32_Networking_WinSock", "Win32_Security", "Win32_Security_Authorization", "Win32_Storage_FileSystem", "Win32_System_SystemServices", "Win32_System_Threading", "Win32_UI_WindowsAndMessaging", "Win32_NetworkManagement_NetManagement", "Win32_Security_Authentication_Identity", "Win32_System_WindowsProgramming", "Win32_System_Console"] }
+# The control pipe's instances (#387 PR E2c): tokio's named pipe types, made
+# here because the one call that takes a security descriptor is `unsafe`.
+# Already in the workspace; Windows only.
+tokio = { workspace = true, features = ["net"] }
+
+[target.'cfg(windows)'.dev-dependencies]
+tokio = { workspace = true, features = ["rt", "macros", "net"] }
+tempfile.workspace = true
+
+# Not the workspace's lints: the workspace forbids `unsafe_code`, which no
+# crate can allow again. Here it is denied, and allowed on the one call.
+[lints.rust]
+unsafe_code = "deny"
+missing_docs = "deny"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+undocumented_unsafe_blocks = "deny"

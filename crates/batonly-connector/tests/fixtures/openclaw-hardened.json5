@@ -1,0 +1,46 @@
+// Spike #1's hardened shared agent (HARDEN=1 ./run.sh setup), as the
+// connector's template writes it: host exec, file, automation and node tools
+// denied for the shared agent only, in its own workspace.
+{
+  gateway: { mode: "local", port: 18801, bind: "loopback" },
+  // Memory dreaming off for the whole gateway (#428).
+  plugins: { entries: { "memory-core": { config: { dreaming: { enabled: false } } }, "deep-research": { enabled: false } } },
+  agents: {
+    ownership: "explicit",
+    defaults: {
+      model: { primary: "fake/fake-model" },
+      systemAgent: { agentId: "main" },
+      // What OpenClaw pins on its first multi-agent config write (#183).
+      heartbeat: { agentId: "main" },
+    },
+    entries: {
+      // B's own agent keeps its tools.
+      main: { workspace: "/state/workspace-main" },
+      shared: {
+        workspace: "/state/batonly-shared/shared",
+        tools: {
+          profile: "coding",
+          deny: ["group:runtime", "group:fs", "group:automation", "group:nodes", "cron", "gateway", "nodes", "ls", "read", "write", "edit", "apply_patch", "exec", "process", "code_execution", "secrets", "web_search", "web_fetch", "x_search", "memory_search", "memory_get", "presence", "sessions", "sessions_list", "sessions_history", "sessions_search", "conversations_list", "conversations_send", "conversations_turn", "sessions_send", "sessions_spawn", "github_identity_status", "github_publish", "agents_wait", "sessions_yield", "subagents", "session_status", "suggest_task", "dismiss_task", "browser", "screen", "theme", "dashboard", "terminal", "portal", "canvas", "show_widget", "message", "heartbeat_respond", "automations", "plugins", "openclaw", "computer", "mobile_ui", "decision_evaluate", "agents_list", "get_goal", "create_goal", "update_goal", "progress_card", "ask_user", "skill_workshop", "skills_search", "skills_read", "view_image", "image_generate", "music_generate", "video_generate", "transcripts", "tts", "pdf", "dir_fetch", "dir_list", "file_fetch", "file_write", "intent", "node_inference", "talk_voice", "sessions_create", "github_read", "github_search", "personal_instructions", "skill_library", "deep_research"],
+        },
+        // The approved shared skills (#427, OC-09): none.
+        skills: [],
+      },
+      // Only exec denied: file tools still read B's disk.
+      "half-shared": {
+        workspace: "/state/workspace-half",
+        tools: { profile: "coding", deny: ["group:runtime"] },
+      },
+      // Individual tool names instead of the groups: not trusted.
+      "by-name": {
+        workspace: "/state/workspace-by-name",
+        tools: { profile: "coding", deny: ["exec", "process", "read", "write", "edit", "apply_patch", "ls"] },
+      },
+      // Denied, but re-allowed by name: precedence untested, so not trusted.
+      "re-allowed": {
+        workspace: "/state/workspace-re-allowed",
+        tools: { profile: "coding", deny: ["group:runtime", "group:fs"], allow: ["exec"] },
+      },
+    },
+  },
+  channels: { a2a: { enabled: true, exposeAgents: ["shared"] } },
+}

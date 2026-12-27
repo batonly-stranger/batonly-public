@@ -1,0 +1,7 @@
+diff --git a/scripts/ci/windows-runner/job-completed.ps1 b/scripts/ci/windows-runner/job-completed.ps1
+index 1111111..2222222 100644
+--- a/scripts/ci/windows-runner/job-completed.ps1
++++ b/scripts/ci/windows-runner/job-completed.ps1
+@@ -1,2 +1,2 @@
+-$limit = 4
++$limit = 5

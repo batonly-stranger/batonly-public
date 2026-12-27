@@ -1,0 +1,21 @@
+{
+  "description": "invite.request body rules (invite.md § Messages, envelope.md#inner-payload). Every listed error must occur, and no other.",
+  "errors": [
+    {
+      "path": "/body",
+      "keyword": "additionalProperties",
+      "why": "the request is closed: the friend's side sends no free text about itself, so nothing it sends can become a name on the owner's side (N15)"
+    },
+    {
+      "path": "/body",
+      "keyword": "required",
+      "property": "proof",
+      "why": "a request without the proof over the transcript cannot be checked, and is never answered"
+    },
+    {
+      "path": "/body/kind",
+      "keyword": "enum",
+      "why": "the kind of device is one value of a closed list"
+    }
+  ]
+}

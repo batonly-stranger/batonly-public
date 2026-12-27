@@ -1,0 +1,37 @@
+{
+  "description": "Inner payload and a2a.request body rules (envelope.md#inner-payload, task-lifecycle.md#submitting-a-task). Every listed error must occur, and no other.",
+  "errors": [
+    {
+      "path": "/seq",
+      "keyword": "minimum",
+      "why": "seq starts at 1"
+    },
+    {
+      "path": "/body/a2a_version",
+      "keyword": "const",
+      "why": "only A2A 1.0 crosses the relay"
+    },
+    {
+      "path": "/body/extensions",
+      "keyword": "contains",
+      "why": "requests must list the task extension"
+    },
+    {
+      "path": "/body/rpc/id",
+      "keyword": "type",
+      "why": "JSON-RPC ids are UUIDv7 strings"
+    },
+    {
+      "path": "/body/task",
+      "keyword": "required",
+      "property": "credential",
+      "why": "a Mode 2 task needs a credential"
+    },
+    {
+      "path": "/body/task/caps",
+      "keyword": "required",
+      "property": "spend_usd",
+      "why": "a Mode 2 task needs a spend cap"
+    }
+  ]
+}

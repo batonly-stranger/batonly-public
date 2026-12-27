@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "agent_id": "research",
+  "provider": "_BgVrUQAQABSoFL7u3fE4uRoh1nd585rFQanIXZMFt4",
+  "grant_id": "019a7a3e-4000-7000-8000-000000000001",
+  "grant_revision": 3,
+  "card_revision": 5,
+  "issued_at": "2026-11-12T14:05:00Z",
+  "runtime": {"kind": "openclaw"},
+  "modes": [{"mode": 1}],
+  "default_mode": 1,
+  "caps": {"spend_usd": "2.00", "wall_clock_s": 3600, "turns": 400},
+  "limits": {"max_inline_text_bytes": 32768, "max_result_inline_bytes": 131072},
+  "behaviour": {"progress": "state-only"},
+  "isolation": "per_requester",
+  "conversation_epoch": "5F0C1A2B3D4E",
+  "retention": {"after_revoke_days": 400}
+}

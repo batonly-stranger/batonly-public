@@ -1,0 +1,6 @@
+diff --git a/docs/dev/guided-setup-checklist-mac.md b/docs/dev/guided-setup-checklist-mac.md
+index 1111111..2222222 100644
+--- a/docs/dev/guided-setup-checklist-mac.md
++++ b/docs/dev/guided-setup-checklist-mac.md
+@@ -3,1 +3,2 @@
++The test is gated with `#[cfg(windows)]`.

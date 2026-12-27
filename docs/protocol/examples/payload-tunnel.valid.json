@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "seq": 4,
+  "type": "tunnel.request",
+  "body": {
+    "task_id": "019a7a3e-7000-7000-8000-0000000000d1",
+    "client_key": "U1TDw55SP0x13ArCbIsZAvRHsG878VBGHDp-nHErxX4"
+  }
+}

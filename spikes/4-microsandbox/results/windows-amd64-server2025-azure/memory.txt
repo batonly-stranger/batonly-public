@@ -1,0 +1,7 @@
+# memory  host=windows-amd64-server2025-azure (Microsoft Windows Server 2025 Datacenter)  msb=msb 0.7.14  date=2026-11-12T02:22:20Z
+[512M] idle: host WS=116 MiB private=544 MiB  guest: mem-512M    running    0.00 / 2c    55.0 MiB / 512.0 MiB    0 B / 0 B      0 B / 0 B       6.9s
+[512M] after +300MiB in guest: host WS=359 MiB private=544 MiB
+[512M] 10s after freeing:       host WS=123 MiB private=544 MiB  (does memory return to host?)
+[2G] idle: host WS=150 MiB private=2089 MiB  guest: mem-2G    running    0.01 / 2c    115.5 MiB / 2.0 GiB    0 B / 0 B      0 B / 85 B      5.7s
+[2G] after +300MiB in guest: host WS=453 MiB private=2089 MiB
+[2G] 10s after freeing:       host WS=167 MiB private=2089 MiB  (does memory return to host?)

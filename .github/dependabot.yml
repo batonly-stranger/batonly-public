@@ -1,0 +1,62 @@
+# Dependabot version updates (SC-15): weekly, a few pull requests at a time
+# once switched on (see OFF FOR NOW below).
+# GitHub reads this file from the default branch only, and opens the pull
+# requests against it.
+#
+# A release must be at least a week old before it is proposed (cooldown), so
+# a version published and withdrawn within days never reaches a pull request.
+# Security updates are a repository setting and ignore the cooldown.
+#
+# Not covered here, on purpose: scripts/contract/openclaw-lock (the OpenClaw
+# pin moves only after the contract suite and a review, see versions.env) and
+# docs/protocol/requirements.txt (regenerated with hashes from requirements.in).
+#
+# OFF FOR NOW: every entry has open-pull-requests-limit: 0, so Dependabot
+# opens no version-update pull requests. Its pull requests come from a branch
+# in this repository, not a fork. Every job runs on GitHub-hosted runners,
+# whoever opened the pull request. Switching updates on is still decided when
+# the repository goes public; to do it, raise the limits (3 for cargo, 2 for
+# the others). Dependabot security updates are a repository setting, not this
+# file: they stay off until that decision, and their pull requests would run
+# on hosted runners too.
+version: 2
+updates:
+  - package-ecosystem: cargo
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+    cooldown:
+      default-days: 7
+
+  - package-ecosystem: npm
+    directory: /apps/desktop
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+    cooldown:
+      default-days: 7
+
+  - package-ecosystem: npm
+    directory: /apps/friend-page
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+    cooldown:
+      default-days: 7
+
+  - package-ecosystem: npm
+    directory: /apps/friend-page/deploy/wrangler
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+    cooldown:
+      default-days: 7
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+    cooldown:
+      default-days: 7

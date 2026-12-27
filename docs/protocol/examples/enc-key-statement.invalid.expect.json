@@ -1,0 +1,26 @@
+{
+  "description": "Encryption key statement shape rules (pairing.md#device-identity). Every listed error must occur, and no other.",
+  "errors": [
+    {
+      "path": "",
+      "keyword": "required",
+      "property": "sig",
+      "why": "an unsigned statement"
+    },
+    {
+      "path": "",
+      "keyword": "additionalProperties",
+      "why": "the statement is closed: an extra member would be signed but ignored"
+    },
+    {
+      "path": "/kid",
+      "keyword": "pattern",
+      "why": "kid is 11 base64url characters (8 bytes)"
+    },
+    {
+      "path": "/created_at",
+      "keyword": "pattern",
+      "why": "timestamps are RFC 3339 UTC with Z"
+    }
+  ]
+}

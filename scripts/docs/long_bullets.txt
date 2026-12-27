@@ -1,0 +1,54 @@
+# Bullets and paragraphs of docs/dev/connector.md over 2,000 characters on 17 Dec 2026,
+# untouched since (scripts/docs/long_bullets.py). One per line: the hash of its words,
+# its length and its start. Never add a line: cut a long bullet you change instead.
+cec657bcdca3f10c 3281 Each device keeps its state in one directory: `--data-dir DI
+7be7ac3d7b15413e 2266 **Containers: a group-writable folder above an existing data
+d0c927bad9bf291b 2370 - **The Beta Terms, once (C79, #1692).** Sharing does not st
+d231ce8eefa08e25 3722 **A personal subscription login is a warning (#525).** If a 
+c4f92a5ea30ad9db 2096 **The relay.** The connector uses the relay its paired devic
+eb64032e369e0f62 2779 **The model key in a file (`api_key_file`, Phase 2B G3).** A
+4182fcd404161a55 3325 - **Reviewed runtime releases.** The connector serves only t
+c0196863cd5aa919 2393 **The OpenClaw program on a Mac (#1351).** An app opened fro
+ac8529b5a515068e 4514 **Who else can change the Hermes program (#1342).** Running 
+eab515478d839e39 14280 - **OpenClaw** (#72): the adapter writes the shared agent's 
+13a6414bdbaf7cf1 3804 After a kill, OpenClaw 2026.11.3's session recovery re-runs 
+b656069e76ceb4d9 2772 **Routing and where a task ran.** Two template bindings rout
+56420267a299c852 5985 - **Hermes** (#73): the connector writes the shared agent's 
+8b325adc08176370 2246 - **fake**: for tests and trying the flow; every task comple
+5736f23c85d49482 2371 - **Windows (E2c).** The endpoint is the named pipe `\\.\pip
+445be4ec4a6518d1 2145 - **Events (F1).** The connector keeps its last 1,024 events
+726ca20b4c18e53d 2028 - **Lists (G1).** Read off the async threads from the same l
+529d4d7774ac57f5 2694 - **Config writes (H2).** `config.update {patch, preview_id,
+b07255d4dad55cae 3435 **Cancels** (#289 PR 2). A's `CancelTask` is split in two. T
+7ba08981ddcc4609 2100 Admission also guards the Mode 2 key: from before the proxy 
+031ff29c1f41fc7d 4596 Two facts hold free tasks back: B's pause by hand (`pause`, 
+f0a60342fd4da679 3224 - **OpenClaw:** the connector copies the approved `SKILL.md`
+cba67076b31639c9 4175 - **Cards** (C18, #1419, [card.md](../protocol/card.md)). An
+2fb9dc01710bd4b0 3388 - **The home's own addresses (C74, #1622, `lookup/home.rs`, 
+5a4c025386e2fdd0 2579 - **The switch (C27).** `sharing.lookups_on {agent}` (Dialog
+5157ac8f6bc6e548 2540 - **Web search (C63, built, not released).** The tool's seco
+cd6c695147f2949e 2594 - **The attempt host.** `Orchestrator::set_mode3_host` insta
+ab889992d4774c46 2166 **Watching and stopping A's tasks** (#388, #389). `connector
+74657ab36f43eb92 4126 **Re-issuing** (#392). When the device already has a live gr
+e6cc4ea4fd7cac7c 3688 - **The rule.** A grant to a requester is refused when it na
+94ca36602f8ab97d 2028 - **A revocation that has not finished.** A revocation store
+300845eb5f260590 2442 - **The owner's notices (C16 part 4, #1417).** On a proxy se
+e257020b151dc7e2 4150 - **Doctor (12c 6a2 B5i).** `batonly connector doctor` has a
+0b4e0e63c7794cc0 2286 - **Hermes copies: the home follows the proxy (#425 B5k, pla
+cd346c6c9c0f3b83 3321 The connector bounds every task anyway. `[caps] default_wall
+a0bbe3c45f8d88f5 2878 A log that starts with a `log_restarted` record ("log starte
+b9447ef1eaac6c2a 3200 A skill granted `ask` (`--skill send-email=ask`) puts each t
+3fd26541b28c6ceb 4896 **Erase your relay data** (`batonly connector relay erase [-
+11b375d9045e3506 4481 **When you unpair A** (`batonly pair remove <peer>` on B's c
+ecd24d219be6cb2c 2150 - **How it clears.** A valid newer `identity.update` from th
+5c7f74bb85aeebf7 2177 - **The owner's notices** (C49, `daemon/owner_notices.rs`). 
+c0dbed621494c3f7 2319 - The connector's template appends a rule to that hint (`pla
+dc6f557feb057c37 5152 **Mode 2 on A.** A task runs in Mode 2 only when the send na
+e5e45667a99fcf6b 3146 **B's free tasks on A (12q, A4).** `batonly task send <peer>
+2e71c3c655b3b32d 5384 - **OpenClaw:** 2026.11.3 has no config key for an agent's o
+c2a588c4dc7419fc 2159 - **Hermes** (#204): `CancelTask` only marks the task cancel
+4e569e703d6e0082 5496 - **Refused for a stale key** (#446). A peer that no longer 
+6e9c2c1c50a71c5f 2555 - **Lifetime and other answers.** An envelope whose lifetime
+8d08cf40dcd3bde9 4903 - **Stages.** OpenClaw: template and readiness, send and pol
+850cdbbd9c08628d 2372 **Unpairings that wait on their agent copies** (#425, #786).
+ab722dd3091eca50 2326 **The context tombstone key** (#786 item 3; instances.md § 2

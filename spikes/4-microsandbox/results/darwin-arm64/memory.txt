@@ -1,0 +1,7 @@
+# memory  host=darwin-arm64  msb=msb 0.7.14  date=2026-11-11T18:32:40Z
+[512M] idle: host RSS=118 MiB  guest: 2c 56.8 MiB
+[512M] after +300MiB in guest: host RSS=362 MiB
+[512M] 10s after freeing:       host RSS=362 MiB  (does memory return to host?)
+[2G] idle: host RSS=153 MiB  guest: 2c 97.7 MiB
+[2G] after +300MiB in guest: host RSS=456 MiB
+[2G] 10s after freeing:       host RSS=457 MiB  (does memory return to host?)

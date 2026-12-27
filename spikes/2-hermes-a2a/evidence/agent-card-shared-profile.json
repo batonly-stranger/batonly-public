@@ -1,0 +1,54 @@
+{
+  "name": "Hermes shared",
+  "description": "Hermes profile 'shared' exposed over A2A.",
+  "url": "http://127.0.0.1:19901/shared/",
+  "version": "1.0.0",
+  "provider": {
+    "organization": "Hermes Agent",
+    "url": "http://127.0.0.1:19901/shared/"
+  },
+  "supportedInterfaces": [
+    {
+      "url": "http://127.0.0.1:19901/shared/",
+      "protocolBinding": "JSONRPC",
+      "protocolVersion": "1.0",
+      "tenant": "shared"
+    }
+  ],
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": true,
+    "stateTransitionHistory": false,
+    "extendedAgentCard": false
+  },
+  "defaultInputModes": [
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "toolset.file",
+      "name": "file",
+      "description": "Hermes 'file' capabilities",
+      "tags": [
+        "file",
+        "patch",
+        "read_file",
+        "search_files",
+        "write_file"
+      ]
+    },
+    {
+      "id": "toolset.terminal",
+      "name": "terminal",
+      "description": "Hermes 'terminal' capabilities",
+      "tags": [
+        "terminal",
+        "process_manage",
+        "terminal"
+      ]
+    }
+  ]
+}

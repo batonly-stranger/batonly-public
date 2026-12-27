@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Run a command inside the isolated spike-5 environment: ./with-env <cmd> [args...]
+. "$(dirname "$0")/env.sh"
+cd "$SPIKE5"
+exec "$@"

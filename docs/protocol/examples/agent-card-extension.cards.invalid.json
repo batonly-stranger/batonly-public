@@ -1,0 +1,105 @@
+{
+  "v": 1,
+  "agent_id": "shared",
+  "provider": "_BgVrUQAQABSoFL7u3fE4uRoh1nd585rFQanIXZMFt4",
+  "grant_id": "019a7a3e-4000-7000-8000-000000000101",
+  "grant_revision": 1,
+  "card_revision": 2,
+  "issued_at": "2026-12-14T08:05:00Z",
+  "runtime": {
+    "kind": "hermes"
+  },
+  "modes": [
+    {
+      "mode": 1
+    }
+  ],
+  "default_mode": 1,
+  "caps": {
+    "wall_clock_s": 3600
+  },
+  "limits": {
+    "max_inline_text_bytes": 32768,
+    "max_result_inline_bytes": 131072,
+    "accepts_files": true,
+    "max_file_bytes": 16384,
+    "max_total_file_bytes": 16384,
+    "file_media_types": [
+      "text/*",
+      "application/json",
+      "application/xml",
+      "application/yaml",
+      "application/x-yaml",
+      "application/toml"
+    ]
+  },
+  "behaviour": {
+    "progress": "state-only",
+    "cancel_stops_runtime": true
+  },
+  "isolation": "per_requester",
+  "conversation_epoch": "0a1b2c3d4e5f",
+  "retention": {
+    "after_revoke_days": 0,
+    "after_expiry_days": 30
+  },
+  "cards": {},
+  "skills": {
+    "trip-planner": {
+      "runs_in": [
+        "chat"
+      ],
+      "card": {
+        "sentence": [
+          {
+            "text": "Plan a trip for me."
+          }
+        ],
+        "files": false
+      }
+    },
+    "summarise": {
+      "runs_in": [
+        "chat"
+      ],
+      "card": {
+        "sentence": [
+          {
+            "text": "Summarise this "
+          },
+          {
+            "gap": "kind of text",
+            "word": "article"
+          },
+          {
+            "text": " in "
+          },
+          {
+            "gap": "how long"
+          },
+          {
+            "text": "."
+          }
+        ]
+      }
+    },
+    "recipe-ideas": {
+      "runs_in": [
+        "chat"
+      ],
+      "card": {
+        "sentence": [
+          {
+            "text": "Use Recipe ideas for "
+          },
+          {
+            "gap": "what you need",
+            "text": "dinner"
+          }
+        ],
+        "files": false,
+        "finished_text": "Use Recipe ideas for dinner."
+      }
+    }
+  }
+}

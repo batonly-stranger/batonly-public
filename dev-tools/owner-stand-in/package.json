@@ -1,0 +1,10 @@
+{
+  "name": "batonly-owner-stand-in",
+  "private": true,
+  "type": "module",
+  "description": "BATONLY-DEV-ONLY-STAND-IN: a stand-in for the owner's computer, to build and test the friend's page against. Development and test only; never shipped.",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test --test-timeout=30000 test/*.test.mjs"
+  }
+}

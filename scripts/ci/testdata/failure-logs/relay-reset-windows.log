@@ -1,0 +1,8 @@
+# REAL excerpt of CI job 145037008666 (clippy + test, windows-latest, win-runner-2, 4 Dec 2026): relay close-frame reset (#1037, fixed in 1279a6fa).
+2026-12-04T13:12:29.9640424Z test repeated_rate_limit_violations_close_4008 ... FAILED
+2026-12-04T13:12:30.2836042Z ---- repeated_rate_limit_violations_close_4008 stdout ----
+2026-12-04T13:12:30.2837078Z thread 'repeated_rate_limit_violations_close_4008' (24480) panicked at crates\batonly-relay\tests\protocol.rs:814:23:
+2026-12-04T13:12:30.2838263Z Ws(Io(Os { code: 10054, kind: ConnectionReset, message: "An existing connection was forcibly closed by the remote host." }))
+2026-12-04T13:12:30.2840188Z     repeated_rate_limit_violations_close_4008
+2026-12-04T13:12:30.2841025Z test result: FAILED. 33 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.93s
+2026-12-04T13:12:30.5031474Z ##[error]Process completed with exit code 1.

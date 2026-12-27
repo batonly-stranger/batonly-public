@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://batonly.ai/schemas/v1/enc-key-statement.schema.json",
+  "title": "Batonly v1 encryption key statement",
+  "description": "See pairing.md#device-identity. sig is Ed25519 by device_id over 'batonly-enc-key-v1' 0x0A JCS(statement without sig). Verifiers also check that kid is the key ID of enc_pk, that expires_at is after created_at and, for identity.update, that created_at is later than the pinned statement's.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["device_id", "enc_pk", "kid", "created_at", "expires_at", "sig"],
+  "properties": {
+    "device_id": {"$ref": "common.schema.json#/$defs/device_id"},
+    "enc_pk": {"$ref": "common.schema.json#/$defs/key32"},
+    "kid": {"$ref": "common.schema.json#/$defs/key_id"},
+    "created_at": {"$ref": "common.schema.json#/$defs/timestamp"},
+    "expires_at": {"$ref": "common.schema.json#/$defs/timestamp"},
+    "sig": {"$ref": "common.schema.json#/$defs/ed25519_sig"}
+  }
+}

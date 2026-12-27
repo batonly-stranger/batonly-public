@@ -1,0 +1,10 @@
+# mount  host=windows-amd64-server2025-azure (Microsoft Windows Server 2025 Datacenter)  msb=msb 0.7.14  date=2026-11-12T02:15:42Z
+read host file in guest:   hello-from-host
+guest write seen on host:  from-guest  owner=BUILTIN\Administrators
+parent of mount visible?:  bin dev etc home lib media mnt opt proc root run sbin srv sys tmp usr var work
+host profile visible?:     ls: /Users: No such file or directory ls: /mnt/c: No such file or directory ls: /c: No such file or directory
+host symlink to C:\...\etc\hosts read in guest: head: /work/escape: Symbolic link loop
+guest symlink on host -> exists, attributes=Archive, link type=, target= (risk if A's app follows links)
+256 MiB write via mount: 7250 ms (35 MiB/s), read: 923 ms (277 MiB/s)
+2000 small files: mount 43876 ms vs guest rootfs 574 ms
+host-native 256 MiB write for comparison: 2045 ms

@@ -1,0 +1,22 @@
+# C106 (#1853): a denied keychain prompt in the Share window
+
+Written 17 Dec 2026 by Bob's builder. Petra's added acceptance line; Tess, Mac, 17 Dec. After a denied keychain prompt the connector log said `key_store_canceled`, the main window showed Dee's words for it (PR 1917), and the Share window stayed on "Sharing is starting…", then "Sharing is taking a while". Stacked on PR 1916 (the stale Share window) and after PRs 1915 and 1917 (the emitter of the code).
+
+## What changed
+- `ShareStart` ("Share your agent") and `ShareAgain` ("Turn sharing on") ask the connector why it did not start (`startError`, the main window's read) at each read of their wait, and again after the wait ran out. On `key_store_canceled` they show Dee's sentence (`failureFor("key_store_canceled")`, PR 1917, unchanged), with the button "Turn sharing on", and stop: no more waiting and no more re-reading. Never "Sharing is taking a while" for this case.
+- `ShareStart`: while it keeps reading after the wait (C106), a failed read asks too. `ShareAgain`: the denied words are their own box (`deniedBox`) that comes before every other state of the screen (also "stopped" after "on", and "Almost there"), a later "on" read or a press of the button takes them away, and the button presses "Turn sharing on" (`keepSharing(true)`), not "Check again". A denial that comes only after the wait ran out is seen by the slow re-read and by the end of the wait.
+- `start_error.rs` (Randy, Steerer): a start-error log line older than the last "Turn sharing on" is ignored. The log is never rotated, and a line stays "fresh" for 100 s, so a second press within 100 s of a Deny would otherwise report the old denial again. The press records its time (`keychain_denied::note_start`, called with the marker's `clear`, in `connector/last-start`), and `newest_error_since` skips lines at or before it.
+- Self-review found and fixed: a read of an older watch that ends late no longer sets the denied flag of the next one; a read of "on" that comes while the denial is being asked wins; `ShareStart` keeps the denied words when its window is fronted again (the system question closing); the time of the press is also recorded on Windows (the Windows service paths).
+- Not touched: the log-line-to-code mapping (`start_error.rs`, PR 1915/1917), the marker, `failure.ts`.
+
+## Why the first version did not work on the Mac (Tess, bb9c4e6f)
+The `sharing` window's capability (`capabilities/sharing.json`) grants only its own commands (`windows::WINDOW_ONLY`). `ShareStart` asked `connector_start_error`, which is `main`'s: Tauri refused the call, `startDenied()` caught the error and said "no denial", so the denied words never reached that window (the main window read the same code fine). Fix: `sharing_start_error`, a `sharing`-window-only, read-only command (label check first, `windows::WINDOW_ONLY`, granted in `sharing.json`, listed in guard.md and the threat model) that answers exactly what `connector_start_error` answers: a code or null, nothing from the log. The tests of the first version mocked the API and could not see this; `src/lib/sharingWindowCommands.test.ts` now reads every screen the `sharing` window imports and fails on a command it calls that `sharing.json` does not grant.
+
+## Other commands the sharing window's screens call and sharing.json does not grant
+None that run in that window. The scan finds three in `SixWordsSwitch.svelte` (`six_words_state`, `six_words_on`, `sharing_open`): the branch of Settings' switch in `main` (`inSharing` false); in the `sharing` window it calls `sharing_six_words` and `sharing_six_words_set`, which are granted. They are named in the test with that reason, so a new one is a decision.
+
+## Tests
+`components/shareDenied.svelte.test.ts` (both screens: the exact sentence, at once, after the wait, opened on with sharing read as off, the button, closing stops the reads, the code the command gives), `start_error_stale_tests.rs` and `keychain_denied_start_tests.rs` (the second press within 100 s). What is not tested by a machine: the connector actually writing `key_store_canceled` and the Mac keychain prompt (Tess).
+
+## Real-machine: Mac
+Tess: Deny the keychain prompt when sharing starts, then press Turn sharing on again within 100 s: the Share window must show Dee's words for a denied prompt (and the button), stop waiting, and a third press must ask again. Also deny once and wait over two minutes.

@@ -1,0 +1,8 @@
+# getrandom has no default source on wasm32-unknown-unknown. The custom
+# backend calls this crate's __getrandom_v03_custom, which asks the page's
+# crypto.getRandomValues (an import), so no wasm-bindgen is needed.
+[target.wasm32-unknown-unknown]
+rustflags = ['--cfg', 'getrandom_backend="custom"']
+
+[build]
+target = "wasm32-unknown-unknown"

@@ -1,0 +1,64 @@
+# What Batonly works with
+
+Batonly works with two AI agent runtimes on the sharer's computer: OpenClaw and Hermes Agent. This page lists the versions we have tested, the system each test ran on, when it ran, and who confirmed it.
+
+<!-- works-with:start -->
+| Runtime | Version | System | Tested | Confirmed by |
+| --- | --- | --- | --- | --- |
+| Hermes Agent | b5f15a6d3188e94f815d504d5ebbeb926e1bd08a (Python 3.14) | Linux x86_64 | 2026-12-24 | batonly-bot (run 1955) |
+| Hermes Agent | b5f15a6d3188e94f815d504d5ebbeb926e1bd08a (Python 3.14) | Windows x86_64 | 2026-12-24 | batonly-bot (run 1955) |
+| OpenClaw | 2026.11.3 (Node 24.22.3) | Linux x86_64 | 2026-12-24 | batonly-bot (run 1955) |
+<!-- works-with:end -->
+
+## How this table is kept true
+
+The table is generated from these sources and cannot drift from them:
+
+- `scripts/contract/versions.env`: the pinned versions (`OPENCLAW_PINNED`, `NODE_VERSION`, `HERMES_PINNED`, `HERMES_PYTHON`). These are the versions Batonly supports ([docs/dev/scope.md](dev/scope.md), rule 1).
+- `.github/workflows/runtime-contract.yml`: the pinned legs of the runtime contract tests, and the system each leg runs on.
+- `docs/works-with-runs.json`: the latest successful runtime-contract run for each pinned leg: the date, who confirmed it, the run number and the job. It is taken from GitHub's workflow runs and their jobs, and refreshed with `python3 -I scripts/docs/works_with.py --refresh` (needs the `gh` command signed in).
+- `docs/works-with-outside.json`: confirmed tests by people outside the project (see below).
+
+`python3 -I scripts/docs/works_with.py --write` regenerates the table between the markers. `--check` fails when the table in this file differs from those sources, when a leg of the workflow has no run in `docs/works-with-runs.json`, or when a run's version is not the pin in `versions.env`. The `--check` step runs in CI, so a pin bump or a new leg that forgets this table fails the build. Rows are kept sorted by runtime, system, version and who confirmed them.
+
+## Other runtime versions: "not supported yet"
+
+If someone reports a problem with an OpenClaw or Hermes version that is not in the table above, it is **not supported yet**, and it is not a Batonly bug. Nobody chases it ([docs/dev/scope.md](dev/scope.md), rules 1 and 2). Add the label `not supported yet` to the issue or pull request and post this standard answer:
+
+> Thanks for the report. That runtime version is not in the supported table on this page, so it is not supported yet. It is not a Batonly bug and we do not chase it. We support a version only after its contract tests pass and its settings are reviewed ([docs/dev/scope.md](dev/scope.md), rule 1). Running the contract tests against it and posting the result helps (see [CONTRIBUTING.md](../CONTRIBUTING.md)).
+
+This wording is interim: the one file of sentences, [docs/bot-words.md](bot-words.md) (R11, worded by Dee, draft until the maintainer approves it), will own the final words and replace the answer above once he does.
+
+The label is made in the repository with this name, colour and description:
+
+```sh
+gh api -X POST repos/<owner>/<repo>/labels \
+  -f name='not supported yet' -f color=d4c5f9 \
+  -f description='A runtime version outside the tested table. Not a bug; not supported yet; we do not chase it.'
+```
+
+It is reversible with `gh api -X DELETE 'repos/<owner>/<repo>/labels/not%20supported%20yet'`.
+
+## Confirmed tests by outside people
+
+A confirmed test by a person outside the project adds a row with their name and a link to their report. To add one, edit `docs/works-with-outside.json` and add an object to `"tests"`:
+
+```json
+{
+  "name": "Alex",
+  "runtime": "hermes",
+  "version": "b5f15a6d3188e94f815d504d5ebbeb926e1bd08a",
+  "system": "macOS arm64",
+  "date": "2026-12-24",
+  "link": "https://github.com/<owner>/<repo>/issues/123"
+}
+```
+
+`runtime` is `openclaw` or `hermes`. `version` is the runtime version tested, `system` is the computer and operating system, `date` is `YYYY-MM-DD`, and `link` is the public issue, pull request or discussion with the contract test result. Then run:
+
+```sh
+python3 -I scripts/docs/works_with.py --write
+python3 -I scripts/docs/works_with.py --check
+```
+
+The rows are sorted with the others and checked by `--check` in CI.

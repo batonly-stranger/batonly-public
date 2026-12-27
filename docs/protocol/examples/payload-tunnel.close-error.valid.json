@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "seq": 10,
+  "type": "tunnel.close",
+  "body": {
+    "task_id": "019a7a3e-7000-7000-8000-0000000000d1",
+    "tunnel_id": "019a7a3e-7400-7000-8000-0000000000f1",
+    "reason": "error",
+    "detail": "ssh_auth_failed"
+  }
+}

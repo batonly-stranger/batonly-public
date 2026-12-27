@@ -1,0 +1,13 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "decide",
+  "description": "The decision box for one card (N10, section 2.7). It shows one friend's card as plain text and may decide only that card. It may call only the commands windows.rs gives it (WINDOW_ONLY): decide_card, decide_open_card and decide_close, each of which also checks the caller's label and takes no card argument. No event, window, webview or plugin API.",
+  "windows": [
+    "decide"
+  ],
+  "permissions": [
+    "allow-decide-card",
+    "allow-decide-open-card",
+    "allow-decide-close"
+  ]
+}

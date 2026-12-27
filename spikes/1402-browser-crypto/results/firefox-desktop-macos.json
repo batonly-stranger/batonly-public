@@ -1,0 +1,342 @@
+{
+  "label": "firefox-desktop-macos",
+  "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:162.0) Gecko/20100101 Firefox/162.0",
+  "at": "2026-12-13T20:40:44.873Z",
+  "results": [
+    {
+      "name": "info: wasm batonly-core loaded",
+      "ok": true,
+      "detail": "387790 bytes, 12 ms to fetch and compile"
+    },
+    {
+      "name": "core: envelope: sender device ID",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "core: envelope: recipient public key and kid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "core: envelope: shared secret",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "core: envelope: key",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "core: envelope: padded length",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "core: envelope: JCS header",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "core: envelope: ciphertext byte for byte",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "core: envelope: signature byte for byte",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "core: envelope: whole envelope",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "core: envelope: opens with envelope::open",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "core: pairing: relay token",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "core: pairing: JCS transcript",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "core: pairing: request proof",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "core: pairing: accept proof",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "core: pairing: commitment",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "core: pairing: code hash",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "core: pairing: safety code words",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "core: pairing: re-verification",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "core: blob: empty: sealed byte for byte",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "core: blob: empty: opens",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "core: blob: short: sealed byte for byte",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "core: blob: short: opens",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "core: blob: two chunks: sealed byte for byte",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "core: blob: two chunks: opens",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "core: jcs: canonical cases",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "core: jcs: rejected cases",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "core: jcs: non-canonical base64url rejected",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webcrypto: Ed25519 key made non-extractable",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webcrypto: Ed25519 private key refuses pkcs8 export",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webcrypto: Ed25519 private key refuses jwk export",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webcrypto: Ed25519 private key refuses wrapKey",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webcrypto: Ed25519 public key exports raw (32 bytes)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webcrypto: X25519 key made non-extractable",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webcrypto: X25519 private key refuses pkcs8 export",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webcrypto: X25519 private key refuses jwk export",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webcrypto: X25519 private key refuses wrapKey",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webcrypto: X25519 public key exports raw (32 bytes)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webcrypto: imported Ed25519 key is non-extractable",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "split seal: ciphertext matches the vector byte for byte",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "info: Ed25519 signature equals the vector's (RFC 8032 deterministic)",
+      "ok": true,
+      "detail": "yes"
+    },
+    {
+      "name": "webcrypto: vector signature passes strict Ed25519 in the core",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "core envelope::open accepts the WebCrypto-signed vector envelope",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webcrypto: X25519 deriveBits equals the vector's shared secret",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "split open: vector payload recovered",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "round trip: core seal -> WebCrypto key opens it",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "round trip: WebCrypto-signed envelope -> core envelope::open",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "relay auth: WebCrypto signature passes strict Ed25519 in the core",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "relay auth: a tampered signature is refused",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webcrypto: X25519 with a low-order public key is refused",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "speed: one seal+sign+open round",
+      "ok": true,
+      "detail": "0.50 ms"
+    },
+    {
+      "name": "info: navigator.storage.persist() granted",
+      "ok": true,
+      "detail": "no answer in 3 s (the browser asks the person)"
+    },
+    {
+      "name": "info: IndexedDB gives back a ECDSA P-256 private key as",
+      "ok": true,
+      "detail": "[object CryptoKey]"
+    },
+    {
+      "name": "info: IndexedDB gives back a ECDH P-256 private key as",
+      "ok": true,
+      "detail": "[object CryptoKey]"
+    },
+    {
+      "name": "info: IndexedDB gives back a Ed25519 private key as",
+      "ok": true,
+      "detail": "[object CryptoKey]"
+    },
+    {
+      "name": "info: IndexedDB gives back a Ed25519 public key as",
+      "ok": true,
+      "detail": "[object CryptoKey]"
+    },
+    {
+      "name": "info: IndexedDB gives back a X25519 private key (non-extractable) as",
+      "ok": true,
+      "detail": "[object CryptoKey]"
+    },
+    {
+      "name": "info: IndexedDB gives back a X25519 private key (extractable) as",
+      "ok": true,
+      "detail": "[object CryptoKey]"
+    },
+    {
+      "name": "info: IndexedDB gives back a X25519 public key as",
+      "ok": true,
+      "detail": "[object CryptoKey]"
+    },
+    {
+      "name": "persistence: Ed25519 key reads back from IndexedDB on the same page",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "persistence: X25519 key reads back from IndexedDB on the same page",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "persistence: Ed25519 key read back after a reload",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "persistence: Ed25519 key still non-extractable and refuses export after the reload",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "persistence: the kept Ed25519 key still signs (strict verify in the core)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "persistence: X25519 key read back after a reload",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "persistence: X25519 key still non-extractable and refuses export after the reload",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "persistence: the kept X25519 key still opens envelopes",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

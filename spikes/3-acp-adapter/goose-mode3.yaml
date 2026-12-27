@@ -1,0 +1,29 @@
+# Copied to the isolated Goose config by `GOOSE_M3_CONFIG=1 ./run.sh goose-mode3` (spike #3, F6).
+# Mode 3: disable the built-in extensions whose tools act on B's machine, and the
+# extension manager (which would let the agent turn them back on), so only the
+# remote-exec MCP server passed in session/new.mcpServers can run commands.
+extensions:
+  developer:
+    enabled: false
+    type: builtin
+    name: developer
+  extensionmanager:
+    enabled: false
+    type: platform
+    name: extensionmanager
+  apps:
+    enabled: false
+    type: platform
+    name: apps
+  summon:
+    enabled: false
+    type: platform
+    name: summon
+  analyze:
+    enabled: false
+    type: platform
+    name: analyze
+  tree:
+    enabled: false
+    type: platform
+    name: tree

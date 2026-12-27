@@ -1,0 +1,6 @@
+{
+  "op": "err",
+  "rid": "1",
+  "code": "relay.stream_timeout",
+  "message": "no peer attached"
+}

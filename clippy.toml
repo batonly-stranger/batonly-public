@@ -1,0 +1,2 @@
+# Product names that clippy's doc_markdown lint would otherwise ask to backtick.
+doc-valid-idents = ["OpenClaw", "OpenRouter", "OpenAI", ".."]

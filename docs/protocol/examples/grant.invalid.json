@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "grant_id": "019a7a3e-4000-7000-8000-000000000001",
+  "revision": 0,
+  "status": "paused",
+  "provider": "_BgVrUQAQABSoFL7u3fE4uRoh1nd585rFQanIXZMFt4",
+  "requester": "ORzrGjr8HgyE59W8BZKqsK4e62nHDagZVoualL-iw9k",
+  "issued_at": "2026-11-12T14:05:00Z",
+  "expires_at": null,
+  "agents": [
+    {
+      "agent_id": "research",
+      "skills": {"summarise": "sometimes"},
+      "plain_chat": "allow",
+      "default_skill_policy": "auto",
+      "modes": [2, 4],
+      "default_mode": 2
+    }
+  ],
+  "caps": {"spend_usd": 2.0},
+  "concurrent_tasks": 2,
+  "timeouts": {"approval_s": 86400, "input_s": 86400},
+  "restart": {"auto_resubmit_max": 0},
+  "signatures": []
+}

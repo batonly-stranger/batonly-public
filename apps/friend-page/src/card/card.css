@@ -1,0 +1,54 @@
+/* A card in the friend's hand (C34). Purple is for the gaps only; the rest of the card is black and white.
+   The purple is the plan's #5546e8 (phase plan, handover point 8); its contrast is checked in C41. */
+:root { --gap-purple: #5546e8; }
+.card { color: #000; background: #fff; overflow-wrap: anywhere; } /* a long owner name in "Pass to ..." wraps (C33) */
+.card .sentence { font-size: 1.5rem; line-height: 1.6; }
+.card .gap { color: var(--gap-purple); background: none; border: 0; border-bottom: 2px solid var(--gap-purple); font: inherit; padding: 0 .1em; cursor: pointer; }
+.card .gap[aria-invalid="true"] { border-bottom-style: dotted; }
+/* The friend's own words in a gap of the real engine's cards (C67): purple like the gap it opens from. */
+.card .gap-input { font: inherit; color: var(--gap-purple); background: none; border: 0; border-bottom: 2px solid var(--gap-purple); padding: 0 .1em; max-width: 100%; box-sizing: border-box; }
+.card .gap-error { display: block; font-size: 1rem; color: #595959; } /* plain grey: not red, not purple */
+.card .options { display: block; }
+.card .option, .card .back, .card .add-note, .card .add-file, .card .pass { color: #000; background: #fff; border: 1px solid #000; font: inherit; }
+/* The friend's file (C38): its name on the card, the line before choosing and why a file is not on it, plain grey. */
+.card .file-chosen { display: flex; align-items: center; gap: .5rem; border: 1px solid #000; padding: 0 0 0 .5rem; margin: .5rem 0; }
+.card .file-name { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; }
+.card .remove-file { color: #000; background: #fff; border: 0; border-left: 1px solid #000; font: inherit; }
+.card .file-limits, .card .file-said { font-size: 1rem; color: #595959; margin: .25rem 0 .5rem; }
+.card .note-slip textarea, .card .own-words { width: 100%; box-sizing: border-box; color: #000; background: #fff; border: 1px solid #000; font: inherit; }
+
+/* The back of a card (C37). The piece is the first and largest thing: bigger than the version line and the buttons,
+   which come after it. The piece wraps and has no height limit, so a long one is read in full on a phone. */
+.back-of-card { color: #000; background: #fff; overflow-wrap: anywhere; }
+.back-of-card .version-line { font-size: .875rem; margin: 0 0 .75rem; }
+.back-of-card .version-step { color: #000; background: none; border: 0; border-bottom: 1px solid #000; font: inherit; padding: 0; cursor: pointer; }
+.back-of-card .piece { font-size: 1.5rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+/* The agent's markdown in the piece (#882; Dee's look, 16 Dec). Everything stays at the piece's own size and black.
+   Blocks sit a paragraph's space apart; a heading is a bold line, the same at every level; lists use the browser's own
+   bullets and numbers, one step in per level; a link is underlined in the text's black and its site follows in grey;
+   code is monospace with no background, and a code block keeps its lines and scrolls sideways inside the card. */
+.back-of-card .piece > * + *, .back-of-card .piece-md > * + * { margin-top: .75em; }
+.back-of-card .piece-md > *, .back-of-card .piece-md li > ul, .back-of-card .piece-md li > ol { margin-bottom: 0; }
+.back-of-card .piece-md > :first-child { margin-top: 0; }
+.back-of-card .piece-md p, .back-of-card .piece-md ul, .back-of-card .piece-md ol, .back-of-card .piece-md pre { margin-left: 0; margin-right: 0; }
+.back-of-card .piece-md li > ul, .back-of-card .piece-md li > ol { margin-top: 0; }
+.back-of-card .piece-md h1, .back-of-card .piece-md h2, .back-of-card .piece-md h3,
+.back-of-card .piece-md h4, .back-of-card .piece-md h5, .back-of-card .piece-md h6 { font-size: 1em; font-weight: bold; line-height: inherit; margin-left: 0; margin-right: 0; }
+.back-of-card .piece-md ul, .back-of-card .piece-md ol { padding-left: 1.5em; }
+.back-of-card .piece-md a { color: #000; text-decoration: underline; }
+.back-of-card .piece-md .link-site { color: #595959; }
+.back-of-card .piece-md code { font-family: ui-monospace, Menlo, Consolas, "Liberation Mono", monospace; font-size: 1em; background: none; }
+.back-of-card .piece-md pre { white-space: pre; overflow-wrap: normal; overflow-x: auto; background: none; }
+.back-of-card .file-line { font-size: 1rem; color: #595959; margin: .5rem 0 0; } /* C38: plain grey, text only */
+.back-of-card .under-piece { font-size: .875rem; margin: .5rem 0 0; }
+.back-of-card .back-buttons { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: .5rem; } /* two buttons, not one (#1791, Dee) */
+.back-of-card .save, .back-of-card .ask-change { color: #000; background: #fff; border: 1px solid #000; font: inherit; }
+.back-of-card .note-slip textarea { width: 100%; box-sizing: border-box; color: #000; background: #fff; border: 1px solid #000; font: inherit; }
+.back-of-card .note-slip textarea[aria-invalid="true"] { border-style: dotted; }
+
+/* Real fingers (C41, #1442; Steerer, 15 Dec): every button that is not a gap inside the sentence takes a finger over at
+   least 44 by 44 CSS pixels (the usual phone size; WCAG 2.2's 2.5.5), on a phone and on a computer. The version step
+   keeps its small type; only its area grows. */
+.card .back, .card .option, .card .add-note, .card .add-file, .card .pass, .card .remove-note, .card .remove-file,
+.back-of-card .save, .back-of-card .ask-change, .back-of-card .remove-note { min-height: 2.75rem; min-width: 2.75rem; }
+.back-of-card .version-step { display: inline-flex; align-items: center; min-height: 2.75rem; min-width: 2.75rem; }

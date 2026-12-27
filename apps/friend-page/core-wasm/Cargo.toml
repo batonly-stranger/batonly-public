@@ -1,0 +1,52 @@
+# The protocol core in the friend's page (#1431, C30; N13 and N8 of
+# docs/dev/phase2d-note-part1.md): batonly-core, unchanged, built for
+# WebAssembly, behind one JSON-in, JSON-out entry point. No wasm-bindgen: the
+# only import is the page's crypto.getRandomValues. Build it with ./build.sh,
+# which sets the getrandom backend and the size profile.
+#
+# A workspace member, so fmt, clippy, cargo-deny and the native tests cover
+# it; the ops are plain Rust and run natively too. Only src/abi.rs (the
+# memory interface, compiled for wasm32 alone) uses `unsafe`, so this crate
+# has its own [lints] that deny it everywhere else (as batonly-winpipe).
+[package]
+name = "batonly-core-wasm"
+description = "batonly-core for the friend's page, built for WebAssembly"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+batonly-core.workspace = true
+getrandom.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+zeroize.workspace = true
+
+[dev-dependencies]
+ed25519-dalek.workspace = true
+
+[features]
+# Test builds only (./build.sh test): the `vectors`, `vector_inputs`,
+# `refusal_cases`, `test_seal_fixed` and `test_key_from_secret` ops, which
+# reproduce the repo's vectors with fixed randomness. Never in a shipped
+# build: browser-test/checks.js checks the shipped one refuses them.
+test-vectors = ["batonly-core/test-vectors", "dep:sha2"]
+
+[dependencies.sha2]
+workspace = true
+optional = true
+
+[lints.rust]
+unsafe_code = "deny"
+missing_docs = "deny"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+undocumented_unsafe_blocks = "deny"

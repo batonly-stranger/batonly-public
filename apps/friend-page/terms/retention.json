@@ -1,0 +1,11 @@
+{
+  "about": "What the hosted relay keeps and for how long, in days (or months, where the name says so): the ONE place these figures are written. The three terms pages (apps/friend-page/terms/, next to this file, C75: the friend's terms, the Beta Terms, the Privacy notice) read them from here, and the hosted relay's privacy policy (#280) is to read them from here too. apps/friend-page/scripts/terms.test.ts checks each against the relay's code (the production config and the backup script are in the private operations repository, R25, and no test here reads them); the bucket rules behind file_max_days and safety_copy_days are set by hand (#1646). app_device_record_after_last_connect_months is the rule of #1666 (C77, built): the relay removes a computer's record 365 days (12 months) after it last signed in; the test checks it against app_cleanup.rs.",
+  "app_device_record_after_last_connect_months": 12,
+  "browser_never_allowed_days": 14,
+  "browser_record_after_last_use_days": 180,
+  "connection_record_max_days": 7,
+  "file_max_days": 8,
+  "passed_on_record_max_days": 30,
+  "safety_copy_days": 3,
+  "waiting_message_max_days": 14
+}

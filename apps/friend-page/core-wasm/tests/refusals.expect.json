@@ -1,0 +1,29 @@
+{
+  "description": "What `open` must give for each case of the test op refusal_cases (src/vectors.rs): \"ok\" or the errors.md envelope code. The native test checks batonly-core's own envelope::open gives the same, so the page refuses exactly as the app does; the browser test checks the page's build.",
+  "codes": {
+    "valid": "ok",
+    "replay": "envelope.replay",
+    "not JSON": "envelope.malformed",
+    "duplicate members": "envelope.malformed",
+    "larger than a relay frame": "envelope.malformed",
+    "no signature": "envelope.malformed",
+    "unknown header member": "envelope.malformed",
+    "ttl below 60 s": "envelope.malformed",
+    "short nonce": "envelope.malformed",
+    "version 2": "envelope.unsupported_version",
+    "another algorithm": "envelope.unsupported_alg",
+    "for another device": "envelope.misrouted",
+    "sender not paired": "envelope.unknown_sender",
+    "signature tampered": "envelope.bad_signature",
+    "ciphertext tampered, not re-signed": "envelope.bad_signature",
+    "expired": "envelope.expired",
+    "from the future": "envelope.from_future",
+    "sealed to an unknown key": "envelope.stale_key",
+    "ciphertext tampered, re-signed": "envelope.decrypt_failed",
+    "unknown payload type": "envelope.unknown_type",
+    "payload type breaks the pattern": "envelope.malformed",
+    "joining: the inviter's pair.nonce": "ok",
+    "joining: a2a.request from the inviter": "envelope.unknown_sender",
+    "low-order ephemeral key": "envelope.decrypt_failed"
+  }
+}

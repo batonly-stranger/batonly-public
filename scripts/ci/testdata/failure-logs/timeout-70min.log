@@ -1,0 +1,4 @@
+# SYNTHETIC (no real timed_out log was available on 4 Dec 2026): the message GitHub writes when a job passes timeout-minutes, wrapped in ordinary build output. Replace with a real one when one is captured.
+2026-12-04T05:30:11.1000000Z test relay_blob_sweep::sweeps_due_blobs ... ok
+2026-12-04T06:41:10.9000000Z ##[error]The job running on runner linux-runner-2 has exceeded the maximum execution time of 70 minutes.
+2026-12-04T06:41:11.0000000Z ##[error]The operation was canceled.

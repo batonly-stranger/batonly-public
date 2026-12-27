@@ -1,0 +1,55 @@
+{
+  "v": 1,
+  "agent_id": "research",
+  "provider": "_BgVrUQAQABSoFL7u3fE4uRoh1nd585rFQanIXZMFt4",
+  "grant_id": "019a7a3e-4000-7000-8000-000000000002",
+  "grant_revision": 1,
+  "card_revision": 2,
+  "issued_at": "2026-11-12T14:05:00Z",
+  "runtime": {
+    "kind": "openclaw"
+  },
+  "modes": [
+    {
+      "mode": 2,
+      "formats": [
+        "openai-chat-completions"
+      ],
+      "providers": [
+        "openrouter"
+      ],
+      "models": [
+        "openai/gpt-4o-mini"
+      ]
+    }
+  ],
+  "default_mode": 2,
+  "isolation": "shared",
+  "caps": {
+    "spend_usd": "2.00",
+    "wall_clock_s": 3600,
+    "turns": 400
+  },
+  "limits": {
+    "max_inline_text_bytes": 32768,
+    "max_result_inline_bytes": 131072,
+    "accepts_files": true,
+    "max_file_bytes": 104857600,
+    "file_media_types": [
+      "text/*",
+      "application/pdf"
+    ]
+  },
+  "behaviour": {
+    "progress": "state-only",
+    "runtime_may_rerun_after_restart": true
+  },
+  "features": [
+    "blob.v1"
+  ],
+  "starter": {
+    "used": 1,
+    "of": 3,
+    "spend_usd": "0.25"
+  }
+}

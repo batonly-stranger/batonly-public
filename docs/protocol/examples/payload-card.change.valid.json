@@ -1,0 +1,48 @@
+{
+  "v": 1,
+  "seq": 5,
+  "type": "a2a.request",
+  "body": {
+    "a2a_version": "1.0",
+    "extensions": [
+      "https://batonly.ai/ext/task/v1"
+    ],
+    "rpc": {
+      "jsonrpc": "2.0",
+      "id": "019a7a3e-5c00-7000-8000-0000000003a1",
+      "method": "SendMessage",
+      "params": {
+        "message": {
+          "messageId": "019a7a3e-5c00-7000-8000-0000000003a2",
+          "contextId": "019a7a3e-5c00-7000-8000-0000000001c1",
+          "role": "ROLE_USER",
+          "parts": [
+            {
+              "text": "Shorter please, and add a rainy-day plan."
+            }
+          ],
+          "referenceTaskIds": [
+            "tsk-019a7a3e-7000-7000-8000-0000000001f1"
+          ]
+        },
+        "configuration": {
+          "acceptedOutputModes": [
+            "text/plain",
+            "text/markdown"
+          ],
+          "returnImmediately": true
+        }
+      }
+    },
+    "task": {
+      "grant_id": "019a7a3e-4000-7000-8000-000000000101",
+      "grant_revision": 1,
+      "agent_id": "shared",
+      "skill_id": "trip-planner",
+      "mode": 1,
+      "card": {
+        "change_of": "tsk-019a7a3e-7000-7000-8000-0000000001f1"
+      }
+    }
+  }
+}

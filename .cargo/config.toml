@@ -1,0 +1,12 @@
+# Windows: link the C runtime into every program (#1378). Without it each .exe
+# imports VCRUNTIME140.dll, which a clean Windows 11 PC lacks: the MSI's first
+# custom action (batonly-connectorw.exe, run from the Binary table) can't start
+# and Windows Installer stops with error 1722.
+#
+# An env RUSTFLAGS replaces this section entirely, so scripts/release/build.sh
+# (which sets RUSTFLAGS) adds the same flag itself on Windows. This file covers
+# every build that does not: the Tauri app (build-desktop.sh) and local builds.
+# scripts/ci/check-no-vcruntime.py, run in the release workflow, fails the build
+# if either path loses it. Linux and macOS are not touched.
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]

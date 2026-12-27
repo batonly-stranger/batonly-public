@@ -1,0 +1,7 @@
+{
+  "op": "err",
+  "rid": "7",
+  "code": "relay.mailbox_full",
+  "message": "the recipient's mailbox is full",
+  "retry_after_ms": 30000
+}

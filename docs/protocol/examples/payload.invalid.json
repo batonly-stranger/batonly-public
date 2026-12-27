@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "seq": 0,
+  "type": "a2a.request",
+  "body": {
+    "a2a_version": "0.3",
+    "extensions": [],
+    "rpc": {
+      "jsonrpc": "2.0",
+      "id": 7,
+      "method": "SendMessage",
+      "params": {"message": {"messageId": "m1", "role": "ROLE_USER", "parts": [{"text": "hi"}]}}
+    },
+    "task": {
+      "grant_id": "019a7a3e-4000-7000-8000-000000000001",
+      "grant_revision": 3,
+      "agent_id": "research",
+      "mode": 2,
+      "caps": {"wall_clock_s": 7200}
+    }
+  }
+}

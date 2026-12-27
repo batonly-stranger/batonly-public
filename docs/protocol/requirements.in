@@ -1,0 +1,4 @@
+# Direct dependencies of validate.py. requirements.txt pins these and their
+# dependencies with hashes; regenerate it after changing this file (see its header).
+jsonschema==4.26.0
+pynacl==1.6.2

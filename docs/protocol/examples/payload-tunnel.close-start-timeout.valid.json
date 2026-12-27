@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "seq": 6,
+  "type": "tunnel.close",
+  "body": {
+    "task_id": "019a7a3e-7000-7000-8000-0000000000d1",
+    "reason": "start_timeout"
+  }
+}

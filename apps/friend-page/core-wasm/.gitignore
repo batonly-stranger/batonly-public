@@ -1,0 +1,3 @@
+# Built by ./build.sh; never committed (the page's build makes them).
+/browser-test/*.wasm
+/browser-test/node_modules/

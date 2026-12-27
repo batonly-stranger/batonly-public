@@ -1,0 +1,1050 @@
+{
+ "data": [
+  {
+   "model_id": "deepseek/deepseek-v4.1-flash",
+   "tag": "relace/prime",
+   "provider_name": "Relace",
+   "pricing": {
+    "prompt": "0.00000002",
+    "completion": "0.00000084"
+   },
+   "status": 0,
+   "safety_retention": false,
+   "supported_parameters": [
+    "reasoning",
+    "include_reasoning",
+    "temperature",
+    "top_p",
+    "top_k",
+    "min_p",
+    "stop",
+    "max_tokens",
+    "logit_bias",
+    "frequency_penalty",
+    "presence_penalty",
+    "repetition_penalty",
+    "response_format",
+    "structured_outputs",
+    "tools",
+    "tool_choice",
+    "logprobs",
+    "top_logprobs",
+    "reasoning_effort"
+   ]
+  },
+  {
+   "model_id": "deepseek/deepseek-v4.1-flash",
+   "tag": "particle-ai/global",
+   "provider_name": "Particle AI",
+   "pricing": {
+    "prompt": "0.00000011",
+    "completion": "0.00000048"
+   },
+   "status": 0,
+   "safety_retention": false,
+   "supported_parameters": [
+    "reasoning",
+    "include_reasoning",
+    "temperature",
+    "top_p",
+    "top_k",
+    "min_p",
+    "max_tokens",
+    "stop",
+    "seed",
+    "frequency_penalty",
+    "presence_penalty",
+    "repetition_penalty",
+    "logit_bias",
+    "response_format",
+    "structured_outputs",
+    "tools",
+    "tool_choice",
+    "logprobs",
+    "top_logprobs",
+    "reasoning_effort"
+   ]
+  },
+  {
+   "model_id": "deepseek/deepseek-v4.1-flash",
+   "tag": "fireworks/us/spot",
+   "provider_name": "Fireworks",
+   "pricing": {
+    "prompt": "0.000000225",
+    "completion": "0.0000009"
+   },
+   "status": 0,
+   "safety_retention": false,
+   "supported_parameters": [
+    "reasoning",
+    "include_reasoning",
+    "max_tokens",
+    "temperature",
+    "top_p",
+    "stop",
+    "frequency_penalty",
+    "presence_penalty",
+    "top_k",
+    "repetition_penalty",
+    "logit_bias",
+    "logprobs",
+    "top_logprobs",
+    "response_format",
+    "structured_outputs",
+    "tools",
+    "tool_choice",
+    "reasoning_effort"
+   ]
+  },
+  {
+   "model_id": "deepseek/deepseek-v4.1-flash",
+   "tag": "together/us",
+   "provider_name": "Together",
+   "pricing": {
+    "prompt": "0.000000375",
+    "completion": "0.0000015"
+   },
+   "status": 0,
+   "safety_retention": false,
+   "supported_parameters": [
+    "reasoning",
+    "include_reasoning",
+    "max_tokens",
+    "temperature",
+    "top_p",
+    "stop",
+    "frequency_penalty",
+    "presence_penalty",
+    "top_k",
+    "repetition_penalty",
+    "logit_bias",
+    "min_p",
+    "response_format",
+    "structured_outputs",
+    "tools",
+    "tool_choice",
+    "logprobs",
+    "top_logprobs",
+    "reasoning_effort"
+   ]
+  },
+  {
+   "model_id": "deepseek/deepseek-v4.1-flash",
+   "tag": "crusoe/fp8/fast",
+   "provider_name": "Crusoe",
+   "pricing": {
+    "prompt": "0.00000058",
+    "completion": "0.0000024"
+   },
+   "status": 0,
+   "safety_retention": false,
+   "supported_parameters": [
+    "reasoning",
+    "include_reasoning",
+    "max_tokens",
+    "temperature",
+    "top_p",
+    "stop",
+    "frequency_penalty",
+    "presence_penalty",
+    "seed",
+    "min_p",
+    "repetition_penalty",
+    "top_k",
+    "logit_bias",
+    "response_format",
+    "structured_outputs",
+    "tools",
+    "tool_choice",
+    "reasoning_effort"
+   ]
+  },
+  {
+   "model_id": "deepseek/deepseek-v4.1-flash",
+   "tag": "ionstream",
+   "provider_name": "Ionstream",
+   "pricing": {
+    "prompt": "0.0000002",
+    "completion": "0.0000007"
+   },
+   "status": 0,
+   "safety_retention": false,
+   "supported_parameters": [
+    "reasoning",
+    "include_reasoning",
+    "max_tokens",
+    "temperature",
+    "frequency_penalty",
+    "logit_bias",
+    "presence_penalty",
+    "seed",
+    "stop",
+    "top_k",
+    "top_p",
+    "response_format",
+    "structured_outputs",
+    "tools",
+    "tool_choice",
+    "logprobs",
+    "top_logprobs",
+    "reasoning_effort"
+   ]
+  },
+  {
+   "model_id": "deepseek/deepseek-v4.1-flash",
+   "tag": "featherless/fp8",
+   "provider_name": "Featherless",
+   "pricing": {
+    "prompt": "0.0000003",
+    "completion": "0.0000012"
+   },
+   "status": 0,
+   "safety_retention": false,
+   "supported_parameters": [
+    "reasoning",
+    "include_reasoning",
+    "max_tokens",
+    "temperature",
+    "top_p",
+    "stop",
+    "frequency_penalty",
+    "presence_penalty",
+    "repetition_penalty",
+    "top_k",
+    "min_p",
+    "seed",
+    "tools",
+    "tool_choice",
+    "reasoning_effort"
+   ]
+  },
+  {
+   "model_id": "deepseek/deepseek-v4.1-flash",
+   "tag": "river",
+   "provider_name": "River",
+   "pricing": {
+    "prompt": "0.00000012",
+    "completion": "0.00000048"
+   },
+   "status": 0,
+   "safety_retention": false,
+   "supported_parameters": [
+    "reasoning",
+    "include_reasoning",
+    "response_format",
+    "structured_outputs",
+    "tools",
+    "tool_choice",
+    "logprobs",
+    "top_logprobs",
+    "temperature",
+    "top_p",
+    "top_k",
+    "seed",
+    "max_tokens",
+    "stop",
+    "reasoning_effort"
+   ]
+  },
+  {
+   "model_id": "deepseek/deepseek-v4.1-flash",
+   "tag": "parasail/fast",
+   "provider_name": "Parasail",
+   "pricing": {
+    "prompt": "0.00000045",
+    "completion": "0.0000018"
+   },
+   "status": 0,
+   "safety_retention": false,
+   "supported_parameters": [
+    "reasoning",
+    "include_reasoning",
+    "max_tokens",
+    "temperature",
+    "top_p",
+    "frequency_penalty",
+    "presence_penalty",
+    "repetition_penalty",
+    "seed",
+    "stop",
+    "top_k",
+    "logit_bias",
+    "response_format",
+    "structured_outputs",
+    "tools",
+    "tool_choice",
+    "logprobs",
+    "top_logprobs",
+    "reasoning_effort"
+   ]
+  },
+  {
+   "model_id": "deepseek/deepseek-v4.1-flash",
+   "tag": "wafer/us",
+   "provider_name": "Wafer",
+   "pricing": {
+    "prompt": "0.00000005",
+    "completion": "0.00000048"
+   },
+   "status": 0,
+   "safety_retention": false,
+   "supported_parameters": [
+    "reasoning",
+    "include_reasoning",
+    "temperature",
+    "top_p",
+    "top_k",
+    "min_p",
+    "frequency_penalty",
+    "presence_penalty",
+    "repetition_penalty",
+    "stop",
+    "seed",
+    "max_tokens",
+    "logit_bias",
+    "response_format",
+    "structured_outputs",
+    "tools",
+    "tool_choice",
+    "reasoning_effort"
+   ]
+  },
+  {
+   "model_id": "deepseek/deepseek-v4.1-flash",
+   "tag": "fireworks/spot",
+   "provider_name": "Fireworks",
+   "pricing": {
+    "prompt": "0.00000015",
+    "completion": "0.0000006"
+   },
+   "status": 0,
+   "safety_retention": false,
+   "supported_parameters": [
+    "reasoning",
+    "include_reasoning",
+    "max_tokens",
+    "temperature",
+    "top_p",
+    "stop",
+    "frequency_penalty",
+    "presence_penalty",
+    "top_k",
+    "repetition_penalty",
+    "logit_bias",
+    "logprobs",
+    "top_logprobs",
+    "response_format",
+    "structured_outputs",
+    "tools",
+    "tool_choice",
+    "reasoning_effort"
+   ]
+  },
+  {
+   "model_id": "deepseek/deepseek-v4.1-flash",
+   "tag": "google-vertex/global",
+   "provider_name": "Google",
+   "pricing": {
+    "prompt": "0.0000003",
+    "completion": "0.0000012"
+   },
+   "status": 0,
+   "safety_retention": true,
+   "supported_parameters": [
+    "reasoning",
+    "include_reasoning",
+    "max_tokens",
+    "temperature",
+    "top_p",
+    "seed",
+    "response_format",
+    "top_k",
+    "repetition_penalty",
+    "frequency_penalty",
+    "presence_penalty",
+    "stop",
+    "tools",
+    "tool_choice",
+    "structured_outputs",
+    "logprobs",
+    "top_logprobs",
+    "reasoning_effort"
+   ]
+  },
+  {
+   "model_id": "deepseek/deepseek-v4.1-flash",
+   "tag": "inference-net/us",
+   "provider_name": "InferenceNet",
+   "pricing": {
+    "prompt": "0.000000103",
+    "completion": "0.0000006"
+   },
+   "status": 0,
+   "safety_retention": false,
+   "supported_parameters": [
+    "reasoning",
+    "include_reasoning",
+    "max_tokens",
+    "temperature",
+    "top_p",
+    "stop",
+    "frequency_penalty",
+    "presence_penalty",
+    "seed",
+    "top_k",
+    "min_p",
+    "logit_bias",
+    "response_format",
+    "structured_outputs",
+    "tools",
+    "tool_choice",
+    "repetition_penalty",
+    "parallel_tool_calls",
+    "reasoning_effort"
+   ]
+  },
+  {
+   "model_id": "deepseek/deepseek-v4.1-flash",
+   "tag": "deepinfra/fp8/priority",
+   "provider_name": "DeepInfra",
+   "pricing": {
+    "prompt": "0.00000021",
+    "completion": "0.00000063"
+   },
+   "status": 0,
+   "safety_retention": false,
+   "supported_parameters": [
+    "reasoning",
+    "include_reasoning",
+    "max_tokens",
+    "temperature",
+    "top_p",
+    "stop",
+    "frequency_penalty",
+    "presence_penalty",
+    "repetition_penalty",
+    "top_k",
+    "seed",
+    "min_p",
+    "logit_bias",
+    "response_format",
+    "structured_outputs",
+    "tools",
+    "tool_choice",
+    "reasoning_effort"
+   ]
+  },
+  {
+   "model_id": "deepseek/deepseek-v4.1-flash",
+   "tag": "deepinfra/fp8/flex",
+   "provider_name": "DeepInfra",
+   "pricing": {
+    "prompt": "0.000000112",
+    "completion": "0.000000336"
+   },
+   "status": 0,
+   "safety_retention": false,
+   "supported_parameters": [
+    "reasoning",
+    "include_reasoning",
+    "max_tokens",
+    "temperature",
+    "top_p",
+    "stop",
+    "frequency_penalty",
+    "presence_penalty",
+    "repetition_penalty",
+    "top_k",
+    "seed",
+    "min_p",
+    "logit_bias",
+    "response_format",
+    "structured_outputs",
+    "tools",
+    "tool_choice",
+    "reasoning_effort"
+   ]
+  },
+  {
+   "model_id": "deepseek/deepseek-v4.1-flash",
+   "tag": "cohere/fp8",
+   "provider_name": "Cohere",
+   "pricing": {
+    "prompt": "0.000000195",
+    "completion": "0.00000066"
+   },
+   "status": 0,
+   "safety_retention": false,
+   "supported_parameters": [
+    "reasoning",
+    "include_reasoning",
+    "max_tokens",
+    "temperature",
+    "top_p",
+    "stop",
+    "frequency_penalty",
+    "presence_penalty",
+    "top_k",
+    "seed",
+    "structured_outputs",
+    "response_format",
+    "tools",
+    "tool_choice",
+    "logprobs",
+    "top_logprobs",
+    "parallel_tool_calls",
+    "repetition_penalty",
+    "reasoning_effort"
+   ]
+  },
+  {
+   "model_id": "deepseek/deepseek-v4.1-flash",
+   "tag": "crusoe/fp8",
+   "provider_name": "Crusoe",
+   "pricing": {
+    "prompt": "0.0000002117",
+    "completion": "0.000000876"
+   },
+   "status": 0,
+   "safety_retention": false,
+   "supported_parameters": [
+    "reasoning",
+    "include_reasoning",
+    "max_tokens",
+    "temperature",
+    "top_p",
+    "stop",
+    "frequency_penalty",
+    "presence_penalty",
+    "seed",
+    "min_p",
+    "repetition_penalty",
+    "top_k",
+    "logit_bias",
+    "response_format",
+    "structured_outputs",
+    "tools",
+    "tool_choice",
+    "reasoning_effort"
+   ]
+  },
+  {
+   "model_id": "anthropic/claude-haiku-5.5",
+   "tag": "google-vertex/global",
+   "provider_name": "Google",
+   "pricing": {
+    "prompt": "0.0000001",
+    "completion": "0.0000005"
+   },
+   "status": 0,
+   "safety_retention": false,
+   "supported_parameters": [
+    "reasoning",
+    "include_reasoning",
+    "max_tokens",
+    "response_format",
+    "tool_choice",
+    "tools",
+    "verbosity",
+    "structured_outputs",
+    "stop",
+    "reasoning_effort"
+   ]
+  },
+  {
+   "model_id": "anthropic/claude-haiku-5.5",
+   "tag": "amazon-bedrock",
+   "provider_name": "Amazon Bedrock",
+   "pricing": {
+    "prompt": "0.0000001",
+    "completion": "0.0000005"
+   },
+   "status": 0,
+   "safety_retention": false,
+   "supported_parameters": [
+    "reasoning",
+    "include_reasoning",
+    "max_tokens",
+    "stop",
+    "tool_choice",
+    "tools",
+    "response_format",
+    "verbosity",
+    "reasoning_effort"
+   ]
+  },
+  {
+   "model_id": "deepseek/deepseek-v4.1-flash",
+   "tag": "fireworks/us",
+   "provider_name": "Fireworks",
+   "pricing": {
+    "prompt": "0.00000045",
+    "completion": "0.0000018"
+   },
+   "status": 0,
+   "safety_retention": false,
+   "supported_parameters": [
+    "reasoning",
+    "include_reasoning",
+    "max_tokens",
+    "temperature",
+    "top_p",
+    "stop",
+    "frequency_penalty",
+    "presence_penalty",
+    "top_k",
+    "repetition_penalty",
+    "logit_bias",
+    "logprobs",
+    "top_logprobs",
+    "response_format",
+    "structured_outputs",
+    "tools",
+    "tool_choice",
+    "reasoning_effort"
+   ]
+  },
+  {
+   "model_id": "deepseek/deepseek-v4.1-flash",
+   "tag": "inference-net/fp8",
+   "provider_name": "InferenceNet",
+   "pricing": {
+    "prompt": "0.000000103",
+    "completion": "0.0000006"
+   },
+   "status": 0,
+   "safety_retention": false,
+   "supported_parameters": [
+    "reasoning",
+    "include_reasoning",
+    "max_tokens",
+    "temperature",
+    "top_p",
+    "stop",
+    "frequency_penalty",
+    "presence_penalty",
+    "seed",
+    "top_k",
+    "min_p",
+    "logit_bias",
+    "response_format",
+    "structured_outputs",
+    "tools",
+    "tool_choice",
+    "repetition_penalty",
+    "parallel_tool_calls",
+    "reasoning_effort"
+   ]
+  },
+  {
+   "model_id": "deepseek/deepseek-v4.1-flash",
+   "tag": "coreweave/fp8",
+   "provider_name": "CoreWeave",
+   "pricing": {
+    "prompt": "0.00000013",
+    "completion": "0.00000059"
+   },
+   "status": 0,
+   "safety_retention": false,
+   "supported_parameters": [
+    "reasoning",
+    "include_reasoning",
+    "max_tokens",
+    "temperature",
+    "top_p",
+    "top_k",
+    "repetition_penalty",
+    "frequency_penalty",
+    "presence_penalty",
+    "stop",
+    "seed",
+    "response_format",
+    "structured_outputs",
+    "tools",
+    "tool_choice",
+    "logprobs",
+    "top_logprobs",
+    "reasoning_effort"
+   ]
+  },
+  {
+   "model_id": "deepseek/deepseek-v4.1-flash",
+   "tag": "baseten/us",
+   "provider_name": "BaseTen",
+   "pricing": {
+    "prompt": "0.0000003",
+    "completion": "0.0000012"
+   },
+   "status": 0,
+   "safety_retention": false,
+   "supported_parameters": [
+    "reasoning",
+    "include_reasoning",
+    "max_tokens",
+    "temperature",
+    "top_p",
+    "stop",
+    "frequency_penalty",
+    "presence_penalty",
+    "response_format",
+    "structured_outputs",
+    "tools",
+    "tool_choice",
+    "parallel_tool_calls",
+    "reasoning_effort"
+   ]
+  },
+  {
+   "model_id": "deepseek/deepseek-v4.1-flash",
+   "tag": "makora/fp8",
+   "provider_name": "Makora",
+   "pricing": {
+    "prompt": "0.00000026",
+    "completion": "0.00000117"
+   },
+   "status": 0,
+   "safety_retention": false,
+   "supported_parameters": [
+    "reasoning",
+    "include_reasoning",
+    "temperature",
+    "top_p",
+    "top_k",
+    "frequency_penalty",
+    "presence_penalty",
+    "repetition_penalty",
+    "stop",
+    "max_tokens",
+    "seed",
+    "min_p",
+    "logit_bias",
+    "response_format",
+    "structured_outputs",
+    "tools",
+    "tool_choice",
+    "logprobs",
+    "top_logprobs",
+    "reasoning_effort"
+   ]
+  },
+  {
+   "model_id": "deepseek/deepseek-v4.1-flash",
+   "tag": "digitalocean",
+   "provider_name": "DigitalOcean",
+   "pricing": {
+    "prompt": "0.000000225",
+    "completion": "0.0000009"
+   },
+   "status": 0,
+   "safety_retention": false,
+   "supported_parameters": [
+    "reasoning",
+    "include_reasoning",
+    "temperature",
+    "top_p",
+    "max_tokens",
+    "response_format",
+    "logprobs",
+    "top_logprobs",
+    "structured_outputs",
+    "tools",
+    "tool_choice",
+    "reasoning_effort"
+   ]
+  },
+  {
+   "model_id": "deepseek/deepseek-v4.1-flash",
+   "tag": "reka",
+   "provider_name": "Reka",
+   "pricing": {
+    "prompt": "0.00000012",
+    "completion": "0.00000064"
+   },
+   "status": 0,
+   "safety_retention": false,
+   "supported_parameters": [
+    "reasoning",
+    "include_reasoning",
+    "response_format",
+    "structured_outputs",
+    "tools",
+    "tool_choice",
+    "logprobs",
+    "top_logprobs",
+    "temperature",
+    "top_p",
+    "top_k",
+    "max_tokens",
+    "stop",
+    "seed",
+    "frequency_penalty",
+    "presence_penalty",
+    "reasoning_effort"
+   ]
+  },
+  {
+   "model_id": "deepseek/deepseek-v4.1-flash",
+   "tag": "together",
+   "provider_name": "Together",
+   "pricing": {
+    "prompt": "0.0000003",
+    "completion": "0.0000012"
+   },
+   "status": 0,
+   "safety_retention": false,
+   "supported_parameters": [
+    "reasoning",
+    "include_reasoning",
+    "max_tokens",
+    "temperature",
+    "top_p",
+    "stop",
+    "frequency_penalty",
+    "presence_penalty",
+    "top_k",
+    "repetition_penalty",
+    "logit_bias",
+    "min_p",
+    "response_format",
+    "structured_outputs",
+    "tools",
+    "tool_choice",
+    "logprobs",
+    "top_logprobs",
+    "reasoning_effort"
+   ]
+  },
+  {
+   "model_id": "deepseek/deepseek-v4.1-flash",
+   "tag": "relace/fp4",
+   "provider_name": "Relace",
+   "pricing": {
+    "prompt": "0.00000015",
+    "completion": "0.0000002"
+   },
+   "status": 0,
+   "safety_retention": false,
+   "supported_parameters": [
+    "reasoning",
+    "include_reasoning",
+    "temperature",
+    "top_p",
+    "top_k",
+    "min_p",
+    "stop",
+    "max_tokens",
+    "logit_bias",
+    "frequency_penalty",
+    "presence_penalty",
+    "repetition_penalty",
+    "tools",
+    "tool_choice",
+    "response_format",
+    "structured_outputs",
+    "reasoning_effort"
+   ]
+  },
+  {
+   "model_id": "deepseek/deepseek-v4.1-flash",
+   "tag": "modal",
+   "provider_name": "Modal",
+   "pricing": {
+    "prompt": "0.0000003",
+    "completion": "0.0000012"
+   },
+   "status": 0,
+   "safety_retention": false,
+   "supported_parameters": [
+    "reasoning",
+    "include_reasoning",
+    "temperature",
+    "top_p",
+    "stop",
+    "max_tokens",
+    "response_format",
+    "structured_outputs",
+    "tools",
+    "tool_choice",
+    "reasoning_effort"
+   ]
+  },
+  {
+   "model_id": "deepseek/deepseek-v4.1-flash",
+   "tag": "wafer/mxfp4",
+   "provider_name": "Wafer",
+   "pricing": {
+    "prompt": "0.00000019",
+    "completion": "0.00000065"
+   },
+   "status": 0,
+   "safety_retention": false,
+   "supported_parameters": [
+    "reasoning",
+    "include_reasoning",
+    "temperature",
+    "top_p",
+    "top_k",
+    "min_p",
+    "frequency_penalty",
+    "presence_penalty",
+    "repetition_penalty",
+    "stop",
+    "seed",
+    "max_tokens",
+    "logit_bias",
+    "response_format",
+    "structured_outputs",
+    "tools",
+    "tool_choice",
+    "logprobs",
+    "top_logprobs",
+    "reasoning_effort"
+   ]
+  },
+  {
+   "model_id": "deepseek/deepseek-v4.1-flash",
+   "tag": "baseten",
+   "provider_name": "BaseTen",
+   "pricing": {
+    "prompt": "0.0000003",
+    "completion": "0.0000012"
+   },
+   "status": 0,
+   "safety_retention": false,
+   "supported_parameters": [
+    "reasoning",
+    "include_reasoning",
+    "max_tokens",
+    "temperature",
+    "top_p",
+    "stop",
+    "frequency_penalty",
+    "presence_penalty",
+    "structured_outputs",
+    "tools",
+    "tool_choice",
+    "parallel_tool_calls",
+    "reasoning_effort"
+   ]
+  },
+  {
+   "model_id": "deepseek/deepseek-v4.1-flash",
+   "tag": "parasail/fp8",
+   "provider_name": "Parasail",
+   "pricing": {
+    "prompt": "0.0000003",
+    "completion": "0.0000012"
+   },
+   "status": 0,
+   "safety_retention": false,
+   "supported_parameters": [
+    "reasoning",
+    "include_reasoning",
+    "max_tokens",
+    "temperature",
+    "top_p",
+    "frequency_penalty",
+    "presence_penalty",
+    "repetition_penalty",
+    "seed",
+    "stop",
+    "top_k",
+    "logit_bias",
+    "response_format",
+    "structured_outputs",
+    "tools",
+    "tool_choice",
+    "reasoning_effort"
+   ]
+  },
+  {
+   "model_id": "deepseek/deepseek-v4.1-flash",
+   "tag": "fireworks",
+   "provider_name": "Fireworks",
+   "pricing": {
+    "prompt": "0.0000003",
+    "completion": "0.0000012"
+   },
+   "status": 0,
+   "safety_retention": false,
+   "supported_parameters": [
+    "reasoning",
+    "include_reasoning",
+    "max_tokens",
+    "temperature",
+    "top_p",
+    "stop",
+    "frequency_penalty",
+    "presence_penalty",
+    "top_k",
+    "repetition_penalty",
+    "logit_bias",
+    "logprobs",
+    "top_logprobs",
+    "response_format",
+    "structured_outputs",
+    "tools",
+    "tool_choice",
+    "reasoning_effort"
+   ]
+  },
+  {
+   "model_id": "deepseek/deepseek-v4.1-flash",
+   "tag": "venice/fp8",
+   "provider_name": "Venice",
+   "pricing": {
+    "prompt": "0.0000003",
+    "completion": "0.0000012"
+   },
+   "status": 0,
+   "safety_retention": false,
+   "supported_parameters": [
+    "reasoning",
+    "include_reasoning",
+    "max_tokens",
+    "temperature",
+    "top_p",
+    "stop",
+    "frequency_penalty",
+    "presence_penalty",
+    "top_k",
+    "response_format",
+    "structured_outputs",
+    "tools",
+    "tool_choice",
+    "reasoning_effort"
+   ]
+  },
+  {
+   "model_id": "deepseek/deepseek-v4.1-flash",
+   "tag": "deepinfra/fp8",
+   "provider_name": "DeepInfra",
+   "pricing": {
+    "prompt": "0.00000014",
+    "completion": "0.00000042"
+   },
+   "status": 0,
+   "safety_retention": false,
+   "supported_parameters": [
+    "reasoning",
+    "include_reasoning",
+    "max_tokens",
+    "temperature",
+    "top_p",
+    "stop",
+    "frequency_penalty",
+    "presence_penalty",
+    "repetition_penalty",
+    "top_k",
+    "seed",
+    "min_p",
+    "logit_bias",
+    "structured_outputs",
+    "tools",
+    "tool_choice",
+    "response_format",
+    "reasoning_effort"
+   ]
+  }
+ ]
+}

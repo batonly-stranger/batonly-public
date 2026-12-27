@@ -1,0 +1,8 @@
+# Who may start the friend's page test deploy (.github/workflows/friend-page-deploy.yml)
+# and its release at pair.batonly.ai (.github/workflows/friend-page-release.yml, C42):
+# one GitHub login per line. Sam only: Sam's decision of 14 Dec 2026 (Question S4
+# of design note part one, N7). This is the one place to change it.
+#
+# The protected environments' required reviewer (set in the repository's
+# settings) is the other half of the gate; change both together.
+sammyhuang

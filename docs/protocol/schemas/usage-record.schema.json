@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://batonly.ai/schemas/v1/usage-record.schema.json",
+  "title": "Batonly v1 usage record",
+  "description": "Cumulative, signed statement of what one task attempt used (usage.md).",
+  "type": "object",
+  "required": ["v", "record_id", "provider", "requester", "grant_id", "task_id", "context_id", "attempt", "mode", "payer", "seq", "final", "started_at", "as_of", "wall_clock_s", "model", "caps", "cap_hit", "signatures"],
+  "properties": {
+    "v": {"$ref": "common.schema.json#/$defs/version"},
+    "record_id": {"$ref": "common.schema.json#/$defs/uuidv7"},
+    "provider": {"$ref": "common.schema.json#/$defs/device_id"},
+    "requester": {"$ref": "common.schema.json#/$defs/device_id"},
+    "grant_id": {"$ref": "common.schema.json#/$defs/uuidv7"},
+    "task_id": {"type": "string", "minLength": 1, "maxLength": 128},
+    "context_id": {"type": "string", "minLength": 1, "maxLength": 128},
+    "attempt": {"type": "integer", "minimum": 1},
+    "mode": {"$ref": "common.schema.json#/$defs/mode"},
+    "payer": {"enum": ["requester", "provider"]},
+    "seq": {"type": "integer", "minimum": 1},
+    "final": {"type": "boolean"},
+    "started_at": {"$ref": "common.schema.json#/$defs/timestamp"},
+    "as_of": {"$ref": "common.schema.json#/$defs/timestamp"},
+    "wall_clock_s": {"$ref": "common.schema.json#/$defs/count"},
+    "turns": {"$ref": "common.schema.json#/$defs/count"},
+    "sandbox_s": {"$ref": "common.schema.json#/$defs/count", "description": "Reserved for Mode 3"},
+    "model": {
+      "type": "object",
+      "required": ["cost_source"],
+      "properties": {
+        "requests": {"$ref": "common.schema.json#/$defs/count"},
+        "input_tokens": {"$ref": "common.schema.json#/$defs/count"},
+        "output_tokens": {"$ref": "common.schema.json#/$defs/count"},
+        "cached_input_tokens": {"$ref": "common.schema.json#/$defs/count"},
+        "reasoning_tokens": {"$ref": "common.schema.json#/$defs/count"},
+        "cost_usd": {"$ref": "common.schema.json#/$defs/usd"},
+        "cost_source": {"enum": ["provider_reported", "computed", "unknown"]},
+        "by_model": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["model"],
+            "properties": {
+              "model": {"type": "string", "minLength": 1},
+              "requests": {"$ref": "common.schema.json#/$defs/count"},
+              "input_tokens": {"$ref": "common.schema.json#/$defs/count"},
+              "output_tokens": {"$ref": "common.schema.json#/$defs/count"},
+              "cost_usd": {"$ref": "common.schema.json#/$defs/usd"}
+            }
+          }
+        }
+      },
+      "if": {"properties": {"cost_source": {"enum": ["provider_reported", "computed"]}}},
+      "then": {"required": ["requests", "input_tokens", "output_tokens", "cost_usd"]}
+    },
+    "caps": {"$ref": "common.schema.json#/$defs/caps"},
+    "cap_hit": {"oneOf": [{"type": "null"}, {"enum": ["cap_spend", "cap_wall_clock", "cap_turns", "key_limit", "key_expired", "key_revoked", "upstream_budget"]}]},
+    "signatures": {"$ref": "common.schema.json#/$defs/jws_signatures"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"mode": {"const": 2}}},
+      "then": {"required": ["turns"], "properties": {"payer": {"const": "requester"}, "model": {"properties": {"cost_source": {"enum": ["provider_reported", "computed"]}}}}}
+    },
+    {
+      "if": {"properties": {"mode": {"const": 1}}},
+      "then": {"properties": {"payer": {"const": "provider"}}}
+    }
+  ]
+}

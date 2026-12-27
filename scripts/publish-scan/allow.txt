@@ -1,0 +1,250 @@
+# Sam's decisions for R1's publish scan (item 1381, 24 Dec 2026), one line per kind and path:
+#   kind  path-glob  # reason (the reason is required)
+# An allowed finding is still listed by the scan, with its reason; it does not fail the run.
+# This file holds paths and reasons only, no names or values, so it is published (not held back).
+# Nothing here is allowed by default: a finding no line covers still blocks.
+#
+# Trailer decisions (Sam, 24 Dec 2026), applied by R4's message filter, not by this file:
+#   - the 242 `Co-authored-by:` lines naming the owner (noreply address) are dropped;
+#   - the `Co-Authored-By: Claude <model> <noreply@anthropic.com>` lines stay.
+#
+# Added by R29 (#2005): the secret-shaped lines in four spike files, which Randy read on 24 Dec
+# (0 real), the scanner and its test (they carry the words and patterns they look for as data),
+# the runner-label lines that stay in code, and the staging and bucket host lines Petra allowed.
+# Every line and its reason are in the operations notes.
+
+
+# Secrets: published protocol test vectors
+secret  docs/protocol/examples/*  # published protocol test vectors, made-up values (Sam, 24 Dec 2026)
+
+# Secrets: other hits read by Randy, test values
+secret  .github/workflows/ci.yml  # read by Randy, test values, Sam yes 24 Dec 2026; a new secret in this file must be reviewed
+secret  .github/workflows/runtime-contract.yml  # read by Randy, test values, Sam yes 24 Dec 2026; a new secret in this file must be reviewed
+secret  apps/desktop/src-tauri/build.rs  # read by Randy, test values, Sam yes 24 Dec 2026
+secret  apps/desktop/src-tauri/src/feedback.rs  # read by Randy, test values, Sam yes 24 Dec 2026
+secret  apps/desktop/src-tauri/src/lib.rs  # read by Randy, test values, Sam yes 24 Dec 2026
+secret  apps/desktop/src-tauri/src/updates.rs  # read by Randy, test values, Sam yes 24 Dec 2026
+secret  apps/desktop/src-tauri/tests/fixtures/updater/payload-beta.bin.sig  # read by Randy, test values, Sam yes 24 Dec 2026
+secret  apps/desktop/src-tauri/tests/fixtures/updater/payload.bin.sig  # read by Randy, test values, Sam yes 24 Dec 2026
+secret  apps/desktop/src/lib/format.test.ts  # read by Randy, test values, Sam yes 24 Dec 2026
+secret  apps/desktop/src/lib/personName.test.ts  # read by Randy, test values, Sam yes 24 Dec 2026
+secret  apps/friend-page/src/list/test/bad-link.test.mjs  # read by Randy, test values, Sam yes 24 Dec 2026
+secret  apps/friend-page/src/list/test/harness.mjs  # read by Randy, test values, Sam yes 24 Dec 2026
+secret  crates/batonly-cli/src/activity.rs  # read by Randy, test values, Sam yes 24 Dec 2026
+secret  crates/batonly-cli/src/connector.rs  # read by Randy, test values, Sam yes 24 Dec 2026
+secret  crates/batonly-cli/src/logs/tests.rs  # read by Randy, test values, Sam yes 24 Dec 2026
+secret  crates/batonly-cli/src/main.rs  # read by Randy, test values, Sam yes 24 Dec 2026
+secret  crates/batonly-cli/src/starter.rs  # read by Randy, test values, Sam yes 24 Dec 2026
+secret  crates/batonly-cli/tests/identity.rs  # read by Randy, test values, Sam yes 24 Dec 2026
+secret  crates/batonly-client/src/mode3/host.rs  # read by Randy, test values, Sam yes 24 Dec 2026
+secret  crates/batonly-client/src/mode3/record.rs  # read by Randy, test values, Sam yes 24 Dec 2026
+secret  crates/batonly-client/src/mode3/secrets.rs  # read by Randy, test values, Sam yes 24 Dec 2026
+secret  crates/batonly-client/src/mode3/view.rs  # read by Randy, test values, Sam yes 24 Dec 2026
+secret  crates/batonly-client/src/relay_backend.rs  # read by Randy, test values, Sam yes 24 Dec 2026
+secret  crates/batonly-client/src/requester/tunnel_tests.rs  # read by Randy, test values, Sam yes 24 Dec 2026
+secret  crates/batonly-client/tests/mode2_leftovers.rs  # read by Randy, test values, Sam yes 24 Dec 2026
+secret  crates/batonly-client/tests/mode3_orchestration.rs  # read by Randy, test values, Sam yes 24 Dec 2026
+secret  crates/batonly-client/tests/support/fake_sandbox.rs  # read by Randy, test values, Sam yes 24 Dec 2026
+secret  crates/batonly-connector/src/daemon/doctor.rs  # read by Randy, test values, Sam yes 24 Dec 2026
+secret  crates/batonly-connector/src/daemon/mod.rs  # read by Randy, test values, Sam yes 24 Dec 2026
+secret  crates/batonly-connector/src/mode2.rs  # read by Randy, test values, Sam yes 24 Dec 2026
+secret  crates/batonly-connector/src/mode2/copy_profile_tests.rs  # read by Randy, test values, Sam yes 24 Dec 2026
+secret  crates/batonly-connector/src/mode2/starter_tests.rs  # read by Randy, test values, Sam yes 24 Dec 2026
+secret  crates/batonly-connector/src/mode3/wrapper.rs  # read by Randy, test values, Sam yes 24 Dec 2026
+secret  crates/batonly-connector/src/runtime/fake.rs  # read by Randy, test values, Sam yes 24 Dec 2026
+secret  crates/batonly-connector/src/runtime/hermes/profile.rs  # read by Randy, test values, Sam yes 24 Dec 2026
+secret  crates/batonly-connector/src/runtime/mode3_router.rs  # read by Randy, test values, Sam yes 24 Dec 2026
+secret  crates/batonly-connector/src/runtime/openclaw/instances/tests.rs  # read by Randy, test values, Sam yes 24 Dec 2026
+secret  crates/batonly-connector/src/runtime/program_trust/tests.rs  # read by Randy, test values, Sam yes 24 Dec 2026
+secret  crates/batonly-connector/src/service.rs  # read by Randy, test values, Sam yes 24 Dec 2026
+secret  crates/batonly-connector/src/store.rs  # read by Randy, test values, Sam yes 24 Dec 2026
+secret  crates/batonly-connector/src/store/starter.rs  # read by Randy, test values, Sam yes 24 Dec 2026
+secret  crates/batonly-connector/tests/copies_e2e.rs  # read by Randy, test values, Sam yes 24 Dec 2026
+secret  crates/batonly-connector/tests/daemon_e2e_c49/view.rs  # read by Randy, test values, Sam yes 24 Dec 2026
+secret  crates/batonly-connector/tests/fixtures/openclaw-chat-history-missing.json  # read by Randy, test values, Sam yes 24 Dec 2026
+secret  crates/batonly-connector/tests/fixtures/openclaw-chat-history.json  # read by Randy, test values, Sam yes 24 Dec 2026
+secret  crates/batonly-connector/tests/lookup_real_model.rs  # read by Randy, test values, Sam yes 24 Dec 2026
+secret  crates/batonly-connector/tests/mode2_e2e.rs  # read by Randy, test values, Sam yes 24 Dec 2026
+secret  crates/batonly-connector/tests/mode3_sshd.rs  # read by Randy, test values, Sam yes 24 Dec 2026
+secret  crates/batonly-connector/tests/starter_admission.rs  # read by Randy, test values, Sam yes 24 Dec 2026
+secret  crates/batonly-connector/tests/starter_e2e.rs  # read by Randy, test values, Sam yes 24 Dec 2026
+secret  crates/batonly-connector/tests/wire_outbox_e2e.rs  # read by Randy, test values, Sam yes 24 Dec 2026
+secret  crates/batonly-core/src/grant.rs  # read by Randy, test values, Sam yes 24 Dec 2026
+secret  crates/batonly-core/src/mode3/tests.rs  # read by Randy, test values, Sam yes 24 Dec 2026
+secret  crates/batonly-core/src/types.rs  # read by Randy, test values, Sam yes 24 Dec 2026
+secret  crates/batonly-relay-client/src/device_dir.rs  # read by Randy, test values, Sam yes 24 Dec 2026
+secret  crates/batonly-update/build.rs  # read by Randy, test values, Sam yes 24 Dec 2026
+secret  docs/dev/connector.md  # read by Randy, test values, Sam yes 24 Dec 2026
+secret  docs/self-hosting.md  # read by Randy, test values, Sam yes 24 Dec 2026
+secret  docs/spikes/2-hermes-a2a.md  # read by Randy, test values, Sam yes 24 Dec 2026
+secret  scripts/ci/check-sharing-icon-deps.py  # read by Randy, test values, Sam yes 24 Dec 2026
+secret  scripts/ci/test_scan_sharing_icon.py  # read by Randy, test values, Sam yes 24 Dec 2026
+secret  scripts/contract/versions.env  # read by Randy, test values, Sam yes 24 Dec 2026
+secret  spikes/2-hermes-a2a/run.sh  # read by Randy, test values, Sam yes 24 Dec 2026
+
+# Hosted relay: the public default names, left in product code and user docs (Sam, 24 Dec 2026)
+relay_hosted  SECURITY.md  # the friend's page public address, named in the approved SECURITY.md paragraph; left (Sam, 27 Dec 2026)
+relay_hosted  apps/desktop/src-tauri/src/lib.rs  # the hosted relay's public default name; left (Sam, 24 Dec 2026)
+relay_hosted  apps/desktop/src-tauri/src/updates.rs  # the hosted relay's public default name; left (Sam, 24 Dec 2026)
+relay_hosted  apps/desktop/src-tauri/src/updates/fetch.rs  # the hosted relay's public default name; left (Sam, 24 Dec 2026)
+relay_hosted  apps/desktop/src-tauri/src/vitals.rs  # the hosted relay's public default name; left (Sam, 24 Dec 2026)
+relay_hosted  apps/desktop/src-tauri/tauri.conf.json  # the hosted relay's public default name; left (Sam, 24 Dec 2026)
+relay_hosted  apps/friend-page/core-wasm/src/tests_invite.rs  # the hosted relay's public default name; left (Sam, 24 Dec 2026)
+relay_hosted  apps/friend-page/deploy/DEPLOYERS  # the hosted relay's public default name; left (Sam, 24 Dec 2026)
+relay_hosted  apps/friend-page/deploy/check-live.mjs  # the hosted relay's public default name; left (Sam, 24 Dec 2026)
+relay_hosted  apps/friend-page/deploy/check-live.test.ts  # the hosted relay's public default name; left (Sam, 24 Dec 2026)
+relay_hosted  apps/friend-page/deploy/custom-target.test.ts  # the hosted relay's public default name; left (Sam, 24 Dec 2026)
+relay_hosted  apps/friend-page/deploy/go-live.json  # the hosted relay's public default name; left (Sam, 24 Dec 2026)
+relay_hosted  apps/friend-page/deploy/redirect-rules.test.ts  # the hosted relay's public default name; left (Sam, 24 Dec 2026)
+relay_hosted  apps/friend-page/deploy/targets.mjs  # the hosted relay's public default name; left (Sam, 24 Dec 2026)
+relay_hosted  apps/friend-page/deploy/targets.test.ts  # the hosted relay's public default name; left (Sam, 24 Dec 2026)
+relay_hosted  apps/friend-page/scripts/check-dist.test.ts  # the hosted relay's public default name; left (Sam, 24 Dec 2026)
+relay_hosted  apps/friend-page/src/list/link.mjs  # the hosted relay's public default name; left (Sam, 24 Dec 2026)
+relay_hosted  apps/friend-page/src/list/test/bad-link.test.mjs  # the hosted relay's public default name; left (Sam, 24 Dec 2026)
+relay_hosted  apps/friend-page/src/list/test/endings.test.mjs  # the hosted relay's public default name; left (Sam, 24 Dec 2026)
+relay_hosted  apps/friend-page/src/list/test/harness.mjs  # the hosted relay's public default name; left (Sam, 24 Dec 2026)
+relay_hosted  apps/friend-page/src/list/test/joining.test.mjs  # the hosted relay's public default name; left (Sam, 24 Dec 2026)
+relay_hosted  apps/friend-page/src/list/test/link.test.mjs  # the hosted relay's public default name; left (Sam, 24 Dec 2026)
+relay_hosted  apps/friend-page/src/list/test/page.test.mjs  # the hosted relay's public default name; left (Sam, 24 Dec 2026)
+relay_hosted  apps/friend-page/src/list/test/wire-name.test.mjs  # the hosted relay's public default name; left (Sam, 24 Dec 2026)
+relay_hosted  apps/friend-page/src/list/test/your-cards.test.mjs  # the hosted relay's public default name; left (Sam, 24 Dec 2026)
+relay_hosted  apps/friend-page/src/relay/test/allowed.test.mjs  # the hosted relay's public default name; left (Sam, 24 Dec 2026)
+relay_hosted  crates/batonly-cli/src/connector.rs  # the hosted relay's public default name; left (Sam, 24 Dec 2026)
+relay_hosted  crates/batonly-cli/src/pair.rs  # the hosted relay's public default name; left (Sam, 24 Dec 2026)
+relay_hosted  crates/batonly-client/src/pairing.rs  # the hosted relay's public default name; left (Sam, 24 Dec 2026)
+relay_hosted  crates/batonly-client/src/requester/invite_join_tests.rs  # the hosted relay's public default name; left (Sam, 24 Dec 2026)
+relay_hosted  crates/batonly-client/src/requester/peers.rs  # the hosted relay's public default name; left (Sam, 24 Dec 2026)
+relay_hosted  crates/batonly-connector/src/daemon/config.rs  # the hosted relay's public default name; left (Sam, 24 Dec 2026)
+relay_hosted  crates/batonly-connector/src/daemon/doctor.rs  # the hosted relay's public default name; left (Sam, 24 Dec 2026)
+relay_hosted  crates/batonly-connector/src/daemon/mod.rs  # the hosted relay's public default name; left (Sam, 24 Dec 2026)
+relay_hosted  crates/batonly-connector/src/daemon/pair_invite.rs  # the hosted relay's public default name; left (Sam, 24 Dec 2026)
+relay_hosted  crates/batonly-connector/src/daemon/relay.rs  # the hosted relay's public default name; left (Sam, 24 Dec 2026)
+relay_hosted  crates/batonly-connector/src/daemon/relay_url.rs  # the hosted relay's public default name; left (Sam, 24 Dec 2026)
+relay_hosted  crates/batonly-connector/src/daemon/setup.rs  # the hosted relay's public default name; left (Sam, 24 Dec 2026)
+relay_hosted  crates/batonly-connector/src/invites/name_systems_tests.rs  # the hosted relay's public default name; left (Sam, 24 Dec 2026)
+relay_hosted  crates/batonly-connector/src/invites/record.rs  # the hosted relay's public default name; left (Sam, 24 Dec 2026)
+relay_hosted  crates/batonly-connector/src/invites/store.rs  # the hosted relay's public default name; left (Sam, 24 Dec 2026)
+relay_hosted  crates/batonly-connector/src/invites/tests.rs  # the hosted relay's public default name; left (Sam, 24 Dec 2026)
+relay_hosted  crates/batonly-connector/src/mode3/host.rs  # the hosted relay's public default name; left (Sam, 24 Dec 2026)
+relay_hosted  crates/batonly-connector/src/mode3/record/tests.rs  # the hosted relay's public default name; left (Sam, 24 Dec 2026)
+relay_hosted  crates/batonly-connector/src/mode3/relay_transport.rs  # the hosted relay's public default name; left (Sam, 24 Dec 2026)
+relay_hosted  crates/batonly-core/src/pairing.rs  # the hosted relay's public default name; left (Sam, 24 Dec 2026)
+relay_hosted  crates/batonly-core/src/pairing/invite.rs  # the hosted relay's public default name; left (Sam, 24 Dec 2026)
+relay_hosted  crates/batonly-core/src/pairing/payload.rs  # the hosted relay's public default name; left (Sam, 24 Dec 2026)
+relay_hosted  crates/batonly-core/src/pairing/reverify/tests.rs  # the hosted relay's public default name; left (Sam, 24 Dec 2026)
+relay_hosted  crates/batonly-core/tests/invite_handshake.rs  # the hosted relay's public default name; left (Sam, 24 Dec 2026)
+relay_hosted  crates/batonly-core/tests/pairing_session.rs  # the hosted relay's public default name; left (Sam, 24 Dec 2026)
+relay_hosted  crates/batonly-core/tests/pairing_vector.rs  # the hosted relay's public default name; left (Sam, 24 Dec 2026)
+relay_hosted  crates/batonly-relay-client/src/blob.rs  # the hosted relay's public default name; left (Sam, 24 Dec 2026)
+relay_hosted  crates/batonly-relay-client/src/client.rs  # the hosted relay's public default name; left (Sam, 24 Dec 2026)
+relay_hosted  crates/batonly-relay-client/src/frames.rs  # the hosted relay's public default name; left (Sam, 24 Dec 2026)
+relay_hosted  crates/batonly-relay-client/src/stream/url.rs  # the hosted relay's public default name; left (Sam, 24 Dec 2026)
+relay_hosted  crates/batonly-relay/src/config.rs  # the hosted relay's public default name; left (Sam, 24 Dec 2026)
+relay_hosted  crates/batonly-relay/tests/browsers.rs  # the hosted relay's public default name; left (Sam, 24 Dec 2026)
+relay_hosted  crates/batonly-update/src/fetch.rs  # the hosted relay's public default name; left (Sam, 24 Dec 2026)
+relay_hosted  crates/batonly-update/src/tests.rs  # the hosted relay's public default name; left (Sam, 24 Dec 2026)
+relay_hosted  docs/protocol/examples/invite.vector.json  # the hosted relay's public default name; left (Sam, 24 Dec 2026)
+relay_hosted  docs/protocol/examples/pairing-payload.invalid.json  # the hosted relay's public default name; left (Sam, 24 Dec 2026)
+relay_hosted  docs/protocol/examples/pairing-payload.invite.valid.json  # the hosted relay's public default name; left (Sam, 24 Dec 2026)
+relay_hosted  docs/protocol/examples/pairing-payload.valid.json  # the hosted relay's public default name; left (Sam, 24 Dec 2026)
+relay_hosted  docs/protocol/examples/pairing.vector.json  # the hosted relay's public default name; left (Sam, 24 Dec 2026)
+relay_hosted  docs/protocol/examples/relay-server-frame.valid.json  # the hosted relay's public default name; left (Sam, 24 Dec 2026)
+relay_hosted  docs/protocol/mode3.md  # the hosted relay's public default name; left (Sam, 24 Dec 2026)
+relay_hosted  docs/protocol/pairing.md  # the hosted relay's public default name; left (Sam, 24 Dec 2026)
+relay_hosted  docs/protocol/relay.md  # the hosted relay's public default name; left (Sam, 24 Dec 2026)
+relay_hosted  docs/protocol/validate.py  # the hosted relay's public default name; left (Sam, 24 Dec 2026)
+relay_hosted  docs/self-hosting.md  # the hosted relay's public default name; left (Sam, 24 Dec 2026)
+
+# Sample home folders in tests, left (Sam, 24 Dec 2026)
+home_folder  apps/desktop/src-tauri/src/control_client/tests_any.rs  # made-up sample home folder in a test or doc; left (Sam, 24 Dec 2026)
+home_folder  apps/desktop/src-tauri/src/friend_pass_tests.rs  # made-up sample home folder in a test or doc; left (Sam, 24 Dec 2026)
+home_folder  apps/desktop/src-tauri/src/send_failure_tests.rs  # made-up sample home folder in a test or doc; left (Sam, 24 Dec 2026)
+home_folder  apps/desktop/src/lib/failure.test.ts  # made-up sample home folder in a test or doc; left (Sam, 24 Dec 2026)
+home_folder  apps/friend-page/src/hands/test/card-causes.test.mjs  # made-up sample home folder in a test or doc; left (Sam, 24 Dec 2026)
+home_folder  crates/batonly-cli/src/logs/tests.rs  # made-up sample home folder in a test or doc; left (Sam, 24 Dec 2026)
+home_folder  crates/batonly-connector/src/control/tests_pipe.rs  # made-up sample home folder in a test or doc; left (Sam, 24 Dec 2026)
+home_folder  crates/batonly-connector/src/daemon/doctor.rs  # made-up sample home folder in a test or doc; left (Sam, 24 Dec 2026)
+home_folder  crates/batonly-connector/src/daemon/one_friend/tests.rs  # made-up sample home folder in a test or doc; left (Sam, 24 Dec 2026)
+home_folder  crates/batonly-connector/src/invites/name.rs  # made-up sample home folder in a test or doc; left (Sam, 24 Dec 2026)
+home_folder  crates/batonly-connector/src/invites/name_systems_tests.rs  # made-up sample home folder in a test or doc; left (Sam, 24 Dec 2026)
+
+# The two flaw-marking words, read: not an open flaw (Sam, 24 Dec 2026)
+security_detail  docs/mvp-decisions.md  # read, not an open flaw (Sam, 24 Dec 2026)
+security_detail  docs/security/incident-response.md  # read, not an open flaw (Sam, 24 Dec 2026)
+
+# Third-party material
+third_party  apps/desktop/src-tauri/icons/*  # our own app icons, added with the desktop app shell (cecb1e46); Bob confirms with Steerer if it changes
+third_party  apps/desktop/scripts/gen-lookalike.py  # the Unicode data's own licence line (Unicode License v3, permissive); licence text goes in NOTICE (R18)
+third_party  apps/desktop/src/lib/lookalike.json  # the Unicode data's own licence line (Unicode License v3, permissive); licence text goes in NOTICE (R18)
+third_party  crates/batonly-relay/LICENSE  # the Business Source License 1.1 template text word for word (mariadb.com/bsl11), Sam's relay licence (R17); the template's own rights wording and the MariaDB copyright line are part of it; this file only (Steerer, 25 Dec 2026)
+third_party  docs/spikes/8-open-questions.md  # a quotation of Tencent's licence header in a spike note
+
+# The owner account name: the owner account name left in the workshop's own address, CODEOWNERS and sample data; the app update address already moved to rehatch-ai (R28); allowed until each line is decided (Sam, 24 Dec 2026)
+account_name  .github/CODEOWNERS  # the owner account name left in the workshop's own address, CODEOWNERS and sample data; the app update address already moved to rehatch-ai (R28); allowed until each line is decided (Sam, 24 Dec 2026)
+account_name  Cargo.toml  # the owner account name left in the workshop's own address, CODEOWNERS and sample data; the app update address already moved to rehatch-ai (R28); allowed until each line is decided (Sam, 24 Dec 2026)
+account_name  SECURITY.md  # the maintainer's public GitHub login, named in the approved DEPLOYERS sentence; left (Sam, 27 Dec 2026)
+account_name  apps/desktop/src-tauri/src/feedback.rs  # the feedback page address (the beta feedback issue form) under the personal account, until the project moves; allowed until then (Sam, 24 Dec 2026)
+account_name  apps/desktop/src-tauri/src/updates.rs  # the owner account name left in the workshop's own address, CODEOWNERS and sample data; the app update address already moved to rehatch-ai (R28); allowed until each line is decided (Sam, 24 Dec 2026)
+account_name  apps/desktop/src-tauri/src/updates/fetch.rs  # the owner account name left in the workshop's own address, CODEOWNERS and sample data; the app update address already moved to rehatch-ai (R28); allowed until each line is decided (Sam, 24 Dec 2026)
+account_name  apps/friend-page/deploy/DEPLOYERS  # the owner account name left in the workshop's own address, CODEOWNERS and sample data; the app update address already moved to rehatch-ai (R28); allowed until each line is decided (Sam, 24 Dec 2026)
+account_name  crates/batonly-cli/src/update.rs  # the owner account name left in the workshop's own address, CODEOWNERS and sample data; the app update address already moved to rehatch-ai (R28); allowed until each line is decided (Sam, 24 Dec 2026)
+account_name  crates/batonly-connector/src/invites/name.rs  # a sample person name in a test; left (Sam, 24 Dec 2026)
+account_name  crates/batonly-connector/src/invites/name_systems_tests.rs  # a sample person name in a test; left (Sam, 24 Dec 2026)
+account_name  crates/batonly-update/src/lib.rs  # the owner account name left in the workshop's own address, CODEOWNERS and sample data; the app update address already moved to rehatch-ai (R28); allowed until each line is decided (Sam, 24 Dec 2026)
+account_name  crates/batonly-update/src/tests.rs  # the owner account name left in the workshop's own address, CODEOWNERS and sample data; the app update address already moved to rehatch-ai (R28); allowed until each line is decided (Sam, 24 Dec 2026)
+account_name  docs/dev/beta.md  # the owner account name left in the workshop's own address, CODEOWNERS and sample data; the app update address already moved to rehatch-ai (R28); allowed until each line is decided (Sam, 24 Dec 2026)
+account_name  docs/dev/friend-page.md  # the owner account name left in the workshop's own address, CODEOWNERS and sample data; the app update address already moved to rehatch-ai (R28); allowed until each line is decided (Sam, 24 Dec 2026)
+account_name  docs/dev/release-0.9.1-runbook.md  # the owner account name left in the workshop's own address, CODEOWNERS and sample data; the app update address already moved to rehatch-ai (R28); allowed until each line is decided (Sam, 24 Dec 2026)
+account_name  docs/dev/releases.md  # the owner account name left in the workshop's own address, CODEOWNERS and sample data; the app update address already moved to rehatch-ai (R28); allowed until each line is decided (Sam, 24 Dec 2026)
+account_name  docs/dev/ui-contract.md  # the owner account name left in the workshop's own address, CODEOWNERS and sample data; the app update address already moved to rehatch-ai (R28); allowed until each line is decided (Sam, 24 Dec 2026)
+account_name  docs/security/threat-model.md  # the owner account name left in the workshop's own address, CODEOWNERS and sample data; the app update address already moved to rehatch-ai (R28); allowed until each line is decided (Sam, 24 Dec 2026)
+account_name  docs/self-hosting.md  # the owner account name left in the workshop's own address, CODEOWNERS and sample data; the app update address already moved to rehatch-ai (R28); allowed until each line is decided (Sam, 24 Dec 2026)
+account_name  scripts/ci/test_linux_train_runner.py  # the owner account name left in the workshop's own address, CODEOWNERS and sample data; the app update address already moved to rehatch-ai (R28); allowed until each line is decided (Sam, 24 Dec 2026)
+account_name  scripts/ci/test_merge_gate.py  # the owner account name left in the workshop's own address, CODEOWNERS and sample data; the app update address already moved to rehatch-ai (R28); allowed until each line is decided (Sam, 24 Dec 2026)
+account_name  scripts/ci/test_tree_proven.py  # the owner account name left in the workshop's own address, CODEOWNERS and sample data; the app update address already moved to rehatch-ai (R28); allowed until each line is decided (Sam, 24 Dec 2026)
+account_name  scripts/ci/test_windows_quick_runner.py  # the owner account name left in the workshop's own address, CODEOWNERS and sample data; the app update address already moved to rehatch-ai (R28); allowed until each line is decided (Sam, 24 Dec 2026)
+account_name  scripts/ci/tip-status.py  # the owner account name left in the workshop's own address, CODEOWNERS and sample data; the app update address already moved to rehatch-ai (R28); allowed until each line is decided (Sam, 24 Dec 2026)
+account_name  scripts/ci/landing-gate.json  # the owner account is one of the two accounts the public gate files name (confirmed by Steerer, 26 Dec 2026; exact file)
+account_name  scripts/ci/test_landing_gate.py  # made-up pull request data naming one of the same two accounts (confirmed by Steerer, 26 Dec 2026; exact file)
+
+# R29: spike set-up files; Randy read them on 24 Dec 2026 (0 real secrets, local test values)
+secret  spikes/1-openclaw-a2a/env.sh  # Randy read, 24 Dec 2026: local spike values, 0 real; Sam's yes on item 1381
+secret  spikes/5-ssh-backend/env.sh  # Randy read, 24 Dec 2026: local spike values, 0 real; Sam's yes on item 1381
+secret  spikes/5-ssh-backend/evidence/oc-seeding.txt  # Randy read, 24 Dec 2026: local spike values, 0 real; Sam's yes on item 1381
+secret  spikes/5-ssh-backend/openclaw/make-config.py  # Randy read, 24 Dec 2026: local spike values, 0 real; Sam's yes on item 1381
+
+# R29: the scanner and its test carry the words and patterns they search for as data; both are published
+secret  scripts/publish-scan/publish_scan.py  # the scanner's own key pattern (a regex, no value); published as written, Sam's yes on item 1381
+secret  scripts/publish-scan/test_publish_scan.py  # a made-up key string the test builds to prove the scanner finds it, no real key (Sam, 24 Dec 2026)
+security_detail  scripts/publish-scan/publish_scan.py  # the scanner names the flaw-marking words it looks for, as data (Sam, 24 Dec 2026)
+security_detail  scripts/publish-scan/test_publish_scan.py  # the test feeds those words to the scanner, as data (Sam, 24 Dec 2026)
+security_detail  scripts/publish-scan/build_candidate_tree.py  # names the scanner's own flag and the list's file name as arguments, no detail of any flaw (R33, #2064; confirmed by Steerer, 26 Dec 2026; exact file)
+security_detail  scripts/publish-scan/test_build_candidate_tree.py  # the test builds a list file that names the scanner's flag file, no detail of any flaw (R33, #2064; confirmed by Steerer, 26 Dec 2026; exact file)
+third_party  scripts/publish-scan/publish_scan.py  # the scanner names the rights-notice strings it looks for, as data (Sam, 24 Dec 2026)
+third_party  scripts/publish-scan/test_publish_scan.py  # the test feeds those strings to the scanner, as data (Sam, 24 Dec 2026)
+
+
+# R29: staging host and production file-store host (Petra, 24 Dec 2026; reported to Sam). The build imports
+# deploy/targets.mjs, so renaming would change product behaviour; this milestone does not. Any further hit
+# in product code goes back to Petra.
+relay_staging  apps/friend-page/deploy/targets.mjs  # lines 23, 24: the friend-page test deploy's own relay; a staging host name is no secret (Petra, 24 Dec 2026; reported to Sam)
+relay_bucket  apps/friend-page/deploy/targets.mjs  # line 31: the production file-store host, public in the live Content-Security-Policy, PR 1992 verdict (Petra, 24 Dec 2026; reported to Sam)
+relay_staging  apps/friend-page/deploy/headers.test.ts  # line 20 (and 17, which also names the hosts): the test of those targets; test only (Petra, 24 Dec 2026; reported to Sam)
+relay_bucket  apps/friend-page/deploy/headers.test.ts  # line 17: the test of the production file-store host; test only (Petra, 24 Dec 2026; reported to Sam)
+relay_staging  apps/friend-page/deploy/custom-target.test.ts  # lines 87, 88: the test of the targets; test only (Petra, 24 Dec 2026; reported to Sam)
+relay_bucket  apps/friend-page/deploy/custom-target.test.ts  # line 94: the test of the production file-store host; test only (Petra, 24 Dec 2026; reported to Sam)
+relay_staging  apps/friend-page/scripts/check-dist.test.ts  # line 99: test file only: the check accepts the relay's own address (Petra, 24 Dec 2026; reported to Sam)
+relay_hosted  apps/friend-page/deploy/headers.test.ts  # line 17: the hosted relay's name in the test of the headers; test only (Petra, 24 Dec 2026; reported to Sam)
+
+# R29: relay-client URL tests (lines 188, 189 in the `tests` module) and the module doc comment (line 14) name the staging host as an example of the host rule; no code reads it
+relay_staging  crates/batonly-relay-client/src/stream/url.rs  # lines 14 (doc comment), 188, 189 (tests module): the staging host as an example of the host rule; no product behaviour (Sam, 24 Dec 2026)
+
+# R29: runner labels and lock-file name that stay in code (Petra, 24 Dec 2026): ci.yml and scripts/contract stay public (R0);
+# the label is a runner label or a folder path, no host or address. Comment hits were reworded to plain words.
+machine_name  .github/workflows/ci.yml  # lines 920, 1052, 1383: the sandbox-runner label in a message and the lock-file name in code; runner label, no host or address (Petra, 24 Dec 2026)
+machine_name  scripts/contract/install-hermes.sh  # line 136: the seed folder path on the test VMs; folder path, no host or address (Petra, 24 Dec 2026)
+machine_name  scripts/ci/test_linux_shards.py  # line 392: a runner label the test checks for; test only (Petra, 24 Dec 2026)
+machine_name  scripts/ci/test_linux_train_runner.py  # line 33: a runner label the test checks for; test only (Petra, 24 Dec 2026)
+machine_name  scripts/ci/test_msb_lock_wait.py  # line 68: the lock-file name the test checks for; test only (Petra, 24 Dec 2026)
+machine_name  scripts/ci/test_windows_locks.py  # lines 153, 154: the lock-file name the test checks for; test only (Petra, 24 Dec 2026)
+machine_name  scripts/ci/test_windows_quick_runner.py  # lines 28-30: runner labels the test checks for; line 30 holds the label of a real machine (the Windows full runner); test only (Petra, 24 Dec 2026)

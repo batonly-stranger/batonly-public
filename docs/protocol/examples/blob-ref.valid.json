@@ -1,0 +1,18 @@
+{
+  "url": "batonly-blob:019a7a3e-6000-7000-8000-0000000000b1",
+  "filename": "notes.txt",
+  "mediaType": "text/plain",
+  "metadata": {
+    "https://batonly.ai/ext/task/v1": {
+      "blob": {
+        "id": "019a7a3e-6000-7000-8000-0000000000b1",
+        "size": 47,
+        "sha256": "WaWRi4TeSAfNNg5NSNEaV8w1Yvkj-P_iSO8ehP0889g",
+        "key": "0B9pqVkjDG5FNp0F9GwkSpi3Z4LIU69t_vNV9aRcv6o",
+        "alg": "chunked-xchacha20poly1305-v1",
+        "chunk": 65536,
+        "expires_at": "2026-11-19T14:02:00Z"
+      }
+    }
+  }
+}

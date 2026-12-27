@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="no-referrer" />
+    <!-- Light only in this phase (C41, #1442). -->
+    <meta name="color-scheme" content="light" />
+    <title>Batonly</title>
+    <link rel="stylesheet" href="/src/devices/too-old.css" />
+  </head>
+  <body>
+    <!-- A browser too old for the page gets this sentence instead (C41; src/devices/strings.mjs, TOO_OLD; shown by
+         src/devices/too-old.css, with no script in the oldest browsers). -->
+    <p class="too-old">This browser is too old to open your friend's agent. Update it, or open the same link in a newer browser or on another device.</p>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

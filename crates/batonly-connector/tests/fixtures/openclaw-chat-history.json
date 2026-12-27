@@ -1,0 +1,261 @@
+{
+  "sessionKey": "agent:shared:a2a:default:direct:bt-p1:ctx-x2",
+  "sessionId": "356409bb-871b-4164-af87-bdc55cfb40f9",
+  "messages": [
+    {
+      "role": "user",
+      "content": "hello full deny",
+      "timestamp": 1794516365679,
+      "idempotencyKey": "channel-user:v1:3ce54f6adba82d8b7daf6133ecd95c8cbaaebec75e25828e8868ce9eafb90ca9",
+      "__openclaw": {
+        "senderIsOwner": false,
+        "senderId": "bt-p1",
+        "senderName": "bt-p1",
+        "senderIdentity": {
+          "type": "observation",
+          "id": "bt-p1",
+          "pluginId": "a2a",
+          "accountId": "default",
+          "senderKind": "unknown"
+        },
+        "transport": {
+          "channel": "a2a",
+          "conversationRef": "conv_fec276300aa9cebf1ec233016afcb39f",
+          "messageId": "m-2"
+        },
+        "modelPromptProjection": {
+          "version": 1,
+          "text": "hello full deny"
+        },
+        "id": "b9ac9560-621b-475f-ba3d-60918c98bcfb",
+        "idempotencyKey": "channel-user:v1:3ce54f6adba82d8b7daf6133ecd95c8cbaaebec75e25828e8868ce9eafb90ca9",
+        "recordTimestampMs": 1794516370510,
+        "transcriptPosition": {
+          "source": "pwr9p5R9m325wgMdjvA77lzO61jtpDkbIO3qNafQJYk",
+          "rawSeq": 1
+        },
+        "seq": 1
+      }
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "fake-llm ok: Conversation info: ⟦openclaw:ctx⟧ ```json {\"sender\":{\"id\":\"bt-p1\",\"name\":\"bt-p1\""
+        }
+      ],
+      "api": "openai-completions",
+      "provider": "fake",
+      "model": "fake-model",
+      "usage": {
+        "input": 10,
+        "output": 10,
+        "totalTokens": 20,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "usageReport": {
+          "state": "available"
+        },
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0
+        }
+      },
+      "stopReason": "stop",
+      "timestamp": 1794516370886,
+      "responseId": "chatcmpl-a49d1af3e698",
+      "__openclaw": {
+        "runId": "8ece096c-9fb6-4e7a-a617-08f537bc3e3f",
+        "id": "4be0f3a3-2654-4224-b6f7-ca6de783b7ef",
+        "recordTimestampMs": 1794516371825,
+        "transcriptPosition": {
+          "source": "pwr9p5R9m325wgMdjvA77lzO61jtpDkbIO3qNafQJYk",
+          "rawSeq": 6
+        },
+        "seq": 2
+      }
+    }
+  ],
+  "hasMore": false,
+  "totalMessages": 2,
+  "pendingInputs": {
+    "items": [],
+    "total": 0,
+    "queuedCount": 0
+  },
+  "deltaCursor": "eyJhZ2VudElkIjoic2hhcmVkIiwiZ2VuZXJhdGlvbiI6IjRmYWE0ODA3NGU4YzRjYzViMTI5YWE4YmNjZDgxODQ0IiwibGFzdFNlcSI6Nywic2Vzc2lvbklkIjoiMzU2NDA5YmItODcxYi00MTY0LWFmODctYmRjNTVjZmI0MGY5IiwidmVyc2lvbiI6MX0",
+  "defaults": {
+    "modelProvider": "fake",
+    "model": "fake-model",
+    "contextTokens": null,
+    "agentRuntime": {
+      "id": "auto",
+      "cloudPlacementSupported": false,
+      "devicePlacementSupported": false,
+      "source": "implicit"
+    },
+    "communication": {
+      "send": "always",
+      "receive": "always"
+    },
+    "modelSelectionTarget": "session"
+  },
+  "sessionInfo": {
+    "key": "agent:shared:a2a:default:direct:bt-p1:ctx-x2",
+    "sessionModelRevision": "toA0jYk9ExYcPtusGrg6lLspZQazsnU6hqCMTt8_Q68",
+    "visibility": "shared",
+    "effectiveCommunication": {
+      "send": "always",
+      "receive": "always"
+    },
+    "permissionModePending": false,
+    "createdVia": "channel",
+    "createdActor": {
+      "type": "human",
+      "id": "bt-p1",
+      "identity": {
+        "type": "legacy",
+        "actorType": "human",
+        "source": null,
+        "id": "bt-p1"
+      }
+    },
+    "participants": [
+      {
+        "identity": {
+          "type": "observation",
+          "pluginId": "a2a",
+          "accountId": "default",
+          "senderKind": "unknown",
+          "id": "bt-p1"
+        }
+      }
+    ],
+    "expandedParticipants": [
+      {
+        "identity": {
+          "type": "observation",
+          "pluginId": "a2a",
+          "accountId": "default",
+          "senderKind": "unknown",
+          "id": "bt-p1"
+        }
+      }
+    ],
+    "participantCount": 1,
+    "createdAt": 1794516365687,
+    "kind": "direct",
+    "classification": "direct",
+    "agentId": "shared",
+    "accountId": "default",
+    "peerKind": "direct",
+    "isMain": false,
+    "isDock": false,
+    "isBackground": false,
+    "displayName": "bt-p1",
+    "channel": "a2a",
+    "chatType": "direct",
+    "origin": {
+      "label": "bt-p1",
+      "provider": "a2a",
+      "surface": "a2a",
+      "chatType": "direct",
+      "from": "a2a:bt-p1",
+      "to": "a2a:bt-p1",
+      "accountId": "default"
+    },
+    "updatedAt": 1794516372085,
+    "archived": false,
+    "pinned": false,
+    "sidebarRoot": false,
+    "unread": true,
+    "lastInteractionAt": 1794516365789,
+    "sessionId": "356409bb-871b-4164-af87-bdc55cfb40f9",
+    "systemSent": true,
+    "abortedLastRun": false,
+    "effectiveFastMode": false,
+    "effectiveFastModeSource": "default",
+    "fastAutoOnSeconds": 60,
+    "inputTokens": 10,
+    "outputTokens": 10,
+    "usageReport": {
+      "state": "available"
+    },
+    "lastRunId": "8ece096c-9fb6-4e7a-a617-08f537bc3e3f",
+    "effectiveResponseUsage": "off",
+    "effectiveQueueMode": "steer",
+    "modelProvider": "fake",
+    "model": "fake-model",
+    "modelOverrideSource": null,
+    "runtimeSelectionLocked": false,
+    "agentRuntime": {
+      "id": "openclaw",
+      "cloudPlacementSupported": true,
+      "cloudPlacementExecutionMode": "worker-turn",
+      "devicePlacement": {
+        "requiredNodeCommands": [],
+        "consumesWorkerSlot": true
+      },
+      "devicePlacementSupported": true,
+      "source": "implicit"
+    },
+    "contextTokens": 128000,
+    "contextBudgetStatus": {
+      "schemaVersion": 1,
+      "source": "pre-prompt-estimate",
+      "updatedAt": 1794516370771,
+      "provider": "fake",
+      "model": "fake-model",
+      "route": "fits",
+      "shouldCompact": false,
+      "estimatedPromptTokens": 9452,
+      "contextTokenBudget": 128000,
+      "promptBudgetBeforeReserve": 108000,
+      "reserveTokens": 20000,
+      "effectiveReserveTokens": 20000,
+      "remainingPromptBudgetTokens": 98548,
+      "overflowTokens": 0,
+      "toolResultReducibleChars": 0,
+      "messageCount": 0,
+      "unwindowedMessageCount": 0,
+      "sessionId": "356409bb-871b-4164-af87-bdc55cfb40f9"
+    },
+    "deliveryContext": {
+      "channel": "a2a",
+      "to": "a2a:bt-p1",
+      "accountId": "default"
+    },
+    "lastChannel": "a2a",
+    "lastTo": "a2a:bt-p1",
+    "lastAccountId": "default",
+    "snapshotAt": 1794516430468,
+    "status": "done",
+    "startedAt": 1794516370779,
+    "endedAt": 1794516372000,
+    "runtimeMs": 1221,
+    "totalTokens": 10,
+    "totalTokensFresh": true,
+    "placement": {
+      "state": "local",
+      "generation": 0,
+      "createdAtMs": 1794516370570,
+      "updatedAtMs": 1794516371992,
+      "stateChangedAtMs": 1794516370570
+    },
+    "activitySummary": {
+      "state": "unavailable",
+      "canEnsure": true
+    },
+    "hasBoard": false,
+    "childOwnerSessionKeys": [],
+    "sharingRole": "owner",
+    "sendDisabledReason": null,
+    "hasActiveRun": false,
+    "activeRunIds": [],
+    "activeLeafEntryId": "9da1beb5-791d-4fad-a543-7f6a757096a7"
+  }
+}

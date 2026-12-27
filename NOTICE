@@ -1,0 +1,16 @@
+Batonly
+Copyright 2026 Rehatch Inc
+
+Most of this repository (the apps, the command-line tool, the connector, the
+shared libraries, the friend's web page, the protocol specification and the
+docs) is licensed under the Apache License, Version 2.0. See LICENSE.
+
+The relay server (crates/batonly-relay) is licensed under the Business Source
+License 1.1, with an additional use grant and a later licence of
+AGPL-3.0-only. See crates/batonly-relay/LICENSE.
+
+The name "Batonly" and its logo are not licensed by either licence. See
+TRADEMARKS.md.
+
+Parts of this repository were written with the help of AI tools. How we
+record that is described in CONTRIBUTING.md.

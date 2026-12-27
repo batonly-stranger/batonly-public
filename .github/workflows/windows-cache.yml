@@ -1,0 +1,86 @@
+name: Windows cache
+
+# Writes the build cache that the Windows PR legs read. Every ci.yml job runs
+# on GitHub-hosted machines; its `clippy + test (windows-latest)` legs run on
+# `windows-2025` and, on a pull request, only read the cache under the shared
+# key `windows-leg` (a pull request saves nothing). This workflow writes it: on
+# a push to a long-lived branch it looks the cache key up, and only when there
+# is no entry for it (the dependencies, a manifest or the toolchain changed,
+# or GitHub dropped the entry) builds the workspace on `windows-2025` and
+# saves the dependencies' build output. A pull request can read its base
+# branch's cache but never write it, so one PR's build output never reaches
+# another run.
+#
+# It is not a correctness check: nothing requires it and the merge gate does
+# not wait for it. It is its own workflow, not a job in ci.yml, so that a
+# cold build here never holds up the next CI run on the branch (ci.yml runs
+# one push run per branch at a time) and no skipped check shows on PRs.
+# When it fails or is late, PR legs are slower, nothing else.
+#
+# No secrets, read-only token, pushes only. Free on a public repository.
+
+on:
+  push:
+    # The same branches as ci.yml's push runs, except merge-train/ batches:
+    # short-lived, so a cache entry of theirs would serve no later run.
+    branches: [develop, main, "feature/phase[0-9]*", "feature/open-source-readiness", "release/*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  # One run per branch; a run that started finishes (a cancelled one saves
+  # nothing and is paid for), and at most one newer push waits behind it.
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+# These must equal what the Windows leg of `clippy + test` in ci.yml gets
+# (its workflow env plus the job's env): Swatinem/rust-cache hashes every
+# CARGO* and RUST* variable into the key, so a difference here means the PR
+# legs never find this cache. Change them in both files. The log of a hosted
+# PR leg says "Restored from cache key ... full match: true" when they agree.
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+  CARGO_BUILD_JOBS: "2"
+  RUST_TEST_THREADS: 4
+  CARGO_PROFILE_DEV_DEBUG: line-tables-only
+  CARGO_PROFILE_TEST_DEBUG: line-tables-only
+
+jobs:
+  warm:
+    name: Windows cache warmer (hosted)
+    runs-on: windows-2025
+    # The limit the hosted leg has in ci.yml: a cold build on the hosted
+    # image is not measured yet.
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # The same pin as ci.yml: the compiler's version is part of the key.
+      - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable branch; version set below
+        with:
+          toolchain: "1.99.1"
+          components: clippy
+      # Look the key up without downloading anything. `cache-hit` is true
+      # only for an entry with exactly this key.
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        id: lookup
+        with:
+          shared-key: windows-leg
+          lookup-only: true
+          save-if: false
+      # No entry: restore the nearest older one, build, and save under the new
+      # key when the job ends (only if every step passed).
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        if: steps.lookup.outputs.cache-hit != 'true'
+        with:
+          shared-key: windows-leg
+      # What the leg builds, without running the tests. Clippy without
+      # `-D warnings`: a lint is ci.yml's to report, and should not stop the
+      # cache from being saved.
+      - run: cargo clippy --locked --workspace --all-targets
+        if: steps.lookup.outputs.cache-hit != 'true'
+      - run: cargo test --locked --workspace --no-run
+        if: steps.lookup.outputs.cache-hit != 'true'

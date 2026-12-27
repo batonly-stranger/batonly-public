@@ -1,0 +1,91 @@
+{
+  "description": "The usage-vitals contract (G22a, #1227): what POST /v1/vitals accepts. Read by the relay's tests (crates/batonly-relay/tests/vitals.rs), which check the relay against it, and by the app's tests (G22b), which check what the app sends against it. Change it in both places at once.",
+  "path": "/v1/vitals",
+  "method": "POST",
+  "content_type": "application/json",
+  "body_fields": ["event", "install_id", "app_version", "os", "ts"],
+  "install_id": {
+    "format": "32 lowercase hex characters: a random 128-bit number, a UUID written without hyphens",
+    "example": "0123456789abcdef0123456789abcdef",
+    "refused": ["", "short", "0123456789ABCDEF0123456789ABCDEF", "01234567-89ab-cdef-0123-456789abcdef", "0123456789abcdef0123456789abcdeg"]
+  },
+  "app_version": {
+    "format": "MAJOR.MINOR.PATCH, optionally -beta.N or -rc.N (the app's CARGO_PKG_VERSION)",
+    "accepted": ["0.9.1", "0.9.1-beta.1", "1.0.0-rc.2"],
+    "refused": ["0.9", "0.9.1 beta", "0.9.1-sams.macbook", "v0.9.1", ""]
+  },
+  "os": {
+    "accepted": ["macos", "windows", "linux"],
+    "refused": ["other", "darwin", "plan9", "MacOS", ""]
+  },
+  "ts": "unix seconds, an integer; at most 7 days back and 1 hour ahead of the relay's clock",
+  "plain_events": [
+    "app_opened",
+    "setup_completed",
+    "pair_completed",
+    "first_task_received",
+    "sharing_on_day_7",
+    "update_installed"
+  ],
+  "step_event": { "name": "setup_step_reached", "form": "setup_step_reached:<step>", "steps": [1, 2, 3, 4, 5, 6] },
+  "code_events": {
+    "setup_failed": [
+      "relay_unreachable",
+      "pairing_in_progress",
+      "connector_stopped",
+      "app_location",
+      "existing_connector",
+      "key_missing",
+      "key_rejected",
+      "runtime_not_found",
+      "service_failed",
+      "pair_ended",
+      "cancelled"
+    ],
+    "crash": ["panic"]
+  },
+  "code_form": "<event>:<code>, for example setup_failed:relay_unreachable",
+  "code_shape": "[a-z0-9_]{1,40}",
+  "unknown_code": "a code of the right shape that is not in the list is accepted and counted as 'other'; a code of any other shape is refused",
+  "other_code": "other",
+  "refused_events": [
+    "app_closed",
+    "",
+    "setup_step_reached",
+    "setup_step_reached:0",
+    "setup_step_reached:7",
+    "setup_step_reached:01",
+    "setup_failed:",
+    "setup_failed:Has Space",
+    "setup_failed:a.b",
+    "crash:../etc",
+    "app_opened:1"
+  ],
+  "answers": {
+    "accepted": 204,
+    "refused_event": 422,
+    "refused_shape_or_time": 400,
+    "not_json": 415,
+    "too_big": 413,
+    "rate_limited": 429,
+    "off": 404
+  },
+  "body_inputs": {"install_id": "0123456789abcdef0123456789abcdef", "app_version": "0.9.1", "os": "macos", "ts": 1800000000, "note": "What the app builds accepted_bodies from (apps/desktop/src-tauri/src/vitals.rs). The relay's tests feed accepted_bodies and refused_bodies to its real validator, with ts moved into its window."},
+  "accepted_bodies": [
+    {"event": "app_opened", "install_id": "0123456789abcdef0123456789abcdef", "app_version": "0.9.1", "os": "macos", "ts": 1800000000},
+    {"event": "setup_step_reached:3", "install_id": "0123456789abcdef0123456789abcdef", "app_version": "0.9.1", "os": "macos", "ts": 1800000000},
+    {"event": "setup_failed:relay_unreachable", "install_id": "0123456789abcdef0123456789abcdef", "app_version": "0.9.1", "os": "macos", "ts": 1800000000},
+    {"event": "crash:panic", "install_id": "0123456789abcdef0123456789abcdef", "app_version": "0.9.1", "os": "macos", "ts": 1800000000},
+    {"event": "sharing_on_day_7", "install_id": "0123456789abcdef0123456789abcdef", "app_version": "0.9.1", "os": "macos", "ts": 1800000000},
+    {"event": "update_installed", "install_id": "0123456789abcdef0123456789abcdef", "app_version": "0.9.1", "os": "macos", "ts": 1800000000},
+    {"event": "pair_completed", "install_id": "0123456789abcdef0123456789abcdef", "app_version": "0.9.1", "os": "macos", "ts": 1800000000}
+  ],
+  "refused_bodies": [
+    {"event": "app_opened", "install_id": "01234567-89ab-cdef-0123-456789abcdef", "app_version": "0.9.1", "os": "macos", "ts": 1800000000},
+    {"event": "setup_step_reached", "install_id": "0123456789abcdef0123456789abcdef", "app_version": "0.9.1", "os": "macos", "ts": 1800000000, "step": 3},
+    {"event": "crash", "install_id": "0123456789abcdef0123456789abcdef", "app_version": "0.9.1", "os": "macos", "ts": 1800000000, "code": "panic"},
+    {"event": "app_opened", "install_id": "0123456789abcdef0123456789abcdef", "app_version": "0.9.1", "os": "other", "ts": 1800000000},
+    {"event": "app_opened", "install_id": "0123456789abcdef0123456789abcdef", "app_version": "0.9.1-beta.x1", "os": "macos", "ts": 1800000000},
+    {"event": "app_opened", "install_id": "0123456789abcdef0123456789abcdef", "app_version": "0.9.1", "os": "macos"}
+  ]
+}

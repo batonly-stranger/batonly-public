@@ -1,0 +1,15 @@
+{
+  "description": "A Mode-3-only card has no copy (instances.md § 4.3, § 6.1). Every listed error must occur, and no other.",
+  "errors": [
+    {
+      "path": "/conversation_epoch",
+      "keyword": "not",
+      "why": "a card without Mode 1 or 2 has no copy, so no epoch"
+    },
+    {
+      "path": "/retention",
+      "keyword": "not",
+      "why": "a card without Mode 1 or 2 has no copy, so no retention"
+    }
+  ]
+}

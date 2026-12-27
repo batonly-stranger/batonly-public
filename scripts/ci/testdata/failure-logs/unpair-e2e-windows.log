@@ -1,0 +1,6 @@
+# REAL excerpt of CI job 144940162176 (clippy + test, windows-latest, win-runner, 4 Dec 2026): unpair_e2e failure, fixed by #1036.
+2026-12-04T10:54:20.7765074Z test a_stale_pair_remove_after_pairing_again_while_b_runs_is_ignored ... FAILED
+2026-12-04T10:54:37.8677198Z thread 'a_stale_pair_remove_after_pairing_again_while_b_runs_is_ignored' (22224) panicked at crates\batonly-connector\tests\unpair_e2e.rs:630:5:
+2026-12-04T10:54:37.8681344Z test result: FAILED. 71 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 31.72s
+2026-12-04T10:54:37.9277684Z [1m[91merror[0m: test failed, to rerun pass `-p batonly-connector --test unpair_e2e`
+2026-12-04T10:54:38.0490863Z ##[error]Process completed with exit code 1.

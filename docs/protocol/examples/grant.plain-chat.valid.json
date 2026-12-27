@@ -1,0 +1,39 @@
+{
+  "v": 1,
+  "grant_id": "019a7a3e-4000-7000-8000-000000000002",
+  "revision": 1,
+  "status": "active",
+  "provider": "_BgVrUQAQABSoFL7u3fE4uRoh1nd585rFQanIXZMFt4",
+  "requester": "ORzrGjr8HgyE59W8BZKqsK4e62nHDagZVoualL-iw9k",
+  "issued_at": "2026-11-19T09:00:00Z",
+  "expires_at": "2027-02-17T09:00:00Z",
+  "agents": [
+    {
+      "agent_id": "research",
+      "skills": {
+        "summarise": "auto"
+      },
+      "plain_chat": "auto",
+      "default_skill_policy": "ask",
+      "modes": [
+        1
+      ],
+      "default_mode": 1
+    }
+  ],
+  "caps": {
+    "wall_clock_s": 3600
+  },
+  "concurrent_tasks": 2,
+  "timeouts": {
+    "approval_s": 86400,
+    "input_s": 86400
+  },
+  "restart": {},
+  "signatures": [
+    {
+      "protected": "eyJhbGciOiJFZERTQSIsImJ0eSI6ImdyYW50Iiwia2lkIjoiX0JnVnJVUUFRQUJTb0ZMN3UzZkU0dVJvaDFuZDU4NXJGUWFuSVhaTUZ0NCIsInR5cCI6IkpPU0UifQ",
+      "signature": "cxA_DlW6tTV4U3Ca5TYfJdqieQ8M58vywS5sV1mJZz_MTW1J5omT_CGEhN-KFEvkt-ifsotvX9xCmBzEXSbnCg"
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batonly C1: cryptography in this browser</title>
+<style>
+  body { font: 15px/1.4 system-ui, sans-serif; margin: 1rem; }
+  li.fail { color: #b00020; font-weight: 600; }
+  li.pass { color: #1b5e20; }
+  #sum { font-size: 1.2rem; font-weight: 700; }
+</style>
+</head>
+<body>
+<h1>Batonly C1 spike</h1>
+<p>Throwaway test page (#1402). It runs the protocol core's test vectors and the WebCrypto key checks, keeps keys in IndexedDB, reloads once and uses them again. It sends the results to the server that served it.</p>
+<p id="sum">Running...</p>
+<ul id="list"></ul>
+<script type="module">
+import { loadCore, runChecks, checkStored, keep, store } from "./c1.js";
+
+const params = new URLSearchParams(location.search);
+const label = params.get("label") || "unlabelled";
+const list = document.getElementById("list");
+const results = JSON.parse(sessionStorage.getItem("c1") || "[]");
+function report(name, ok, detail = "") {
+  results.push({ name, ok, detail });
+}
+function show(extra) {
+  list.innerHTML = "";
+  for (const r of results) {
+    const li = document.createElement("li");
+    li.className = r.ok ? "pass" : "fail";
+    li.textContent = `${r.ok ? "PASS" : "FAIL"} ${r.name}${r.detail ? ` (${r.detail})` : ""}`;
+    list.append(li);
+  }
+  const failed = results.filter((r) => !r.ok).length;
+  document.getElementById("sum").textContent = `${failed} failed of ${results.length}. ${extra || ""}`;
+}
+
+async function core() {
+  const t0 = performance.now();
+  const res = await fetch("../wasm/target/wasm32-unknown-unknown/release/batonly_c1_wasm.wasm", { cache: "no-store" });
+  const bytes = await res.arrayBuffer();
+  const call = await loadCore(bytes);
+  return { call, ms: performance.now() - t0, size: bytes.byteLength };
+}
+
+try {
+  if (params.get("phase") !== "2") {
+    sessionStorage.removeItem("c1");
+    results.length = 0;
+    await store.clear().catch(() => {});
+    const { call, ms, size } = await core();
+    report("info: wasm batonly-core loaded", true, `${size} bytes, ${ms.toFixed(0)} ms to fetch and compile`);
+    const kept = await runChecks(call, report);
+    let persisted = "n/a";
+    if (navigator.storage && navigator.storage.persist) persisted = String(await Promise.race([
+      navigator.storage.persist(),
+      new Promise((r) => setTimeout(() => r("no answer in 3 s (the browser asks the person)"), 3000)),
+    ]));
+    report("info: navigator.storage.persist() granted", true, persisted);
+    // Which kinds of key does this browser's IndexedDB keep? One at a time.
+    const desc = (v) => v === undefined ? "undefined" : v === null ? "null" : Object.prototype.toString.call(v);
+    const subtle = crypto.subtle;
+    const probes = {
+      "ECDSA P-256 private key": async () => (await subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, false, ["sign"])).privateKey,
+      "ECDH P-256 private key": async () => (await subtle.generateKey({ name: "ECDH", namedCurve: "P-256" }, false, ["deriveBits"])).privateKey,
+      "Ed25519 private key": async () => (await subtle.generateKey({ name: "Ed25519" }, false, ["sign"])).privateKey,
+      "Ed25519 public key": async () => (await subtle.generateKey({ name: "Ed25519" }, false, ["sign"])).publicKey,
+      "X25519 private key (non-extractable)": async () => (await subtle.generateKey({ name: "X25519" }, false, ["deriveBits"])).privateKey,
+      "X25519 private key (extractable)": async () => (await subtle.generateKey({ name: "X25519" }, true, ["deriveBits"])).privateKey,
+      "X25519 public key": async () => (await subtle.generateKey({ name: "X25519" }, false, ["deriveBits"])).publicKey,
+    };
+    for (const [name, make] of Object.entries(probes)) {
+      try {
+        await store.put("probe", await make());
+        report(`info: IndexedDB gives back a ${name} as`, true, desc(await store.get("probe")));
+      } catch (e) {
+        report(`info: IndexedDB gives back a ${name} as`, true, `error: ${e}`);
+      }
+    }
+    await keep(report, kept);
+    sessionStorage.setItem("had", JSON.stringify({ ed: !!kept.ed, x: !!kept.x }));
+    sessionStorage.setItem("c1", JSON.stringify(results));
+    params.set("phase", "2");
+    location.search = params.toString();
+  } else {
+    const { call } = await core();
+    await checkStored(call, report, JSON.parse(sessionStorage.getItem("had") || "{}"));
+    await store.clear();
+    sessionStorage.removeItem("c1");
+    show("Sending...");
+    const body = JSON.stringify({ label, ua: navigator.userAgent, at: new Date().toISOString(), results });
+    const r = await fetch("/result", { method: "POST", headers: { "content-type": "application/json" }, body });
+    show(r.ok ? "Sent." : `Not sent: ${r.status}`);
+  }
+} catch (e) {
+  report("page error", false, String(e && e.stack || e));
+  show();
+  fetch("/result", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ label, ua: navigator.userAgent, at: new Date().toISOString(), results }) });
+}
+</script>
+</body>
+</html>

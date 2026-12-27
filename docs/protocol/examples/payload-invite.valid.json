@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "seq": 1,
+  "type": "invite.request",
+  "body": {
+    "token": "Ipd5NTolTG_Zs4h3T_FfiOXSfi2XRiBVkTxNxMns-2g",
+    "enc_key": {
+      "device_id": "ORzrGjr8HgyE59W8BZKqsK4e62nHDagZVoualL-iw9k",
+      "enc_pk": "F1nvZ1Pdv-5Hx_o-julR4jfs7P-obYOyGwaw7ydXZ30",
+      "kid": "CoLwIuTiOZA",
+      "created_at": "2026-11-12T14:00:00Z",
+      "expires_at": "2026-12-12T14:00:00Z",
+      "sig": "lW7sDzuEWrAQ21PzCrz8-BL74qYrxZ8yE3o95jEat92YiFCLZBtrCRlixTrzX8zU9SmOXKYC5jqeICtNvZLzCw"
+    },
+    "kind": "iphone",
+    "versions": [
+      1
+    ],
+    "features": [
+      "blob.v1"
+    ],
+    "proof": "5oLVz68tWHbhxYvpSTRbqqeqwozP2zj6VBukJg0gD1k"
+  }
+}

@@ -1,0 +1,62 @@
+name: Dependency advisories
+
+# cargo-deny's advisory check, once a week, on the default branch (SC-15).
+# ci.yml runs cargo-deny only on pushes and pull requests, so a new RustSec
+# advisory against a dependency already in Cargo.lock would otherwise show up
+# only when someone next pushes. This run fails when one is published (or a
+# locked crate is yanked). GitHub sends the failure notice for a scheduled
+# run to whoever last changed the schedule in this file.
+#
+# Scheduled workflows run only from the default branch, so the schedule
+# starts once this file reaches develop.
+#
+#   gh workflow run advisories.yml          # check now
+#
+# A pull request that changes this file or the cargo-deny install script runs
+# the check once.
+
+on:
+  schedule:
+    # Mondays 05:23 UTC.
+    - cron: "23 5 * * 1"
+  workflow_dispatch:
+  pull_request:
+    branches: [develop, main, "feature/**", "release/*"]
+    paths:
+      - .github/workflows/advisories.yml
+      - scripts/ci/install-cargo-deny.sh
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  advisories:
+    # Not `cargo-deny`: that is ci.yml's check, and a required one.
+    name: cargo-deny advisories (weekly)
+    # Like ci.yml's cargo-deny job: GitHub-hosted macOS.
+    runs-on: macos-15
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable branch; version set below
+        with:
+          toolchain: "1.99.1"
+      # The same pinned, checksum-verified cargo-deny as ci.yml.
+      - name: Install cargo-deny (pinned, checksum-verified, per-runner cached)
+        run: |
+          set -euo pipefail
+          bin="$(scripts/ci/install-cargo-deny.sh)"
+          echo "CARGO_DENY=${bin}" >> "$GITHUB_ENV"
+      # Advisories only: licenses, bans and sources change with the code, and
+      # ci.yml checks them on every push and pull request.
+      - run: |
+          "$CARGO_DENY" --log-level warn --manifest-path ./Cargo.toml --all-features check advisories

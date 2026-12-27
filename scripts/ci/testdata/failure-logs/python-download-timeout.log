@@ -1,0 +1,6 @@
+# REAL excerpt of CI job 144839358091 (hermes pinned, linux-runner-5, 4 Dec 2026): PyPI download timed out.
+2026-12-04T05:25:56.7436198Z error: Failed to download `pydantic-core==2.50.1`
+2026-12-04T05:25:56.7439296Z   cause: Failed to fetch: https://files.pythonhosted.org/packages/45/35/38f6d6564fae57d9b12e5676dfa947e0e7d5c46dbeaa7eb3352261d6d299/pydantic_core-2.50.1-cp314-cp314-manyl
+2026-12-04T05:25:56.7442527Z   cause: error sending request for url (https://files.pythonhosted.org/packages/45/35/38f6d6564fae57d9b12e5676dfa947e0e7d5c46dbeaa7eb3352261d6d299/pydantic_core-2.50.1-cp3
+2026-12-04T05:25:56.7444379Z   cause: operation timed out
+2026-12-04T05:25:56.7997566Z ##[error]Process completed with exit code 2.

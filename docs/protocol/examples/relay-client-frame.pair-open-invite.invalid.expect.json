@@ -1,0 +1,10 @@
+{
+  "description": "pair.open for an invite token (relay.md § pair.open and pair.close). Every listed error must occur, and no other.",
+  "errors": [
+    {
+      "path": "/max_uses",
+      "keyword": "maximum",
+      "why": "an invite token allows at most 10 pushes (invite.md § Values)"
+    }
+  ]
+}

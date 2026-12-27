@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "seq": 9,
+  "type": "a2a.event",
+  "body": {
+    "a2a_version": "1.0",
+    "event": {
+      "statusUpdate": {
+        "taskId": "tsk-019a7a3e-7000-7000-8000-0000000001f1",
+        "contextId": "019a7a3e-5c00-7000-8000-0000000001c1",
+        "status": {
+          "state": "TASK_STATE_COMPLETED",
+          "timestamp": "2026-12-15T10:03:00Z"
+        },
+        "metadata": {
+          "https://batonly.ai/ext/task/v1": {
+            "card_id": "tsk-019a7a3e-7000-7000-8000-0000000001f1",
+            "version": 1,
+            "ended_at": "2026-12-15T10:03:00Z",
+            "web_pages": ["https://example.com/opening-times"]
+          }
+        }
+      }
+    }
+  }
+}

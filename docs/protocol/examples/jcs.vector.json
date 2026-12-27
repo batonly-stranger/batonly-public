@@ -1,0 +1,76 @@
+{
+  "description": "Canonical JSON (README.md#conventions), checked by validate.py and by crates/batonly-core/tests/jcs_vector.rs. Each canonical input is JSON text and jcs is its canonical form. Each rejected input must fail to parse or to canonicalise. Each base64url_rejected string must fail strict base64url decoding.",
+  "canonical": [
+    {
+      "input": "{\"b\": [1, {\"z\": null, \"a\": true}], \"a\": \"x\", \"A\": -3, \"max\": 9007199254740991, \"min\": -9007199254740991, \"e\": [], \"o\": {}}",
+      "jcs": "{\"A\":-3,\"a\":\"x\",\"b\":[1,{\"a\":true,\"z\":null}],\"e\":[],\"max\":9007199254740991,\"min\":-9007199254740991,\"o\":{}}"
+    },
+    {
+      "input": "{\"s\": \"quote\\\" backslash\\\\ slash/ \\b\\f\\n\\r\\t \\u0000\\u0001\\u001f \\u007f\"}",
+      "jcs": "{\"s\":\"quote\\\" backslash\\\\ slash/ \\b\\f\\n\\r\\t \\u0000\\u0001\\u001f \"}"
+    },
+    {
+      "input": "{\"latin\": \"caf\\u00e9\", \"raw\": \"café €\", \"astral\": \"\\ud83d\\ude00 😀\", \"sep\": \"\\u2028\\u2029\", \"bom\": \"\\ufeff\"}",
+      "jcs": "{\"astral\":\"😀 😀\",\"bom\":\"﻿\",\"latin\":\"café\",\"raw\":\"café €\",\"sep\":\"  \"}"
+    },
+    {
+      "input": "{\"usd\": \"0.0068778\", \"zero\": 0, \"neg\": -1, \"t\": true, \"f\": false}",
+      "jcs": "{\"f\":false,\"neg\":-1,\"t\":true,\"usd\":\"0.0068778\",\"zero\":0}"
+    }
+  ],
+  "rejected": [
+    {
+      "input": "-0",
+      "why": "negative zero is not an integer"
+    },
+    {
+      "input": "{\"n\": -0}",
+      "why": "negative zero is not an integer"
+    },
+    {
+      "input": "-0.0",
+      "why": "float"
+    },
+    {
+      "input": "1.0",
+      "why": "float, even when integral"
+    },
+    {
+      "input": "1e2",
+      "why": "float in exponent form"
+    },
+    {
+      "input": "9007199254740992",
+      "why": "2^53, outside the safe range"
+    },
+    {
+      "input": "-9007199254740992",
+      "why": "-2^53, outside the safe range"
+    },
+    {
+      "input": "18446744073709551616",
+      "why": "beyond 64 bits"
+    },
+    {
+      "input": "NaN",
+      "why": "not JSON"
+    },
+    {
+      "input": "{\"é\": 1}",
+      "why": "non-ASCII key"
+    },
+    {
+      "input": "\"\\ud800\"",
+      "why": "lone surrogate has no UTF-8 form"
+    }
+  ],
+  "base64url_rejected": [
+    "AA==",
+    "AB",
+    "A",
+    "AA AA",
+    "AA+A",
+    "AA/A",
+    "_BgVrUQAQABSoFL7u3fE4uRoh1nd585rFQanIXZMFt5"
+  ]
+}

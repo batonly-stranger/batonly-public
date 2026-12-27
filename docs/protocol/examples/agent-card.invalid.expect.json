@@ -1,0 +1,15 @@
+{
+  "description": "Whole Agent Card rules (agent-card.md#card-shape). Every listed error must occur, and no other.",
+  "errors": [
+    {
+      "path": "/capabilities/extensions",
+      "keyword": "contains",
+      "why": "the card omits the required https://batonly.ai/ext/task/v1 extension"
+    },
+    {
+      "path": "/supportedInterfaces/0/protocolBinding",
+      "keyword": "const",
+      "why": "the binding is JSONRPC"
+    }
+  ]
+}

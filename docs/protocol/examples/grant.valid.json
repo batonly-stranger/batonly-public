@@ -1,0 +1,55 @@
+{
+  "v": 1,
+  "grant_id": "019a7a3e-4000-7000-8000-000000000001",
+  "revision": 3,
+  "status": "active",
+  "provider": "_BgVrUQAQABSoFL7u3fE4uRoh1nd585rFQanIXZMFt4",
+  "requester": "ORzrGjr8HgyE59W8BZKqsK4e62nHDagZVoualL-iw9k",
+  "issued_at": "2026-11-12T14:05:00Z",
+  "expires_at": "2027-02-12T00:00:00Z",
+  "agents": [
+    {
+      "agent_id": "research",
+      "skills": {
+        "summarise": "auto",
+        "web-research": "auto",
+        "send-email": "ask",
+        "shell": "never"
+      },
+      "default_skill_policy": "never",
+      "modes": [
+        1,
+        2
+      ],
+      "default_mode": 2,
+      "caps": {
+        "wall_clock_s": 3600
+      }
+    }
+  ],
+  "caps": {
+    "spend_usd": "2.00",
+    "wall_clock_s": 14400,
+    "turns": 400
+  },
+  "concurrent_tasks": 2,
+  "timeouts": {
+    "approval_s": 86400,
+    "input_s": 86400
+  },
+  "restart": {},
+  "mode2": {
+    "providers": [
+      "openrouter"
+    ],
+    "formats": [
+      "openai-chat-completions"
+    ]
+  },
+  "signatures": [
+    {
+      "protected": "eyJhbGciOiJFZERTQSIsImJ0eSI6ImdyYW50Iiwia2lkIjoiX0JnVnJVUUFRQUJTb0ZMN3UzZkU0dVJvaDFuZDU4NXJGUWFuSVhaTUZ0NCIsInR5cCI6IkpPU0UifQ",
+      "signature": "srjjS3JRXRV9sazs3w7DGUO3NeyOiWrgK4LOZRxCHOIe2cCPccESGFTVyY8s_2DPYUZltqeufiV8ONI0IvjOCA"
+    }
+  ]
+}

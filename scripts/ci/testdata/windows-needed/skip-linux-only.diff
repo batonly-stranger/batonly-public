@@ -1,0 +1,14 @@
+diff --git a/scripts/ci/linux-runner/entrypoint.sh b/scripts/ci/linux-runner/entrypoint.sh
+index 1111111..2222222 100644
+--- a/scripts/ci/linux-runner/entrypoint.sh
++++ b/scripts/ci/linux-runner/entrypoint.sh
+@@ -10,1 +10,1 @@
+-sleep 1
++sleep 2
+diff --git a/docs/dev/guided-setup-checklist-mac.md b/docs/dev/guided-setup-checklist-mac.md
+index 1111111..2222222 100644
+--- a/docs/dev/guided-setup-checklist-mac.md
++++ b/docs/dev/guided-setup-checklist-mac.md
+@@ -1,1 +1,1 @@
+-old words
++new words

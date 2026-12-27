@@ -1,0 +1,10 @@
+{
+  "description": "pair.open without kind is a six-word token, which keeps today's 1 to 5 uses (relay.md § pair.open and pair.close).",
+  "errors": [
+    {
+      "path": "/max_uses",
+      "keyword": "maximum",
+      "why": "a six-word token (kind absent or pair) allows at most 5 pushes; only kind invite allows 10"
+    }
+  ]
+}

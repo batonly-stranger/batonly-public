@@ -1,0 +1,58 @@
+[package]
+name = "batonly-relay-client"
+description = "Batonly relay client: the device side of the relay protocol (client, pairing, blob transfers, wire frames, data directory)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[features]
+# Test-only hooks for other crates' tests (`device_dir::test_hooks`);
+# enabled only through dev-dependencies.
+test-hooks = []
+
+[dependencies]
+async-trait.workspace = true
+batonly-core.workspace = true
+blake2.workspace = true
+bytes.workspace = true
+chacha20poly1305.workspace = true
+ed25519-dalek.workspace = true
+futures-util.workspace = true
+getrandom.workspace = true
+http.workspace = true
+http-body-util.workspace = true
+hyper.workspace = true
+hyper-rustls.workspace = true
+hyper-util.workspace = true
+rustls.workspace = true
+rustls-native-certs.workspace = true
+serde.workspace = true
+serde_json = { workspace = true, features = ["raw_value"] }
+thiserror.workspace = true
+tokio.workspace = true
+tokio-tungstenite.workspace = true
+tower-service.workspace = true
+tracing.workspace = true
+zeroize.workspace = true
+
+[target.'cfg(unix)'.dependencies]
+# The effective user ID, without `unsafe`: who owns a private folder. `fs`:
+# opening a folder without following a link, to change its mode by handle.
+rustix = { version = "1", default-features = false, features = ["std", "process", "fs"] }
+# The user and group lists (getpwuid_r, getgrgid_r), without `unsafe`: whose
+# group a group-writable folder above the data directory has.
+nix = { version = "0.31", default-features = false, features = ["user"] }
+
+[dev-dependencies]
+tempfile.workspace = true
+tokio = { workspace = true, features = ["test-util", "io-util"] }
+
+[lints]
+workspace = true
+
+[target.'cfg(windows)'.dependencies]
+batonly-winpipe.workspace = true

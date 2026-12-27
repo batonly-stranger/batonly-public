@@ -1,0 +1,15 @@
+{
+  "description": "A card pass (card.md § Passing a card). Every listed error must occur, and no other.",
+  "errors": [
+    {
+      "path": "/body/task/card",
+      "keyword": "additionalProperties",
+      "why": "card is closed: there is no member for finished text, so the page cannot send the sentence's fixed words"
+    },
+    {
+      "path": "/body/task/card",
+      "keyword": "oneOf",
+      "why": "a pass is either a first pass (gaps) or a change (change_of), never both"
+    }
+  ]
+}

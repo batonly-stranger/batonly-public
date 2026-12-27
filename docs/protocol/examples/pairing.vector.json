@@ -1,0 +1,72 @@
+{
+  "description": "Inviter B, joiner A; re-verification initiator A, responder B. TEST KEYS AND NONCES ONLY. Indices map to words in wordlists/bip39-english.txt.",
+  "secret": "x_e7Bkwg3-nU4yVjhSqkBs_JZkmWxIKXtahyp-HYBSE",
+  "relay_token": "9-WDMMo1rIks_CbT9cQcF0_pAAWFiVHQvymjbU8ZWjc",
+  "transcript": {
+    "handshake": 2,
+    "purpose": "pair",
+    "inviter": "_BgVrUQAQABSoFL7u3fE4uRoh1nd585rFQanIXZMFt4",
+    "inviter_enc_pk": "dqQ5It1NQE-3Cn8BWWfa8OLYs6W2GFxecgRvj3WeZVc",
+    "inviter_name": "Sam's MacBook",
+    "joiner": "ORzrGjr8HgyE59W8BZKqsK4e62nHDagZVoualL-iw9k",
+    "joiner_enc_pk": "F1nvZ1Pdv-5Hx_o-julR4jfs7P-obYOyGwaw7ydXZ30",
+    "joiner_name": "Alex's laptop",
+    "relay": "wss://relay.batonly.ai/v1/ws",
+    "token": "9-WDMMo1rIks_CbT9cQcF0_pAAWFiVHQvymjbU8ZWjc"
+  },
+  "jcs_transcript": "{\"handshake\":2,\"inviter\":\"_BgVrUQAQABSoFL7u3fE4uRoh1nd585rFQanIXZMFt4\",\"inviter_enc_pk\":\"dqQ5It1NQE-3Cn8BWWfa8OLYs6W2GFxecgRvj3WeZVc\",\"inviter_name\":\"Sam's MacBook\",\"joiner\":\"ORzrGjr8HgyE59W8BZKqsK4e62nHDagZVoualL-iw9k\",\"joiner_enc_pk\":\"F1nvZ1Pdv-5Hx_o-julR4jfs7P-obYOyGwaw7ydXZ30\",\"joiner_name\":\"Alex's laptop\",\"purpose\":\"pair\",\"relay\":\"wss://relay.batonly.ai/v1/ws\",\"token\":\"9-WDMMo1rIks_CbT9cQcF0_pAAWFiVHQvymjbU8ZWjc\"}",
+  "request_proof": "KjWzltt_eBpuI6l2Y77Gpvb2rSZi8oC70gWYEY0SHFQ",
+  "accept_proof": "AWYtKRbpcmlQm0QhUcLSfTyleRyU_us7Kxu4KDa6wkk",
+  "nonce_inviter": "gCPLpNBiQV8ljVwudlRhSso8W8OxzukIpblOfSSnRKw",
+  "nonce_joiner": "wJuFpKCfGop3fGv-kGOSGDG8YDy5wvnxbCkKOLs6O08",
+  "commit": "fW56WAtdMr7E2uMkR73mvNem3B1nIK0JXPjqdfPO9eI",
+  "h": "9gNn8p_J1NQesKy-OTv70WEsYFZPOGtpIU2pfMiEG4jOyfP_oNKCRo9_5wrIZ98cJgj_amfYJw7aE3vNm7IrEA",
+  "safety_code_indices": [
+    1968,
+    217,
+    2021,
+    508,
+    1258,
+    848
+  ],
+  "safety_code_words": [
+    "voyage",
+    "brass",
+    "witness",
+    "display",
+    "outer",
+    "head"
+  ],
+  "reverify": {
+    "transcript": {
+      "handshake": 2,
+      "purpose": "reverify",
+      "initiator": "ORzrGjr8HgyE59W8BZKqsK4e62nHDagZVoualL-iw9k",
+      "initiator_kid": "CoLwIuTiOZA",
+      "responder": "_BgVrUQAQABSoFL7u3fE4uRoh1nd585rFQanIXZMFt4",
+      "responder_kid": "ss59zoNxKJw",
+      "session": "019a7a1e-6c00-7000-8000-000000000001"
+    },
+    "jcs_transcript": "{\"handshake\":2,\"initiator\":\"ORzrGjr8HgyE59W8BZKqsK4e62nHDagZVoualL-iw9k\",\"initiator_kid\":\"CoLwIuTiOZA\",\"purpose\":\"reverify\",\"responder\":\"_BgVrUQAQABSoFL7u3fE4uRoh1nd585rFQanIXZMFt4\",\"responder_kid\":\"ss59zoNxKJw\",\"session\":\"019a7a1e-6c00-7000-8000-000000000001\"}",
+    "nonce_initiator": "pEKAKkvpDbLVe2RAsCamJTaY9zgf1LPu_hhhU2gFoIs",
+    "nonce_responder": "BVSeKyWvEzy0LPf-76iFbKKE9OeTuy6Sxz5EJbjyjWk",
+    "commit": "8fGuoV6Xxe6YthQwCm7OcD35GQF5e5UlFuwbY3greWQ",
+    "h": "g8vxG1_qhfhz97di47tSiW0sh-Qm0JUBeIMlvxr_8ASbYOHqDFWfUlUwbxllnJu9v-qHVErbcsMB7zwO1OBmCA",
+    "safety_code_indices": [
+      1054,
+      764,
+      566,
+      1534,
+      1346,
+      2017
+    ],
+    "safety_code_words": [
+      "long",
+      "garbage",
+      "egg",
+      "save",
+      "portion",
+      "wire"
+    ]
+  }
+}

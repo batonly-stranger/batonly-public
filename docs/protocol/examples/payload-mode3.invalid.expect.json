@@ -1,0 +1,45 @@
+{
+  "description": "The mode3 sidecar block (mode3.md#21-the-mode3-sidecar-block, task-lifecycle.md#submitting-a-task). Every listed error must occur, and no other.",
+  "errors": [
+    {
+      "path": "/body/task/mode",
+      "keyword": "const",
+      "why": "a mode3 block goes with mode 3 only"
+    },
+    {
+      "path": "/body/task/mode3",
+      "keyword": "additionalProperties",
+      "why": "the mode3 field set is closed"
+    },
+    {
+      "path": "/body/task/mode3/egress/0",
+      "keyword": "pattern",
+      "why": "egress entries are host:443"
+    },
+    {
+      "path": "/body/task/mode3/egress/1",
+      "keyword": "pattern",
+      "why": "no wildcard hosts"
+    },
+    {
+      "path": "/body/task/mode3/image",
+      "keyword": "pattern",
+      "why": "the image is pinned by digest, never a tag"
+    },
+    {
+      "path": "/body/task/mode3/keep_s",
+      "keyword": "maximum",
+      "why": "keep_s is at most 24 hours"
+    },
+    {
+      "path": "/body/task/mode3/platform",
+      "keyword": "enum",
+      "why": "the sandbox runs natively: linux/arm64 or linux/amd64"
+    },
+    {
+      "path": "/body/task/mode3/resources/vcpus",
+      "keyword": "minimum",
+      "why": "resources are at least 1"
+    }
+  ]
+}

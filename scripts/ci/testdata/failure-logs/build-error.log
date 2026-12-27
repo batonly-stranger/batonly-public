@@ -1,0 +1,6 @@
+# SYNTHETIC (no real compile-error log was available on 4 Dec 2026): the usual rustc output of a type error.
+2026-12-04T05:30:11.1000000Z    Compiling batonly-relay v0.1.0 (/work/batonly/crates/batonly-relay)
+2026-12-04T05:30:20.2000000Z error[E0308]: mismatched types
+2026-12-04T05:30:20.2000000Z   --> crates/batonly-relay/src/conn.rs:301:13
+2026-12-04T05:30:20.3000000Z error: could not compile `batonly-relay` (lib) due to 1 previous error
+2026-12-04T05:30:20.4000000Z ##[error]Process completed with exit code 101.

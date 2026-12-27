@@ -1,0 +1,297 @@
+{
+  "label": "ios-17.0-simulator",
+  "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1",
+  "at": "2026-12-13T20:40:50.627Z",
+  "results": [
+    {
+      "name": "info: wasm batonly-core loaded",
+      "ok": true,
+      "detail": "387790 bytes, 22 ms to fetch and compile"
+    },
+    {
+      "name": "core: envelope: sender device ID",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "core: envelope: recipient public key and kid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "core: envelope: shared secret",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "core: envelope: key",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "core: envelope: padded length",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "core: envelope: JCS header",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "core: envelope: ciphertext byte for byte",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "core: envelope: signature byte for byte",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "core: envelope: whole envelope",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "core: envelope: opens with envelope::open",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "core: pairing: relay token",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "core: pairing: JCS transcript",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "core: pairing: request proof",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "core: pairing: accept proof",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "core: pairing: commitment",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "core: pairing: code hash",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "core: pairing: safety code words",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "core: pairing: re-verification",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "core: blob: empty: sealed byte for byte",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "core: blob: empty: opens",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "core: blob: short: sealed byte for byte",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "core: blob: short: opens",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "core: blob: two chunks: sealed byte for byte",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "core: blob: two chunks: opens",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "core: jcs: canonical cases",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "core: jcs: rejected cases",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "core: jcs: non-canonical base64url rejected",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webcrypto: Ed25519 key made non-extractable",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webcrypto: Ed25519 private key refuses pkcs8 export",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webcrypto: Ed25519 private key refuses jwk export",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webcrypto: Ed25519 private key refuses wrapKey",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webcrypto: Ed25519 public key exports raw (32 bytes)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "section 2. X25519 keys the page can use but not copy",
+      "ok": false,
+      "detail": "threw: NotSupportedError The operation is not supported."
+    },
+    {
+      "name": "webcrypto: imported Ed25519 key is non-extractable",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "split seal: ciphertext matches the vector byte for byte",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "info: Ed25519 signature equals the vector's (RFC 8032 deterministic)",
+      "ok": true,
+      "detail": "no: randomised signing"
+    },
+    {
+      "name": "webcrypto: vector signature passes strict Ed25519 in the core",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "core envelope::open accepts the WebCrypto-signed vector envelope",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "section 4. Opening the vector with an imported non-extractable X25519 key",
+      "ok": false,
+      "detail": "threw: NotSupportedError The operation is not supported."
+    },
+    {
+      "name": "section 5. Round trips with the generated (never exportable) keys",
+      "ok": false,
+      "detail": "threw: Error rpk is not 32 bytes"
+    },
+    {
+      "name": "round trip: WebCrypto-signed envelope -> core envelope::open",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "relay auth: WebCrypto signature passes strict Ed25519 in the core",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "relay auth: a tampered signature is refused",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "info: X25519 low-order check not run",
+      "ok": true,
+      "detail": "no WebCrypto X25519 in this browser"
+    },
+    {
+      "name": "section 7. Speed of the split route (seal + sign, derive + open), 50 rounds",
+      "ok": false,
+      "detail": "threw: Error rpk is not 32 bytes"
+    },
+    {
+      "name": "info: navigator.storage.persist() granted",
+      "ok": true,
+      "detail": "false"
+    },
+    {
+      "name": "info: IndexedDB gives back a ECDSA P-256 private key as",
+      "ok": true,
+      "detail": "[object CryptoKey]"
+    },
+    {
+      "name": "info: IndexedDB gives back a ECDH P-256 private key as",
+      "ok": true,
+      "detail": "[object CryptoKey]"
+    },
+    {
+      "name": "info: IndexedDB gives back a Ed25519 private key as",
+      "ok": true,
+      "detail": "[object CryptoKey]"
+    },
+    {
+      "name": "info: IndexedDB gives back a Ed25519 public key as",
+      "ok": true,
+      "detail": "[object CryptoKey]"
+    },
+    {
+      "name": "info: IndexedDB gives back a X25519 private key (non-extractable) as",
+      "ok": true,
+      "detail": "error: NotSupportedError: The operation is not supported."
+    },
+    {
+      "name": "info: IndexedDB gives back a X25519 private key (extractable) as",
+      "ok": true,
+      "detail": "error: NotSupportedError: The operation is not supported."
+    },
+    {
+      "name": "info: IndexedDB gives back a X25519 public key as",
+      "ok": true,
+      "detail": "error: NotSupportedError: The operation is not supported."
+    },
+    {
+      "name": "persistence: Ed25519 key reads back from IndexedDB on the same page",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "persistence: Ed25519 key read back after a reload",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "persistence: Ed25519 key still non-extractable and refuses export after the reload",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "persistence: the kept Ed25519 key still signs (strict verify in the core)",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

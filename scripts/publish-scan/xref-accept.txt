@@ -1,0 +1,29 @@
+# Hits of the cross-reference check that are data, not reads (build_candidate_tree.py).
+# One per line: file ||| the moved name ||| the exact line of that file, stripped ||| how many times that line
+# occurs in the file ||| the reason (required). The key is the file, the name and the line: an edit to the
+# line, a second name on it, or one more copy of it is not accepted.
+# This file is owned (CODEOWNERS and the landing gate's sensitive list: intended, unverified until the
+# ruleset is applied): it decides what the cut lets through, and it is read from the revision being cut, so a
+# pull request that adds a read and its accept line together is approved by that owner review alone.
+# The lines quoted are lines of public files; the file adds no name that is not already there.
+apps/friend-page/deploy/wrangler/package.json ||| .github/workflows/friend-page-deploy.yml ||| "description": "Cloudflare's upload tool, pinned by this lockfile, for the hand-started test deploy of the friend's page (.github/workflows/friend-page-deploy.yml) and its release (.github/workflows/friend-page-release.yml). Never part of the page.", ||| 1 ||| a package description that names the workflows by file name
+apps/friend-page/deploy/wrangler/package.json ||| .github/workflows/friend-page-release.yml ||| "description": "Cloudflare's upload tool, pinned by this lockfile, for the hand-started test deploy of the friend's page (.github/workflows/friend-page-deploy.yml) and its release (.github/workflows/friend-page-release.yml). Never part of the page.", ||| 1 ||| a package description that names the workflows by file name
+scripts/ci/test_changed_crates.py ||| .github/workflows/release.yml ||| ["docs/dev/ci-runners.md", "README.md", ".github/workflows/release.yml"], ||| 1 ||| a changed-file list in a test fixture
+scripts/ci/test_changed_crates.py ||| docs/dev/ci-runners.md ||| ["docs/dev/ci-runners.md", "README.md", ".github/workflows/release.yml"], ||| 1 ||| a changed-file list in a test fixture
+scripts/ci/test_public_repo_check.py ||| scripts/publish-scan/held-back-paths.txt ||| "scripts/publish-scan/held-back-paths.txt": ".github/workflows/private.yml\n", ||| 1 ||| a held-back list written into a made-up tree by a test
+scripts/publish-scan/build_candidate_tree.py ||| scripts/publish-scan/held-back-paths.txt ||| LIST_REL = "scripts/publish-scan/held-back-paths.txt" ||| 1 ||| the cut tool names the list's path in the revision being cut
+scripts/publish-scan/test_build_candidate_tree.py ||| scripts/ops/front_page_check.py ||| self.prepare(self.files({"scripts/ops/front_page_check.py": probe})) ||| 1 ||| a stand-in file written into a made-up repo by a test
+scripts/publish-scan/test_publish_scan.py ||| extra-words.txt ||| cmd += ["--extra-words", str(HERE / "extra-words.txt")] ||| 1 ||| a test class that runs only where the file exists
+scripts/publish-scan/test_publish_scan.py ||| extra-words.txt ||| if (HERE / "extra-words.txt").exists(): ||| 1 ||| a test class that runs only where the file exists
+scripts/publish-scan/test_publish_scan.py ||| held-back-paths.txt ||| "--held-back", str(HERE / "held-back-paths.txt"), "--words", str(HERE / "words.txt"), ||| 1 ||| a test class that runs only where the files exist
+scripts/publish-scan/test_publish_scan.py ||| held-back-paths.txt ||| "words.txt and held-back-paths.txt are held back from the public repo", ||| 1 ||| the skip message of that test class
+scripts/publish-scan/test_publish_scan.py ||| held-back-paths.txt ||| all((HERE / n).exists() for n in ("words.txt", "held-back-paths.txt", "allow.txt")), ||| 1 ||| a test class that runs only where the files exist
+scripts/publish-scan/test_publish_scan.py ||| held-back-paths.txt ||| for ln in (HERE / "held-back-paths.txt").read_text().splitlines(): ||| 1 ||| a test class that runs only where the file exists
+scripts/publish-scan/test_publish_scan.py ||| words.txt ||| "--held-back", str(HERE / "held-back-paths.txt"), "--words", str(HERE / "words.txt"), ||| 1 ||| a test class that runs only where the files exist
+scripts/publish-scan/test_publish_scan.py ||| words.txt ||| "--out", str(out), "--words", str(self.dir / "words.txt"), ||| 1 ||| a file name given to the scanner in a test of a made-up repo
+scripts/publish-scan/test_publish_scan.py ||| words.txt ||| "words.txt and held-back-paths.txt are held back from the public repo", ||| 1 ||| the skip message of that test class
+scripts/publish-scan/test_publish_scan.py ||| words.txt ||| @unittest.skipUnless((HERE / "words.txt").exists(), "words.txt is held back from the public repo") ||| 1 ||| a test that skips when the file is absent (it is held back from the public tree)
+scripts/publish-scan/test_publish_scan.py ||| words.txt ||| all((HERE / n).exists() for n in ("words.txt", "held-back-paths.txt", "allow.txt")), ||| 1 ||| a test class that runs only where the files exist
+scripts/publish-scan/test_publish_scan.py ||| words.txt ||| for ln in (HERE / "words.txt").read_text(encoding="utf-8").splitlines(): ||| 1 ||| a test class that runs only where the file exists
+scripts/release/test_release_rotation_drill.py ||| test_release_keys.py ||| allowed = {"keyset.py", "test_release_keys.py", "test_release_publish.py", "test_release_rotation_drill.py", "signing-time.py"} ||| 1 ||| a list of test file names in a test
+scripts/release/test_release_rotation_drill.py ||| test_release_publish.py ||| allowed = {"keyset.py", "test_release_keys.py", "test_release_publish.py", "test_release_rotation_drill.py", "signing-time.py"} ||| 1 ||| a list of test file names in a test

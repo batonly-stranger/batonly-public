@@ -1,0 +1,46 @@
+[package]
+name = "batonly-proxy"
+description = "Batonly Mode 2 proxy: a loopback OpenAI-compatible model endpoint that spends A's capped key and enforces A's caps"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "batonly-proxy"
+path = "src/main.rs"
+
+[dependencies]
+axum.workspace = true
+batonly-core.workspace = true
+bytes.workspace = true
+clap.workspace = true
+ed25519-dalek.workspace = true
+futures-util.workspace = true
+getrandom.workspace = true
+http.workspace = true
+http-body-util.workspace = true
+hyper.workspace = true
+hyper-rustls.workspace = true
+hyper-util.workspace = true
+rustls.workspace = true
+rustls-native-certs.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tokio-util.workspace = true
+tower-service.workspace = true
+tracing.workspace = true
+zeroize.workspace = true
+tracing-subscriber.workspace = true
+uuid.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,9 @@
+# Copied to .state/codex-home/config.toml by run.sh. Routes Codex to the local fake LLM, no login.
+model = "fake-model"
+model_provider = "fakellm"
+
+[model_providers.fakellm]
+name = "batonly fake LLM"
+base_url = "http://127.0.0.1:18103/v1"
+env_key = "FAKE_LLM_KEY"
+wire_api = "responses"   # "chat" is rejected: no longer supported (Codex 0.167)

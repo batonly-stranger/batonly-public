@@ -1,0 +1,68 @@
+[package]
+name = "batonly-sharing-icon"
+description = "The sharing icon (#1316): a small tray program that shows, while the Batonly app is closed, that this computer is sharing. It holds no key and contains no other Batonly crate (scripts/ci/check-sharing-icon-deps.py)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "batonly-sharing"
+path = "src/main.rs"
+required-features = ["ui"]
+
+# `ui`: the tray itself (Windows). Without it the crate is only its plain
+# rules (the state lines and their time limits, the words, the menu, the lock
+# and the restart rule), so the sharing part can use them (#1316 PR 3)
+# without taking in any tray code.
+[features]
+default = ["ui"]
+ui = ["dep:tray-icon", "dep:windows-sys"]
+
+# NO path, git or workspace dependency, ever: this crate must not contain
+# Batonly's key, identity or store code. scripts/ci/check-sharing-icon-deps.py
+# checks every crate in its tree against ALLOWED_CRATES (exact name, version,
+# crates.io source and Cargo.lock checksum), on every target, with all
+# features, over normal and build edges.
+#
+# The only UI dependencies, per system:
+# - Windows: tray-icon (the notification-area icon) and the muda it brings
+#   (its menu), at the versions Tauri uses, so nothing is built twice; and
+#   windows-sys for the few Win32 calls in src/windows.rs (and the shell
+#   call of src/windows/shell.rs, #1481: COM, OLE, VARIANT; features of the
+#   same crate, nothing more in the tree).
+# - macOS, Linux: none yet (#1348); the program there only says it is not
+#   available.
+[target.'cfg(windows)'.dependencies]
+tray-icon = { version = "=0.25.1", default-features = false, optional = true }
+windows-sys = { version = "0.61", optional = true, features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_System_Com",
+    "Win32_System_Console",
+    "Win32_System_Environment",
+    "Win32_System_Ole",
+    "Win32_System_Threading",
+    "Win32_System_Variant",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[dev-dependencies]
+tempfile.workspace = true
+
+# Not the workspace's lints: the workspace forbids `unsafe_code`, which no
+# crate can allow again. Here it is denied, and allowed only on the Win32
+# calls of src/windows.rs, each with its SAFETY note (as batonly-winpipe).
+[lints.rust]
+unsafe_code = "deny"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+undocumented_unsafe_blocks = "deny"

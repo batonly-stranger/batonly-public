@@ -1,0 +1,23 @@
+{
+  "description": "Inviter (owner) B, joiner (friend) A. TEST KEYS ONLY. The six_word_* values are what the handshake 2 labels give for the same secret and transcript: an implementation must never accept them for an invite (invite.md § Each link is bound to its handshake).",
+  "secret": "vyZWNGbWkn-kScEMscg6Nwg3FcYX55c5vrAgZuQKWew",
+  "relay_token": "Ipd5NTolTG_Zs4h3T_FfiOXSfi2XRiBVkTxNxMns-2g",
+  "transcript": {
+    "handshake": 3,
+    "purpose": "invite",
+    "inviter": "_BgVrUQAQABSoFL7u3fE4uRoh1nd585rFQanIXZMFt4",
+    "inviter_enc_pk": "dqQ5It1NQE-3Cn8BWWfa8OLYs6W2GFxecgRvj3WeZVc",
+    "inviter_name": "Sam",
+    "joiner": "ORzrGjr8HgyE59W8BZKqsK4e62nHDagZVoualL-iw9k",
+    "joiner_enc_pk": "F1nvZ1Pdv-5Hx_o-julR4jfs7P-obYOyGwaw7ydXZ30",
+    "joiner_kind": "iphone",
+    "relay": "wss://relay.batonly.ai/v1/ws",
+    "token": "Ipd5NTolTG_Zs4h3T_FfiOXSfi2XRiBVkTxNxMns-2g"
+  },
+  "jcs_transcript": "{\"handshake\":3,\"inviter\":\"_BgVrUQAQABSoFL7u3fE4uRoh1nd585rFQanIXZMFt4\",\"inviter_enc_pk\":\"dqQ5It1NQE-3Cn8BWWfa8OLYs6W2GFxecgRvj3WeZVc\",\"inviter_name\":\"Sam\",\"joiner\":\"ORzrGjr8HgyE59W8BZKqsK4e62nHDagZVoualL-iw9k\",\"joiner_enc_pk\":\"F1nvZ1Pdv-5Hx_o-julR4jfs7P-obYOyGwaw7ydXZ30\",\"joiner_kind\":\"iphone\",\"purpose\":\"invite\",\"relay\":\"wss://relay.batonly.ai/v1/ws\",\"token\":\"Ipd5NTolTG_Zs4h3T_FfiOXSfi2XRiBVkTxNxMns-2g\"}",
+  "request_proof": "5oLVz68tWHbhxYvpSTRbqqeqwozP2zj6VBukJg0gD1k",
+  "accept_proof": "EJhGa0OQywlguNUmpS93ElF8Xnebc7UZ9ASmN3nrggg",
+  "six_word_relay_token": "vwAk4NjAK0d1mohybpHxDiSqHtZgDvxZiRG9LZW274Y",
+  "six_word_request_proof": "b0NbtT5eYUO82jvx-VHhPQ8QvRhbhAu96vcZbgCoDHA",
+  "six_word_accept_proof": "YQmTRE7-j54hMT1vXDShmIYWg0upnBrmRxMB6_uFz_0"
+}

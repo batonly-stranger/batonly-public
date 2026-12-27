@@ -1,0 +1,31 @@
+{
+  "description": "Pairing payload rules (pairing.md#pairing-payload). Every listed error must occur, and no other.",
+  "errors": [
+    {
+      "path": "",
+      "keyword": "required",
+      "property": "secret",
+      "why": "the payload carries the pairing secret"
+    },
+    {
+      "path": "/device_id",
+      "keyword": "pattern",
+      "why": "base64url without padding"
+    },
+    {
+      "path": "/expires_at",
+      "keyword": "pattern",
+      "why": "RFC 3339 UTC with T and Z"
+    },
+    {
+      "path": "/relay",
+      "keyword": "pattern",
+      "why": "ws:// is allowed only for loopback hosts"
+    },
+    {
+      "path": "/versions",
+      "keyword": "contains",
+      "why": "the inviter must speak version 1"
+    }
+  ]
+}

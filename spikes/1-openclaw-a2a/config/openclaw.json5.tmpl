@@ -1,0 +1,61 @@
+// OpenClaw config for spike #1. run.sh substitutes __STATE__ and writes the result
+// to $OPENCLAW_CONFIG_PATH. Tokens come from the environment (see run.sh).
+{
+  gateway: {
+    mode: "local",
+    port: 18801,
+    bind: "loopback",
+    auth: { mode: "token", token: "${SPIKE_GATEWAY_TOKEN}" },
+    tailscale: { mode: "off" },
+  },
+  discovery: { mdns: { mode: "off" } },
+
+  // Custom OpenAI-compatible endpoint (the scripted fake LLM). Same shape works
+  // for Mode 2: point baseUrl at A's capped proxy and pass A's key as apiKey.
+  models: {
+    mode: "merge",
+    providers: {
+      fake: {
+        baseUrl: "http://127.0.0.1:18101/v1",
+        apiKey: "${SPIKE_FAKE_LLM_KEY}",
+        api: "openai-completions",
+        models: [{ id: "fake-model", name: "Fake model" }],
+      },
+    },
+  },
+
+  agents: {
+    ownership: "explicit",
+    defaults: {
+      model: { primary: "fake/fake-model" },
+      systemAgent: { agentId: "main" },
+    },
+    entries: {
+      // B's own agent: private MEMORY.md / USER.md live here.
+      main: { workspace: "__STATE__/workspace-main" },
+      // Agent that A's tasks run as: separate workspace, agentDir and sessions.
+      // HARDEN=1 ./run.sh setup replaces the marker with
+      //   tools: { deny: ["group:runtime", "group:fs"] },
+      shared: { workspace: "__STATE__/workspace-shared", /*__SHARED_TOOLS__*/ },
+    },
+  },
+
+  // Route every A2A peer to the shared agent. Peer name == direct-peer id.
+  bindings: [
+    { agentId: "shared", match: { channel: "a2a", peer: { kind: "direct", id: "alice" } } },
+    { agentId: "shared", match: { channel: "a2a", peer: { kind: "direct", id: "carol" } } },
+    { agentId: "shared", match: { channel: "a2a", accountId: "*" } },
+  ],
+
+  channels: {
+    a2a: {
+      enabled: true,
+      replyTimeoutMs: 5000,
+      exposeAgents: ["shared"],
+      peers: {
+        alice: { token: "${A2A_ALICE_TOKEN}" },
+        carol: { token: "${A2A_CAROL_TOKEN}" },
+      },
+    },
+  },
+}

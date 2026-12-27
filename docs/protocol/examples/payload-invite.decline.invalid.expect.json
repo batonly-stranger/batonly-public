@@ -1,0 +1,10 @@
+{
+  "description": "invite.decline reasons (invite.md § The owner's answer). link_leaked is handshake 2's pair.decline reason, never an invite's.",
+  "errors": [
+    {
+      "path": "/body/reason",
+      "keyword": "enum",
+      "why": "an invite is declined only for the reasons invite.md lists"
+    }
+  ]
+}

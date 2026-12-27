@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://batonly.ai/schemas/v1/blob-ref.schema.json",
+  "title": "Batonly v1 blob reference part",
+  "description": "See envelope.md#large-payloads-and-blobs. An A2A v1.0 Part, inside a sealed envelope only, whose url is batonly-blob:<id> and whose Batonly metadata holds the blob's content key, size and hash. The connector strips the metadata before anything reaches a runtime. Unknown fields are ignored.",
+  "type": "object",
+  "required": ["url", "metadata"],
+  "properties": {
+    "url": {"type": "string", "pattern": "^batonly-blob:[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$", "description": "batonly-blob: followed by blob.id; never a fetchable URL"},
+    "filename": {"type": "string", "minLength": 1, "maxLength": 255, "description": "A's or B's name for the file. Untrusted: the receiver sanitises it (threat model AP-1)"},
+    "mediaType": {"type": "string", "minLength": 3, "maxLength": 255, "pattern": "^[!#$%&'*+.^_`|~0-9A-Za-z-]+/[!#$%&'*+.^_`|~0-9A-Za-z-]+(;.*)?$", "description": "Untrusted hint; the receiver decides what to do with the bytes"},
+    "metadata": {
+      "type": "object",
+      "required": ["https://batonly.ai/ext/task/v1"],
+      "properties": {
+        "https://batonly.ai/ext/task/v1": {
+          "type": "object",
+          "required": ["blob"],
+          "properties": {"blob": {"$ref": "#/$defs/blob"}}
+        }
+      }
+    }
+  },
+  "not": {"anyOf": [{"required": ["text"]}, {"required": ["raw"]}, {"required": ["data"]}], "description": "A blob part carries no inline content"},
+  "$defs": {
+    "blob": {
+      "type": "object",
+      "required": ["id", "size", "sha256", "key", "alg", "chunk", "expires_at"],
+      "properties": {
+        "id": {"$ref": "common.schema.json#/$defs/uuidv7", "description": "The blob_id the relay assigned in blob.put; must equal the url's suffix"},
+        "size": {"type": "integer", "minimum": 0, "maximum": 281474976710656, "description": "Plaintext bytes, at most 2^48 (2^32 chunks of 65,536). The stored object is exactly 24 + 16 * max(1, ceil(size / 65536)) + size bytes"},
+        "sha256": {"$ref": "common.schema.json#/$defs/key32", "description": "base64url SHA-256 of the plaintext"},
+        "key": {"$ref": "common.schema.json#/$defs/key32", "description": "base64url 32-byte content key, random per blob. Never logged, never sent to the relay or storage"},
+        "alg": {"const": "chunked-xchacha20poly1305-v1"},
+        "chunk": {"const": 65536, "description": "Plaintext bytes per chunk"},
+        "expires_at": {"$ref": "common.schema.json#/$defs/timestamp", "description": "When the relay deletes it (blob.put's expires_at)"}
+      }
+    }
+  }
+}

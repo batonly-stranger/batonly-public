@@ -1,0 +1,25 @@
+# tls-intercept  host=windows-amd64-server2025-azure (Microsoft Windows Server 2025 Datacenter)  msb=msb 0.7.14  date=2026-11-12
+# Upstream #1983 check: HTTPS to hosts that msb must inspect (bound secret, or strict hostname allow + --tls-intercept).
+# Clients: curlimages/curl (with --cacert /etc/ssl/certs/ca-certificates.crt) and docker/sandbox-templates:opencode-docker.
+[--secret SPIKE_KEY@<host>]
+  example.com        curl: FAIL (56 unexpected eof)   opencode-docker: FAIL (56 unexpected eof)
+  httpbin.org        curl: 200                         opencode-docker: 200
+  openrouter.ai      curl: FAIL (56 unexpected eof)   opencode-docker: FAIL (56 unexpected eof)
+  api.anthropic.com  curl: FAIL (56 unexpected eof)   opencode-docker: FAIL (56 unexpected eof)
+  api.openai.com     curl: FAIL (56 unexpected eof)   opencode-docker: FAIL (56 unexpected eof)
+[--net-default-egress deny + allow@<host>:tcp:443 + --tls-intercept]
+  api.github.com     200 (default, --http1.1, TLS 1.2 only, Connection: close)
+  api.anthropic.com  FAIL (56 unexpected eof) with every variant above
+  openrouter.ai      FAIL (56 unexpected eof) with every variant above
+  api.github.com repo JSON download through interception: 200
+[--net-default-egress deny + allow@<host>:tcp:443 + --net-strict=false (no interception)]
+  api.anthropic.com  404 (reached server)
+  openrouter.ai      200
+  example.com        blocked (does not resolve)
+  api.openai.com     blocked (does not resolve)
+[same --secret checks on macOS M3 Max, msb 0.7.14, for comparison]
+  example.com 200, httpbin.org 200, openrouter.ai 200, api.anthropic.com 404, api.openai.com 421 (all reached the server)
+  strict allow + --tls-intercept: api.anthropic.com 404, openrouter.ai 200
+[DNS without allow@dns, deny + allow@api.github.com + --tls-intercept]
+  api.github.com resolves; example.com NXDOMAIN (with allow@dns it resolves). Same as macOS.
+[host service on 10.0.0.4:18765] reachable from the host itself, not from a default-profile sandbox (code 000)

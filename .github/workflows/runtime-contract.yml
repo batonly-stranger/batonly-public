@@ -1,0 +1,1058 @@
+name: Runtime contract
+
+# The runtime adapters against real OpenClaw and Hermes installs (#45), with
+# a fake model in the test process (no provider calls, no secrets): the
+# pinned versions in scripts/contract/versions.env and the newest release.
+# See docs/dev/connector.md § Runtime contract tests.
+#
+# The `contract` job installs and runs third-party runtime code (the latest
+# release unreviewed), so it holds a read-only token. Only the `report` job,
+# which runs no runtime code, may write issues, and only for a pinned leg.
+
+on:
+  pull_request:
+    # release/*: release/beta and release/X.Y.Z (one level, like ci.yml). The
+    # base branch plays no part in where a leg runs.
+    branches: [develop, main, "feature/**", "release/*"]
+    paths: &contract-paths
+      - Cargo.lock
+      - crates/batonly-core/**
+      - crates/batonly-connector/src/runtime/**
+      - crates/batonly-connector/src/orchestrator/**
+      - crates/batonly-connector/src/lockdown.rs
+      - crates/batonly-connector/src/mode2.rs
+      - crates/batonly-connector/src/passthrough.rs
+      - crates/batonly-connector/src/daemon/config.rs
+      - crates/batonly-connector/src/daemon/erase_friend.rs
+      - crates/batonly-connector/src/daemon/erase_friend/**
+      - crates/batonly-connector/src/daemon/peers.rs
+      - crates/batonly-connector/src/store/erase_friend.rs
+      - crates/batonly-connector/src/store/erase_friend/**
+      - crates/batonly-connector/tests/contract/**
+      - crates/batonly-connector/tests/contract_*.rs
+      - crates/batonly-connector/tests/contract_openclaw/**
+      - crates/batonly-connector/src/mode3/**
+      - crates/batonly-connector/tests/mode3_hermes_home.rs
+      - crates/batonly-proxy/src/**
+      - scripts/contract/**
+      - .github/workflows/runtime-contract.yml
+  # After a merge too: each PR ran against its base as it was, so two PRs
+  # that pass alone can still break together. Same paths as the PRs.
+  push:
+    # Long-lived branches only, like ci.yml (including feature/open-source-readiness):
+    # issue branches are covered by their PR, so a branch push no longer runs the
+    # contract legs twice.
+    # merge-train/** (batches, 12 Dec 2026): like the phase tip, a batch's
+    # push runs the legs PRs leave out.
+    branches: [develop, main, "feature/phase[0-9]*", "feature/open-source-readiness", "merge-train/**"]
+    paths: *contract-paths
+  schedule:
+    # Mondays 06:17 UTC: catches a new runtime release within a week.
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+    inputs:
+      windows:
+        description: "Also run the Hermes (pinned) contract on a GitHub-hosted Windows runner"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  # PRs: one run per PR, newest wins. Pushes, scheduled and manual runs never
+  # cancel each other, so every merge is tested.
+  # A merge-train/ batch's pushes are grouped by branch, and a newer one
+  # cancels the older run, as for a PR (the batch's PR run is apart).
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || (github.event_name == 'push' && startsWith(github.ref, 'refs/heads/merge-train/') && github.ref) || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' || (github.event_name == 'push' && startsWith(github.ref, 'refs/heads/merge-train/')) }}
+
+env:
+  CARGO_TERM_COLOR: always
+  # Secrets in test data dirs stay in files, never the OS key store (#285):
+  # the CI users have no unlocked login keychain under launchd, and a test
+  # that forgot the variable must not write to (or prompt for) one.
+  BATONLY_KEY_STORE: file
+  CARGO_INCREMENTAL: 0
+  # Parallel rustc jobs per CI job. the CI Mac runs up to ~9 batonly jobs at once
+  # (4 Linux containers, 4 macOS runners) plus another project's, and each cargo
+  # defaults to every core it sees, so concurrent jobs thrashed (load 100-200
+  # on 16 cores, 2-3x slower jobs, timeouts, a runner losing contact on
+  # 2026-11-18). Capping each job lets them share the cores. Hosted runners
+  # have 3-4 cores, so it changes nothing there. Apple Silicon clippy + test
+  # gets 6 (see check-macos).
+  CARGO_BUILD_JOBS: 4
+  CARGO_PROFILE_DEV_DEBUG: line-tables-only
+  CARGO_PROFILE_TEST_DEBUG: line-tables-only
+
+jobs:
+  contract:
+    name: ${{ matrix.runtime }} (${{ matrix.channel }})
+    # Phase PR speed trial (14 Dec 2026, Sam): a pull request into a phase
+    # branch runs only the quick jobs of ci.yml, so these legs are left out
+    # of it; the phase tip's push, a merge-train/ batch's push, develop, main,
+    # release/* and the weekly run keep them. This is the same condition as
+    # `quick` in ci.yml's `changes` job (scripts/ci/test_merge_gate.py checks
+    # that the two agree). TO ROLL BACK: delete this `if`, with ci.yml's switch.
+    if: ${{ !(github.event_name == 'pull_request' && startsWith(github.base_ref, 'feature/phase')) }}
+    # GitHub-hosted, fresh per job: the `latest` legs install unreviewed
+    # upstream code (npm `latest`, Hermes's default branch), so nothing of a
+    # leg stays on a machine of ours. The job token is read-only.
+    runs-on: ubuntu-latest
+    # 90: `openclaw (pinned)` ran 61 minutes on a hosted runner (run
+    # 51900963184, cold caches), over the 60 it was first given and past the 80
+    # it had on our machines under load. Only the job limit bounds the install,
+    # build and contract test steps (the Hermes fetch has its own 2400 s
+    # budget on Linux).
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    # A new upstream release must not block an unrelated PR or merge, and no
+    # issue is filed for it. Two layers on a `latest` leg (informational
+    # since 2026-12-01, docs/dev/scope.md rule 2):
+    # - Its install and contract test steps are continue-on-error (below), so
+    #   a newer runtime that fails them leaves the job green, with a warning
+    #   annotation and a line in the job summary
+    #   (step `latest-result`). A red mark here used to sit on PRs that had
+    #   nothing else red, which taught readers to merge past red.
+    # - This job-level setting stays for what the steps can't soften on a PR
+    #   or push: the arch guard, a build failure, a job timeout or a lost
+    #   runner still end the leg red there, without failing the run.
+    # The pinned legs have neither: any failure ends them red and fails the run.
+    continue-on-error: ${{ (github.event_name == 'pull_request' || github.event_name == 'push') && matrix.channel == 'latest' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        runtime: [openclaw, hermes]
+        channel: [pinned, latest]
+    steps:
+      # (`runner.temp` is not available in a job's `env`.)
+      # The install and the sandbox live outside HOME (`$RUNNER_TEMP` is
+      # inside it): the `prompt metadata` stages flag any path under the
+      # real home, as it would name B's login on a real machine (R7).
+      - name: Paths
+        run: |
+          {
+            echo "PREFIX=/tmp/batonly-contract/rt/${{ matrix.runtime }}"
+            echo "BATONLY_CONTRACT_WORKDIR=/tmp/batonly-contract/work"
+            echo "BATONLY_CONTRACT_REPORT=$RUNNER_TEMP/report/stages.jsonl"
+          } >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/report"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Start from nothing, as the Linux containers' job-started hook and
+      # hosted runners do: the x86_64 Linux VM keeps /tmp between jobs, and the
+      # install scripts only partly re-check a kept install (Node, the npm
+      # lockfile, Hermes's source tree). Stop what an interrupted job left
+      # running first: deleting its sandbox under live gateways can fail.
+      - name: Fresh contract dir
+        run: |
+          if [ -x scripts/contract/stop-leftovers.sh ]; then
+            scripts/contract/stop-leftovers.sh /tmp/batonly-contract || true
+          fi
+          rm -rf /tmp/batonly-contract
+      - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable branch; version set below
+        with:
+          toolchain: "1.99.1"
+      # Restore-only: this job runs unreviewed runtime
+      # code, so it restores ci.yml's `check-hosted` cache and never saves one
+      # (#155). Since 14 Dec 2026 `check-hosted` is the Windows leg only (the
+      # Linux leg is the `check-linux` shards, whose entries have other
+      # names), so on Linux this finds no entry and the job builds cold. Code in the job could still write the cache with the job's
+      # runtime token, which the workflow cannot withhold: an accepted risk,
+      # docs/mvp-decisions.md.
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          shared-key: check-hosted
+          save-if: false
+      # No uv cache either: setup-uv would upload its cache directory after
+      # the job, whatever the runtime wrote there (#155).
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        if: matrix.runtime == 'hermes'
+        with:
+          # Pinned, as in ci.yml (SC-12): bump them together.
+          version: "0.13.8"
+          enable-cache: false
+      # `latest` only: a failure here is recorded (steps.install.outcome) and
+      # the job goes on to the build, so a failure in this repository's own
+      # code still shows; `Latest runtime result` below reports it. On a
+      # pinned leg continue-on-error is false and the step fails the job.
+      - name: Install ${{ matrix.runtime }} (${{ matrix.channel }})
+        id: install
+        continue-on-error: ${{ matrix.channel == 'latest' }}
+        run: scripts/contract/install-${{ matrix.runtime }}.sh "${{ matrix.channel }}" "$PREFIX"
+      # Never softened: it compiles this repository's code only.
+      - name: Build the contract test
+        run: cargo test --locked -p batonly-connector --test contract_${{ matrix.runtime }} --no-run
+      # Not after a failed install (only a `latest` leg gets this far with
+      # one): there is nothing to test against.
+      - name: Contract test
+        id: test
+        if: steps.install.outcome == 'success'
+        continue-on-error: ${{ matrix.channel == 'latest' }}
+        # A `latest` leg ends itself after 50 min (16 Dec 2026, CI-runners:
+        # on train 164, run 49672372627, openclaw (latest) sat 63 min at about
+        # 2 percent CPU and held the train's bind until killed; it usually
+        # takes 25 to 50). Being continue-on-error, a timeout there only warns.
+        # A pinned leg keeps the job's 90.
+        timeout-minutes: ${{ matrix.channel == 'latest' && 50 || 90 }}
+        # The `latest` leg of a PR or push only reports default changes of
+        # an unreviewed release; on a scheduled or manual run the step fails
+        # on them. On a `latest` leg that failure is softened (the leg ends
+        # green with the warning below, and nothing else reports it).
+        env:
+          BATONLY_CONTRACT_LENIENT_DEFAULTS: ${{ (github.event_name == 'pull_request' || github.event_name == 'push') && matrix.channel == 'latest' && '1' || '' }}
+        run: |
+          # shellcheck disable=SC2018,SC2019 # ASCII only: the names are openclaw and hermes
+          var="BATONLY_CONTRACT_$(echo '${{ matrix.runtime }}' | tr a-z A-Z)"
+          export "$var=$PREFIX"
+          cargo test --locked -p batonly-connector --test contract_${{ matrix.runtime }} -- --nocapture
+      # C16 part B (#1417), the erase of every friend at each exit on the
+      # real gateway, is shard 6 of the OpenClaw contract above
+      # (tests/contract_openclaw/erase.rs, the reviewed release only), in
+      # parallel with its other shards (#840) on a machine of ours; on a hosted
+      # runner the six shards run in two waves of three (the test reads
+      # RUNNER_ENVIRONMENT): six gateways at once lost the hosted runner three
+      # times (runs 51914842335, 51922662656, 51929246126), and the total
+      # deadline there is 75 min inside this job's 90.
+      # Mode 3's Hermes attempt home (tests/mode3_hermes_home.rs): its
+      # real-Hermes stages, the hostile-sandbox one included, start a gateway
+      # only on the reviewed commit, so they run in this leg alone.
+      # BATONLY_CONTRACT_REQUIRE makes a stage that would be skipped (no
+      # install named) fail instead of passing without running.
+      - name: Mode 3 attempt home
+        if: matrix.runtime == 'hermes' && matrix.channel == 'pinned'
+        timeout-minutes: 10
+        env:
+          BATONLY_CONTRACT_REQUIRE: "1"
+        run: |
+          # The listener check skips silently without lsof (tests/mode3_hermes_home.rs),
+          # even with BATONLY_CONTRACT_REQUIRE: fail here instead.
+          if [ ! -x /usr/bin/lsof ] && [ ! -x /usr/sbin/lsof ]; then
+            echo "::error::lsof is missing on this runner: the Mode 3 listener check would be skipped"
+            exit 1
+          fi
+          export BATONLY_CONTRACT_HERMES="$PREFIX"
+          cargo test --locked -p batonly-connector --test mode3_hermes_home -- --nocapture
+      # A cancelled or timed-out job has its test binary killed before the
+      # harness stops the gateways, and the runner's own orphan clean-up does
+      # not see them (they run with a cleared environment, without its
+      # RUNNER_TRACKING_ID): stop what still runs under the job's directory
+      # (#258).
+      - name: Stop leftover runtime processes
+        if: always()
+        run: |
+          if [ -x scripts/contract/stop-leftovers.sh ]; then
+            scripts/contract/stop-leftovers.sh /tmp/batonly-contract
+          fi
+      # What the report job needs: the runtime, its version and the stage
+      # results. Plain data; the report job runs nothing from this job, and
+      # files nothing for a `latest` leg's notes.
+      - name: Failure notes
+        # A job timeout cancels the steps left; these still run. Also after a
+        # `latest` leg's softened failure, which leaves the job green.
+        if: failure() || cancelled() || steps.install.outcome == 'failure' || steps.test.outcome == 'failure'
+        run: |
+          echo "${{ matrix.runtime }}" > "$RUNNER_TEMP/report/runtime"
+          echo "${{ matrix.channel }}" > "$RUNNER_TEMP/report/channel"
+          (cat "$PREFIX/VERSION" 2>/dev/null || echo unknown) > "$RUNNER_TEMP/report/version"
+      - name: Upload failure notes
+        if: failure() || cancelled() || steps.install.outcome == 'failure' || steps.test.outcome == 'failure'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: contract-report-${{ matrix.runtime }}-${{ matrix.channel }}
+          path: ${{ runner.temp }}/report/
+          if-no-files-found: ignore
+          retention-days: 3
+      # Not after the guard step failed: /tmp/batonly-contract would be an
+      # earlier job's.
+      - name: Upload sandbox logs
+        if: (failure() || cancelled() || steps.install.outcome == 'failure' || steps.test.outcome == 'failure')
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: contract-logs-${{ matrix.runtime }}-${{ matrix.channel }}
+          path: |
+            /tmp/batonly-contract/work/**/*.log
+          if-no-files-found: ignore
+          retention-days: 3
+      # The `latest` leg's verdict when its install or contract test failed:
+      # the job ends green (those steps are continue-on-error), so this
+      # warning and the summary line are what say it. After
+      # every step that can fail, and before the folder is removed (it reads
+      # the installed version from there); `always()` so an earlier failure in
+      # the job doesn't drop it. Never on a pinned leg, whose failure is red.
+      - name: Latest runtime result
+        id: latest-result
+        if: always() && matrix.channel == 'latest' && (steps.install.outcome == 'failure' || steps.test.outcome == 'failure')
+        env:
+          RUNTIME: ${{ matrix.runtime }}
+          INSTALL_OUTCOME: ${{ steps.install.outcome }}
+          TEST_OUTCOME: ${{ steps.test.outcome }}
+        run: |
+          if [ "$INSTALL_OUTCOME" = failure ]; then what="install"; else what="contract test"; fi
+          version="$( { tr -cd 'A-Za-z0-9.+-' < "$PREFIX/VERSION" | cut -c1-60; } 2>/dev/null || true)"
+          msg="the latest $RUNTIME release (${version:-version unknown}) fails the $what. Informational: that release is not supported yet (docs/dev/scope.md, rule 2). It does not block a merge; the pinned leg is the one that must pass."
+          echo "::warning title=$RUNTIME (latest) fails the $what::$msg"
+          echo "**Warning: $RUNTIME (latest)** - $msg" >> "$GITHUB_STEP_SUMMARY"
+
+  # Hermes on Windows (#438, branch feat/438-hermes-windows): the pinned Hermes
+  # against the connector's Windows gateway supervision (named pipes, drain and
+  # restart, the launcher's process tree), on a GitHub-hosted Windows runner.
+  # Pinned only: no unreviewed upstream code runs on the Windows runner.
+  # Hermes (with its uv-managed Python) is installed per run in a private
+  # folder in ProgramData that only this account, SYSTEM and Administrators
+  # may change, and that is removed at the end ("Private install folder").
+  hermes-windows:
+    name: hermes (pinned, windows)
+    # When it runs: by hand with `windows: true`, or on a same-repository PR
+    # (never a fork's or Dependabot's) with the `windows-contract` label (add
+    # the label, then push: a re-run keeps the labels its run started with): a
+    # maintainer's explicit ask, never by default. It no longer runs on pushes
+    # or weekly (it did while a repository variable was `on`; no variable
+    # exists now). Turn those back on here once a hosted run has passed.
+    # Only for changes to the contract paths above on a PR. This workflow is
+    # not part of ci.yml's merge gate: a failure here is a red run of its own.
+    if: >-
+      (github.event_name == 'workflow_dispatch' && inputs.windows)
+      || (github.event_name == 'pull_request'
+          && (github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.user.login != 'dependabot[bot]')
+          && contains(github.event.pull_request.labels.*.name, 'windows-contract'))
+    runs-on: windows-2025
+    # One at a time across both Windows runners: they share the NETWORK
+    # SERVICE profile the check below inspects, and two Hermes installs at once
+    # would make that check (and a leftover sweep) see each other. No
+    # concurrency group: GitHub keeps one waiting job per group, so each
+    # newer push cancelled the older one's waiting job (trains 50, 53 and 54
+    # lost this leg). A lock on the machine instead (the first step), which
+    # waits up to 45 minutes; the workflow's own group still applies.
+    # 90 (was 60, 15 Dec 2026): a run takes 17 to 30 minutes on its own, and
+    # a run that waited the whole 45 minutes for the lock still needs that
+    # time after it.
+    timeout-minutes: 90
+    # 2 rustc jobs, not the workflow's 4: same machine and reason as the
+    # Windows clippy + test leg in ci.yml (two runners, 21 GB commit limit).
+    env:
+      CARGO_BUILD_JOBS: 2
+    permissions:
+      contents: read
+    defaults:
+      run:
+        shell: bash
+    steps:
+      # One run of this job on the machine at a time (they share the NETWORK
+      # SERVICE profile "Profile before" checks, and "Private install folder"
+      # sweeps earlier runs' folders and stops what runs from them). A lock
+      # file at a fixed place in the service account's temp folder, as in
+      # ci.yml's msb lock, made with CreateNew, which exactly one of two jobs
+      # starting at the same moment can do. It records the run, the attempt,
+      # the runner, the runner worker process of this job and the time (UTC).
+      # - Held (its worker process still runs, same pid, started no later than
+      #   the lock's time, and it is under 120 minutes old): this job waits,
+      #   up to 45 minutes, with a line every 30 seconds, then fails saying
+      #   who holds it. A run takes 17 to 30 minutes (train 125: 29), so one
+      #   waiting run fits with room (15 Dec 2026: train 126 gave up at the
+      #   old 15 minutes while the holder was still working).
+      # - Stale (its process is gone, a killed, cancelled or crashed job, or
+      #   its pid now belongs to a program other than Runner.Worker; or
+      #   120 minutes old, the job's 90-minute limit plus its clean-up after a
+      #   timeout): replaced,
+      #   only while it still holds the text that was read (else the same
+      #   file time); two seconds after taking it the job reads it back, so of
+      #   two jobs replacing it at once one waits on.
+      # - Unreadable, or a recorded time over 5 minutes ahead of the clock:
+      #   held until the file is 120 minutes old.
+      # - A lock naming this run, attempt, runner and worker is this job's
+      #   (a read-back that could not read it).
+      # The last step removes it, only while it names this run, attempt and
+      # runner.
+      - name: One hermes run on this machine (lock)
+        shell: pwsh
+        timeout-minutes: 47
+        run: |
+          $ErrorActionPreference = 'Stop'
+          function Fail([string]$Text) {
+            Write-Host "::error title=hermes (pinned, windows)::$Text"
+            exit 1
+          }
+          function Read-Lock([string]$Path) {
+            $rec = @{}
+            $raw = [System.IO.File]::ReadAllText($Path)
+            foreach ($line in ($raw -split "`n")) {
+              $line = $line.Trim()
+              $at = $line.IndexOf('=')
+              if ($at -gt 0) { $rec[$line.Substring(0, $at)] = ($line.Substring($at + 1) -replace '[^A-Za-z0-9._:+-]', '_') }
+            }
+            $rec['raw'] = $raw
+            return $rec
+          }
+          $staleMinutes = 120
+          $waitMinutes = 45
+          $base = Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'Temp'
+          $lock = Join-Path $base 'batonly-hermes-windows.lock'
+          $runner = ("${env:RUNNER_NAME}" -replace '[^A-Za-z0-9._-]', '_')
+
+          # The runner worker of this job: the nearest Runner.Worker above
+          # this step. It lives as long as the job does.
+          $all = @{}
+          foreach ($p in @(Get-CimInstance Win32_Process -Property ProcessId, ParentProcessId, Name, CreationDate -OperationTimeoutSec 20 -ErrorAction Stop)) {
+            $all[[int]$p.ProcessId] = $p
+          }
+          $holder = $all[[int]$PID]
+          $isWorker = $false
+          for ($up = 0; $up -lt 30 -and $holder; $up++) {
+            if ("$($holder.Name)" -ieq 'Runner.Worker.exe') { $isWorker = $true; break }
+            $parent = $all[[int]$holder.ParentProcessId]
+            # A "parent" that started after its child is a reused pid.
+            if (-not $parent -or -not $parent.CreationDate -or -not $holder.CreationDate -or $parent.CreationDate -gt $holder.CreationDate) { break }
+            $holder = $parent
+          }
+          if (-not $isWorker -or -not $holder) {
+            Fail "could not find this job's Runner.Worker process; refusing to run (the lock would have no process to name)"
+          }
+          $holderPid = [int]$holder.ProcessId
+          Write-Host "runner worker of this job: pid $holderPid"
+
+          $mine = "run=${env:GITHUB_RUN_ID}`nattempt=${env:GITHUB_RUN_ATTEMPT}`nrunner=$runner`npid=$holderPid`n"
+          $start = (Get-Date).ToUniversalTime()
+          $deadline = $start.AddMinutes($waitMinutes)
+          $nextLog = $start
+          $acquired = $false
+          $text = $null
+          while (-not $acquired) {
+            $text = "$($mine)utc=$((Get-Date).ToUniversalTime().ToString('o'))`n"
+            $stream = $null
+            try {
+              $stream = [System.IO.File]::Open($lock, [System.IO.FileMode]::CreateNew, [System.IO.FileAccess]::Write, [System.IO.FileShare]::None)
+            } catch {
+              $stream = $null
+            }
+            if ($stream) {
+              try {
+                $bytes = [System.Text.Encoding]::ASCII.GetBytes($text)
+                $stream.Write($bytes, 0, $bytes.Length)
+              } finally {
+                $stream.Dispose()
+              }
+              # Of two jobs that replaced a stale lock at once, one notices
+              # here and waits on (the other's lock is held).
+              Start-Sleep -Seconds 2
+              $back = $null
+              try { $back = [System.IO.File]::ReadAllText($lock) } catch { $back = $null }
+              if ($back -ceq $text) { $acquired = $true; break }
+              Write-Host "the lock was taken over by another job right after this one took it"
+            } elseif (-not [System.IO.File]::Exists($lock)) {
+              Write-Host "the lock file $lock could not be created; trying again"
+            } else {
+              # A lock is there. Its writer may still be writing: read it up to 5 times.
+              $fileTime = [System.IO.File]::GetLastWriteTimeUtc($lock)
+              $rec = $null
+              $when = $null
+              for ($read = 0; $read -lt 5 -and -not $when; $read++) {
+                try {
+                  $rec = Read-Lock $lock
+                  $when = [DateTime]::Parse("$($rec['utc'])", [System.Globalization.CultureInfo]::InvariantCulture, [System.Globalization.DateTimeStyles]::RoundtripKind).ToUniversalTime()
+                } catch {
+                  $when = $null
+                  Start-Sleep -Seconds 1
+                }
+              }
+              # This job's own lock (its read-back could not read it): taken.
+              if ($rec -and "$($rec['raw'])".StartsWith($mine, [System.StringComparison]::Ordinal)) { $text = $rec['raw']; $acquired = $true; break }
+              $now = (Get-Date).ToUniversalTime()
+              $valid = $false
+              if ($when -and $when -le $now.AddMinutes(5) -and "$($rec['pid'])" -match '\A[0-9]{1,9}\z') { $valid = $true }
+              $who = 'unreadable lock'
+              $alive = $true
+              $old = (($now - $fileTime).TotalMinutes -ge $staleMinutes)
+              if ($valid) {
+                $who = "run $($rec['run']) attempt $($rec['attempt']) on runner $($rec['runner']), pid $($rec['pid']), $($rec['utc'])"
+                if (($now - $when).TotalMinutes -ge $staleMinutes) { $old = $true }
+                $proc = $null
+                try { $proc = Get-Process -Id ([int]$rec['pid']) -ErrorAction Stop } catch { $proc = $null }
+                $procName = ''
+                if ($proc) { try { $procName = "$($proc.ProcessName)" } catch { $procName = '' } }
+                if ($procName -ne '' -and $procName -ine 'Runner.Worker') {
+                  # The lock always names a runner worker: a pid that now
+                  # belongs to another program (by a name that could be
+                  # read) means the holder is gone, even when that
+                  # program's start time cannot be read.
+                  $alive = $false
+                } elseif ($proc) {
+                  # A start time that cannot be read counts as "still that process".
+                  try { $alive = ($proc.StartTime.ToUniversalTime() -le $when) } catch { $alive = $true }
+                } else {
+                  $alive = $false
+                }
+              }
+              if ($alive -and -not $old) {
+                if ($now -ge $deadline) {
+                  Fail "another hermes (pinned, windows) run held the lock on this machine for the whole $waitMinutes minute wait ($who). This job stops no process; lock file $lock"
+                }
+                if ($now -ge $nextLog) {
+                  Write-Host "waiting for the lock ($who), $([int]($now - $start).TotalSeconds) s of $($waitMinutes * 60) s"
+                  $nextLog = $now.AddSeconds(30)
+                }
+              } else {
+                $why = 'its process is gone'
+                if ($alive) { $why = "it is older than $staleMinutes minutes" }
+                Write-Host "stale lock ($who): $why; replacing it"
+                # Remove it only while it is still the lock that was judged stale:
+                # the same text when it could be read, else the same file time.
+                try {
+                  if ($rec) {
+                    if ([System.IO.File]::ReadAllText($lock) -ceq $rec['raw']) { [System.IO.File]::Delete($lock) }
+                  } elseif ([System.IO.File]::GetLastWriteTimeUtc($lock) -eq $fileTime) {
+                    [System.IO.File]::Delete($lock)
+                  }
+                } catch { }
+              }
+            }
+            if ((Get-Date).ToUniversalTime() -ge $deadline) {
+              Fail "the lock $lock could not be taken within $waitMinutes minutes"
+            }
+            Start-Sleep -Seconds 5
+          }
+          "BC_HERMES_LOCK=held" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          Write-Host "lock taken: $lock"
+      # Windows paths in C:/... form (`cygpath -m`): no spaces, no backslashes
+      # (the work dir is also used as a fake key that rejects them). A short
+      # prefix keeps the venv under MAX_PATH even before long paths apply.
+      - name: Paths
+        run: |
+          base="$(cygpath -m "$RUNNER_TEMP")/bc"
+          case "$base" in *" "*|*";"*) echo "::error::runner temp path has a space or ';': $base"; exit 1 ;; esac
+          {
+            echo "BC_BASE=$base"
+            # PREFIX is set by "Private install folder", not here.
+            echo "BATONLY_CONTRACT_WORKDIR=$base/work"
+            echo "BATONLY_CONTRACT_REPORT=$base/report/stages.jsonl"
+            # uv (setup-uv and anything it runs) keeps its cache and tools in
+            # the job's temp dir, never the runner profile checked below.
+            t="$(cygpath -m "$RUNNER_TEMP")"
+            echo "UV_CACHE_DIR=$t/uv-cache"
+            echo "UV_TOOL_DIR=$t/uv-tools"
+            echo "UV_TOOL_BIN_DIR=$t/uv-bin"
+          } >> "$GITHUB_ENV"
+      # Start clean: stop anything an earlier run on this runner left under
+      # its job dir (a crash or a cancel past the grace period), then empty it.
+      - name: Fresh job dir
+        shell: pwsh
+        run: |
+          $base = $env:BC_BASE
+          $code = @'
+          param([string]$base)
+          $winbase = $base -replace '/', '\'
+          $msys = '/' + $base.Substring(0,1).ToLower() + $base.Substring(2)
+          $forms = @("$base/", "$base\", "$winbase\", "$winbase/", "$msys/")
+          function Get-Matches {
+            $all = @(Get-CimInstance Win32_Process)
+            $hits = @{}
+            foreach ($p in $all) {
+              if ($p.ProcessId -eq $PID) { continue }
+              $text = "$($p.CommandLine) $($p.ExecutablePath)"
+              foreach ($f in $forms) { if ($text.IndexOf($f, [StringComparison]::OrdinalIgnoreCase) -ge 0) { $hits[[int]$p.ProcessId] = $p; break } }
+            }
+            # Roots only: a matched process whose parent also matched goes with its tree.
+            @($hits.Values | Where-Object { -not $hits.ContainsKey([int]$_.ParentProcessId) })
+          }
+          $stopped = 0
+          # Kill($true) ends a tree asynchronously: sweep and rescan a few
+          # times before calling anything a survivor.
+          for ($pass = 0; $pass -lt 6; $pass++) {
+            $roots = @(Get-Matches)
+            if ($roots.Count -eq 0) { break }
+            foreach ($r in $roots) {
+              try {
+                # By handle, after checking it's still the same process (its
+                # start time), so a reused PID can't take another job's process.
+                $proc = [Diagnostics.Process]::GetProcessById([int]$r.ProcessId)
+                if ([Math]::Abs(($proc.StartTime - $r.CreationDate).TotalSeconds) -gt 1) { continue }
+                Write-Host "stopping $($r.ProcessId) $($r.Name)"
+                $proc.Kill($true); $proc.WaitForExit(10000) | Out-Null; $stopped++
+              } catch { }
+            }
+            Start-Sleep -Milliseconds 500
+          }
+          $left = @(Get-Matches)
+          foreach ($l in $left) { Write-Host "::error::still running under ${base}: $($l.ProcessId) $($l.Name)" }
+          return @($stopped, $left.Count)
+          '@
+          Set-Content -Path "$env:RUNNER_TEMP/bc-stop.ps1" -Value $code
+          $r = & "$env:RUNNER_TEMP/bc-stop.ps1" $base
+          if ($r[1] -gt 0) { exit 1 }
+          if (Test-Path $base) { Remove-Item -Recurse -Force $base }
+          New-Item -ItemType Directory -Force "$base/report" | Out-Null
+      # Where Hermes is installed (#1342). The connector refuses a Hermes that
+      # another account can change: the program, what it loads, and every
+      # folder above them up to C:\ are checked. The runner's folder sits
+      # directly under C:\ and inherits C:\'s Modify for Authenticated Users
+      # (which holds DELETE), so anything under it, the job's temp folder
+      # included, is refused, rightly. ProgramData is not open that way on a
+      # default install (Users may create in it, not delete or change rights
+      # in it), so each run makes a new folder there whose list is closed to
+      # this account, SYSTEM and Administrators, with no inheritance: what
+      # uv and Hermes put in it inherits only those. The trust check itself
+      # is not changed; it runs for real and decides.
+      #
+      # - The name has 64 random bits besides the run ID and attempt, so no
+      #   one can make it first; a folder that is already there, or one whose
+      #   owner, list or kind (a junction or link) is not what was asked
+      #   for, or that is not empty, fails the job (CreateDirectory is silent
+      #   when it exists, so the check after it decides).
+      # - Between making and use only this account, SYSTEM and Administrators
+      #   can write in it (they can already change the runner).
+      # - Ours, for removal: a direct child of ProgramData with the exact name
+      #   pattern, owned by this account, not a junction or link, and either
+      #   holding the marker file written right after the check, or empty.
+      #   NETWORK SERVICE is shared with other services: the owner alone does
+      #   not say a folder with something in it is ours, the pattern with the
+      #   marker does; an empty one holds nothing to lose. Links inside are
+      #   removed as links, never followed. The marker is removed last.
+      # - Removed at the end, also after a failure or a cancel. A run that
+      #   stopped anywhere (power loss, a killed runner, a removal cut short)
+      #   leaves a folder that is empty or holds the marker, closed, so
+      #   harmless, until the next run of this job sweeps it here; the
+      #   lock (the first step) means no other run of this job is using
+      #   one. Left for good, and warned about on every run: a folder whose
+      #   owner is not this account, or that is not empty and has no marker
+      #   (both only if someone else made or filled it). A sweep that fails
+      #   (a file held open, a process that will not stop) warns with what
+      #   is left and is tried again next run.
+      # - The rights of C:\, ProgramData and the new folder are printed, so a
+      #   refusal can be read from the log.
+      - name: Private install folder
+        shell: pwsh
+        run: |
+          $code = @'
+          param([string]$path)
+          # Removes `path` if it is ours; "" when gone, else why not (with
+          # what is left). Ours: a direct child of ProgramData with the exact
+          # name, owned by this account, not a junction or link, and either
+          # holding our marker or empty (a run stopped before the marker was
+          # written, or after everything but the folder was removed).
+          $ErrorActionPreference = 'Stop'
+          $tag = 'batonly runtime-contract hermes-windows '
+          $root = [Environment]::GetFolderPath('CommonApplicationData')
+          $me = [Security.Principal.WindowsIdentity]::GetCurrent().User
+          $rp = [IO.FileAttributes]::ReparsePoint
+          if (-not (Test-Path -LiteralPath $path)) { return '' }
+          $full = [IO.Path]::GetFullPath($path)
+          if ([IO.Path]::GetDirectoryName($full) -ne $root) { return "not a direct child of ${root}: $full" }
+          if ([IO.Path]::GetFileName($full) -cnotmatch '^bc-hermes-[0-9]+-[0-9]+-[0-9a-f]{16}$') { return "name does not match: $full" }
+          if (([IO.File]::GetAttributes($full) -band $rp) -ne 0) { return "a junction or link: $full" }
+          $owner = (Get-Acl -LiteralPath $full).GetOwner([Security.Principal.SecurityIdentifier])
+          if ($owner -ne $me) { return "owned by $owner, not this account: $full" }
+          $marker = Join-Path $full '.bc-hermes-owner'
+          $count = @([IO.Directory]::GetFileSystemEntries($full)).Count
+          if ($count -gt 0) {
+            if (-not [IO.File]::Exists($marker) -or ([IO.File]::GetAttributes($marker) -band $rp) -ne 0) { return "not empty ($count entries) and no marker file: $full" }
+            $line = [IO.File]::ReadAllLines($marker) | Select-Object -First 1
+            if (-not $line -or -not $line.StartsWith($tag)) { return "not empty ($count entries) and the marker is not ours: $full" }
+          }
+          # Everything under `p` but `keep` (the marker, in the top folder).
+          function Remove-Tree([string]$p, [string]$keep) {
+            foreach ($e in [IO.Directory]::GetFileSystemEntries($p)) {
+              if ($keep -and $e -eq $keep) { continue }
+              try {
+                $a = [IO.File]::GetAttributes($e)
+                if (($a -band $rp) -ne 0) {
+                  # The link itself, never what it points to.
+                  if (($a -band [IO.FileAttributes]::Directory) -ne 0) { [IO.Directory]::Delete($e, $false) } else { [IO.File]::Delete($e) }
+                } elseif (($a -band [IO.FileAttributes]::Directory) -ne 0) {
+                  Remove-Tree $e ''
+                  [IO.Directory]::Delete($e, $false)
+                } else {
+                  if (($a -band [IO.FileAttributes]::ReadOnly) -ne 0) { [IO.File]::SetAttributes($e, $a -band -bnot [IO.FileAttributes]::ReadOnly) }
+                  [IO.File]::Delete($e)
+                }
+              } catch { }
+            }
+          }
+          # The marker goes last, once all else is gone, so a removal that
+          # stops half way still leaves a folder the next sweep knows as
+          # ours; after it only an empty folder can be left, which is ours
+          # too. A few tries: a file can stay open for a moment after its
+          # process ended.
+          for ($try = 1; $try -le 6; $try++) {
+            Remove-Tree $full $marker
+            $rest = @([IO.Directory]::GetFileSystemEntries($full) | Where-Object { $_ -ne $marker })
+            if ($rest.Count -eq 0) {
+              try { if ([IO.File]::Exists($marker)) { [IO.File]::Delete($marker) } } catch { }
+              try { [IO.Directory]::Delete($full, $false) } catch { }
+            }
+            if (-not (Test-Path -LiteralPath $full)) { return '' }
+            Start-Sleep -Seconds 5
+          }
+          $left = New-Object Collections.Generic.List[string]
+          function List-Left([string]$p) {
+            foreach ($e in [IO.Directory]::GetFileSystemEntries($p)) {
+              if ($left.Count -ge 50) { return }
+              $left.Add($e)
+              $a = [IO.File]::GetAttributes($e)
+              if (($a -band [IO.FileAttributes]::Directory) -ne 0 -and ($a -band $rp) -eq 0) { List-Left $e }
+            }
+          }
+          try { List-Left $full } catch { }
+          if ($left.Count -eq 0) { return "could not remove the empty folder $full after 6 tries" }
+          return "could not remove $full after 6 tries; left (first 50): $($left -join '; ')"
+          '@
+          Set-Content -Path "$env:RUNNER_TEMP/bc-remove.ps1" -Value $code
+          $root = [Environment]::GetFolderPath('CommonApplicationData')
+          if (-not $root -or $root.Contains(' ') -or $root.Contains(';')) { Write-Host "::error::unusable ProgramData path: '$root'"; exit 1 }
+          # Earlier runs' folders that a lost runner left: stop what runs from
+          # them, then remove them. Anything else with the name is not touched.
+          foreach ($old in @(Get-ChildItem -LiteralPath $root -Directory -Force -Filter 'bc-hermes-*' -ErrorAction SilentlyContinue)) {
+            if ($old.Name -cnotmatch '^bc-hermes-[0-9]+-[0-9]+-[0-9a-f]{16}$') { continue }
+            $fwd = $old.FullName -replace '\\', '/'
+            # A sweep that fails does not stop this run (its own folder is a
+            # new one): it says what is left, every run, until it is gone.
+            try {
+              $r = & "$env:RUNNER_TEMP/bc-stop.ps1" $fwd
+              if ($r[1] -gt 0) {
+                $why = "$($r[1]) process(es) still run from $($old.FullName): not removed this time"
+              } else {
+                $why = & "$env:RUNNER_TEMP/bc-remove.ps1" $old.FullName
+              }
+            } catch { $why = "could not check or remove $($old.FullName): $_" }
+            if ($why) { Write-Host "::warning::an earlier folder is left: $why" } else { Write-Host "removed an earlier run's $($old.FullName)" }
+          }
+          $bytes = [Security.Cryptography.RandomNumberGenerator]::GetBytes(8)
+          $rand = [Convert]::ToHexString($bytes).ToLowerInvariant()
+          $name = "bc-hermes-$($env:GITHUB_RUN_ID)-$($env:GITHUB_RUN_ATTEMPT)-$rand"
+          $dir = Join-Path $root $name
+          if (Test-Path -LiteralPath $dir) { Write-Host "::error::$dir exists already: not ours, not used"; exit 1 }
+          Add-Type -AssemblyName System.IO.FileSystem.AccessControl
+          $me = [Security.Principal.WindowsIdentity]::GetCurrent().User
+          $allowed = @($me.Value, 'S-1-5-18', 'S-1-5-32-544')
+          $sec = [Security.AccessControl.DirectorySecurity]::new()
+          $sec.SetOwner($me)
+          $sec.SetAccessRuleProtection($true, $false)
+          foreach ($sid in $allowed) {
+            $sec.AddAccessRule([Security.AccessControl.FileSystemAccessRule]::new(
+              [Security.Principal.SecurityIdentifier]::new($sid), 'FullControl',
+              'ContainerInherit,ObjectInherit', 'None', 'Allow'))
+          }
+          [IO.FileSystemAclExtensions]::CreateDirectory($sec, $dir) | Out-Null
+          # The check decides: a folder someone else made, or one made other
+          # than asked, is never used.
+          $item = Get-Item -LiteralPath $dir -Force
+          $bad = @()
+          if (($item.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) { $bad += 'a junction or link' }
+          if (-not $item.PSIsContainer) { $bad += 'not a folder' }
+          $acl = Get-Acl -LiteralPath $dir
+          $owner = $acl.GetOwner([Security.Principal.SecurityIdentifier])
+          if ($owner -ne $me) { $bad += "owned by $owner" }
+          if (-not $acl.AreAccessRulesProtected) { $bad += 'its list inherits' }
+          foreach ($rule in $acl.GetAccessRules($true, $true, [Security.Principal.SecurityIdentifier])) {
+            if ($rule.IsInherited -or $rule.AccessControlType -ne 'Allow' -or $allowed -notcontains $rule.IdentityReference.Value) {
+              $bad += "entry $($rule.AccessControlType) $($rule.IdentityReference.Value) $($rule.FileSystemRights) inherited=$($rule.IsInherited)"
+            }
+          }
+          if (@(Get-ChildItem -LiteralPath $dir -Force).Count -ne 0) { $bad += 'not empty' }
+          if ($bad.Count -gt 0) { Write-Host "::error::$dir is not the closed folder asked for: $($bad -join '; ')"; exit 1 }
+          Set-Content -LiteralPath (Join-Path $dir '.bc-hermes-owner') -Value "batonly runtime-contract hermes-windows run $($env:GITHUB_RUN_ID) attempt $($env:GITHUB_RUN_ATTEMPT) $rand"
+          $fwd = $dir -replace '\\', '/'
+          "BC_INSTALL=$fwd" | Add-Content -Path $env:GITHUB_ENV
+          "PREFIX=$fwd" | Add-Content -Path $env:GITHUB_ENV
+          # The rights, for the log: no secrets in them.
+          $icacls = Join-Path ([Environment]::SystemDirectory) 'icacls.exe'
+          foreach ($p in @('C:\', $root, $dir)) { & $icacls $p; Write-Host '' }
+          # The printout only informs: the trust check decides.
+          exit 0
+      # The runner account's profile persists between jobs (it also runs
+      # ci.yml and Release dry runs). Hermes-named state there must not exist
+      # before the run (an earlier run polluted it: clean it by hand) and must
+      # not appear or change during it. Each file is fingerprinted by path,
+      # size and modification time.
+      - name: Profile before
+        shell: pwsh
+        run: |
+          $code = @'
+          $dirs = @("$env:USERPROFILE\.hermes", "$env:LOCALAPPDATA\hermes", "$env:APPDATA\hermes", "$env:USERPROFILE\.local\state\hermes", "$env:LOCALAPPDATA\Nous Research", "$env:LOCALAPPDATA\hermes*", "$env:USERPROFILE\.local\bin", "$env:LOCALAPPDATA\uv", "$env:APPDATA\uv")
+          foreach ($d in $dirs) {
+            if (-not (Test-Path $d)) { "$d|absent"; continue }
+            # The folder itself and every entry in it, folders too: an empty
+            # leftover folder (lock dirs come and go) must still show up.
+            "$d|present"
+            Get-ChildItem -Recurse -Force $d -ErrorAction SilentlyContinue | ForEach-Object { "$($_.FullName)|$(if ($_.PSIsContainer) { 'dir' } else { $_.Length })|$($_.LastWriteTimeUtc.Ticks)" }
+          }
+          '@
+          Set-Content -Path "$env:RUNNER_TEMP/bc-profile.ps1" -Value $code
+          $state = @(& "$env:RUNNER_TEMP/bc-profile.ps1")
+          $state | Set-Content "$env:BC_BASE/profile-before.txt"
+          $present = @($state | Where-Object { $_ -notlike '*|absent' })
+          if ($present.Count -gt 0) {
+            $present | Write-Host
+            Write-Host "::error::Hermes or uv state already exists in the runner profile ($env:USERPROFILE): an earlier run polluted it; remove it before running this job"
+            exit 1
+          }
+          Write-Host "runner profile clean"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable branch; version set below
+        with:
+          toolchain: "1.99.1"
+      # No uv cache: setup-uv would upload whatever the runtime wrote there.
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          # Pinned, as in ci.yml (SC-12): bump them together.
+          version: "0.13.8"
+          enable-cache: false
+      - name: Install hermes (pinned)
+        run: scripts/contract/install-hermes.sh pinned "$PREFIX"
+      - name: Build the contract test
+        run: cargo test --locked -p batonly-connector --test contract_hermes --no-run
+      - name: Contract test
+        run: |
+          export BATONLY_CONTRACT_HERMES="$PREFIX"
+          cargo test --locked -p batonly-connector --test contract_hermes -- --nocapture
+      # A Windows build that compiled the suite to zero stages would pass
+      # silently (no tests, exit 0): require a report with at least MIN_STAGES
+      # stages, none failed. MIN_STAGES is the full Windows stage count (27:
+      # 26 in the real Windows runs 48655337193 and 48701318118, plus #1342's
+      # trust check stage; 23 was the first green run with the Windows
+      # harness, #511), so a suite partly compiled out on Windows can't pass;
+      # raise it with the suite. In pwsh: jq
+      # isn't on the Windows runner.
+      - name: Check the stage report
+        shell: pwsh
+        env:
+          MIN_STAGES: "27"
+        run: |
+          $r = $env:BATONLY_CONTRACT_REPORT
+          if (-not (Test-Path $r) -or (Get-Item $r).Length -eq 0) { Write-Host "::error::no contract stages ran (empty or missing $r)"; exit 1 }
+          $stages = @(Get-Content $r | Where-Object { $_.Trim() } | ForEach-Object { $_ | ConvertFrom-Json })
+          $bad = @($stages | Where-Object { $_.ok -ne $true })
+          foreach ($s in $stages) { Write-Host ("  {0} {1}" -f $(if ($s.ok -eq $true) { 'ok  ' } else { 'FAIL' }), $s.stage) }
+          Write-Host "stages reported: $($stages.Count) (not ok: $($bad.Count))"
+          if ($bad.Count -gt 0) { Write-Host "::error::$($bad.Count) stage(s) not ok"; exit 1 }
+          if ($stages.Count -lt [int]$env:MIN_STAGES) { Write-Host "::error::only $($stages.Count) stages ran, expected at least $($env:MIN_STAGES): part of the suite is compiled out on Windows"; exit 1 }
+      # A cancelled or failed run can leave the Hermes gateway and its launcher
+      # running: stop every process tree under this job's dir (same sweep as at
+      # the start), and fail if anything survives.
+      - name: Stop leftover runtime processes
+        if: always() && env.BC_BASE != ''
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "$env:RUNNER_TEMP/bc-stop.ps1")) { exit 0 }
+          $failed = $false
+          foreach ($d in @($env:BC_BASE, $env:BC_INSTALL)) {
+            if (-not $d) { continue }
+            $r = & "$env:RUNNER_TEMP/bc-stop.ps1" $d
+            if ($r[0] -gt 0) { Write-Host "::warning::stopped $($r[0]) leftover process tree(s) under $d" }
+            if ($r[1] -gt 0) { $failed = $true }
+          }
+          if ($failed) { exit 1 }
+      # The install folder goes, also after a failure or a cancel: only ours
+      # (see "Private install folder"), with a few tries for a file still open.
+      - name: Remove the install folder
+        if: always() && env.BC_INSTALL != ''
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "$env:RUNNER_TEMP/bc-remove.ps1")) { Write-Host "::error::bc-remove.ps1 is missing: $env:BC_INSTALL is left"; exit 1 }
+          $why = & "$env:RUNNER_TEMP/bc-remove.ps1" ($env:BC_INSTALL -replace '/', '\')
+          if ($why) { Write-Host "::error::$why"; exit 1 }
+          Write-Host "removed $env:BC_INSTALL"
+      # Fail if this run created or changed Hermes or uv state in the runner
+      # account's profile: it would persist into later jobs on this machine.
+      - name: Profile after
+        if: always() && env.BC_BASE != ''
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "$env:BC_BASE/profile-before.txt") -or -not (Test-Path "$env:RUNNER_TEMP/bc-profile.ps1")) { exit 0 }
+          $before = @(Get-Content "$env:BC_BASE/profile-before.txt")
+          $after = @(& "$env:RUNNER_TEMP/bc-profile.ps1")
+          $diff = Compare-Object $before $after
+          if ($diff) {
+            $diff | Format-Table -AutoSize | Out-String | Write-Host
+            Write-Host "::error::the run wrote Hermes or uv state into the runner profile ($env:USERPROFILE)"
+            exit 1
+          }
+          Write-Host "runner profile unchanged"
+      - name: Upload stage report and logs
+        if: (failure() || cancelled()) && env.BC_BASE != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: contract-hermes-windows
+          path: |
+            ${{ env.BC_BASE }}/report/
+            ${{ env.BC_BASE }}/work/**/*.log
+          if-no-files-found: ignore
+          retention-days: 3
+      # The lock (first step) goes last, also after a failure or a cancel:
+      # only when the lock step took it and the file still names this run,
+      # attempt and runner. One it cannot remove is replaced by the next run
+      # once this job's runner worker has ended.
+      - name: Release the lock
+        if: always() && env.BC_HERMES_LOCK == 'held'
+        shell: pwsh
+        run: |
+          $base = Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'Temp'
+          $lock = Join-Path $base 'batonly-hermes-windows.lock'
+          $runner = ("${env:RUNNER_NAME}" -replace '[^A-Za-z0-9._-]', '_')
+          $ours = "run=${env:GITHUB_RUN_ID}`nattempt=${env:GITHUB_RUN_ATTEMPT}`nrunner=$runner`n"
+          try {
+            if ([System.IO.File]::Exists($lock) -and [System.IO.File]::ReadAllText($lock).StartsWith($ours, [System.StringComparison]::Ordinal)) {
+              [System.IO.File]::Delete($lock)
+              Write-Host "lock released: $lock"
+            } else {
+              Write-Host "::warning title=hermes (pinned, windows)::the lock $lock no longer names this job: left alone"
+            }
+          } catch {
+            Write-Host "::warning title=hermes (pinned, windows)::the lock $lock could not be removed; the next run replaces it once this job's runner worker has ended"
+          }
+
+  # A scheduled run broke on a pinned leg: open (or comment on) one issue per
+  # runtime, found by its title: something changed under a version that
+  # passed (the runner image, a floating download, the fake). Never for a
+  # `latest` leg (owner decision, 2026-12-01, docs/dev/scope.md rule 2): a
+  # newer runtime that fails is "not supported yet", said by that leg's
+  # warning only. Runs no runtime code and checks nothing out.
+  report:
+    name: report breakage
+    needs: contract
+    # Scheduled runs are never cancelled by the concurrency group, so a
+    # cancelled leg here is a timeout (or a runner that never took it).
+    # A `latest` leg whose install or contract test failed ends green, so it
+    # does not start this job. One that ends red (a build failure, a timeout)
+    # does, and the script below skips its notes.
+    if: >-
+      always() && github.event_name == 'schedule'
+      && (needs.contract.result == 'failure' || needs.contract.result == 'cancelled')
+    # It only reads the legs' notes and calls the issues API.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      # Start from an empty reports folder.
+      - name: Empty the reports folder
+        run: rm -rf reports
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: contract-report-*
+          path: reports
+      # scripts/ci/test-report-breakage-script.js runs this script, read out of
+      # this file, against a stub API: keep the two in step.
+      - name: Open or update the breakage issues
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          REPORTS_DIR: reports
+        with:
+          script: |
+            const fs = require('fs');
+            const path = require('path');
+            const { RUN_URL } = process.env;
+            const { owner, repo } = context.repo;
+            const LABEL = 'area:runtime';
+            const reportsDir = path.resolve(process.env.GITHUB_WORKSPACE || '.', process.env.REPORTS_DIR);
+            // A leg's note file, cut down to the characters it may hold;
+            // empty when it is missing.
+            const read = (dir, name, allowed) => {
+              try { return fs.readFileSync(path.join(dir, name), 'latin1').replace(allowed, ''); } catch { return ''; }
+            };
+            // The open area:runtime issue with exactly this title, if any.
+            // Issues only: the issues API also lists pull requests.
+            const findOpen = async (title) => {
+              const issues = await github.paginate(github.rest.issues.listForRepo,
+                { owner, repo, state: 'open', labels: LABEL, per_page: 100 });
+              return issues.find((i) => !i.pull_request && i.title === title)?.number;
+            };
+            const fileIssue = async (title, body) => {
+              const existing = await findOpen(title);
+              if (existing) {
+                await github.rest.issues.createComment({ owner, repo, issue_number: existing, body });
+                core.info(`commented on #${existing}: ${title}`);
+              } else {
+                const { data } = await github.rest.issues.create({ owner, repo, title, labels: [LABEL], body });
+                core.info(`opened #${data.number}: ${title}`);
+              }
+            };
+            let dirs = [];
+            try {
+              dirs = fs.readdirSync(reportsDir).filter((n) => n.startsWith('contract-report-')).sort();
+            } catch { /* no artifact downloaded */ }
+            if (dirs.length === 0) {
+              // No leg left notes (it timed out before them, or no runner took
+              // it): one generic issue, so a red scheduled run is never silent.
+              await fileIssue('Runtime contract: scheduled run failed without a report',
+                `The scheduled runtime contract run failed, and no leg left a stage report (a timeout, or a runner that never took the job).\n\nRun: ${RUN_URL}\n`);
+              return;
+            }
+            // Stage names and notes are runtime output: in code spans,
+            // without backticks or @, so they cannot format the issue or
+            // mention anyone; cut by code point like jq's slices.
+            const clean = (v, n) => {
+              const s = typeof v === 'string' ? v : (JSON.stringify(v) ?? 'null');
+              return Array.from(s.replace(/[`@\n\r]/g, ' ')).slice(0, n).join('');
+            };
+            // The failed stages, one line each. A line that cannot be read
+            // ends the list, not the other runtimes' issues.
+            const failedStages = (file) => {
+              const out = [];
+              for (const line of fs.readFileSync(file, 'utf8').split('\n')) {
+                if (!line.trim()) continue;
+                let st;
+                try {
+                  st = JSON.parse(line);
+                  if (st !== null && (typeof st !== 'object' || Array.isArray(st))) throw new Error('not an object');
+                } catch {
+                  out.push('- (the rest of the stage report could not be read; see the run)');
+                  break;
+                }
+                if (st === null || st.ok !== false) continue;
+                const note = st.note === undefined || st.note === null || st.note === false ? '' : clean(st.note, 400);
+                out.push(`- \`${clean(st.stage ?? null, 120)}\`` + (note === '' ? '' : `: \`${note}\``));
+              }
+              return out;
+            };
+            let failed = false;
+            for (const name of dirs) {
+              const dir = path.join(reportsDir, name);
+              const runtime = read(dir, 'runtime', /[^a-z]/g);
+              const channel = read(dir, 'channel', /[^a-z]/g);
+              // Pinned legs only: nothing is filed for a `latest` leg.
+              if (!['openclaw', 'hermes'].includes(runtime) || channel !== 'pinned') {
+                core.info(`skipping ${name}`);
+                continue;
+              }
+              const version = read(dir, 'version', /[^A-Za-z0-9.+-]/g);
+              const title = `Runtime contract: ${channel} ${runtime} breaks the adapter`;
+              const stagesFile = path.join(dir, 'stages.jsonl');
+              let stages;
+              let size = 0;
+              try { size = fs.statSync(stagesFile).size; } catch { /* missing */ }
+              if (size > 0) {
+                stages = failedStages(stagesFile);
+                if (stages.length === 0) {
+                  stages = ['- (no stage is marked failed: the test aborted mid-stage or a check after the stages failed; see the run)'];
+                }
+              } else {
+                stages = ['- (no stage report: the install or build failed; see the run)'];
+              }
+              const body = [
+                `The scheduled runtime contract run failed for **${runtime}** \`${version}\` (${channel}).`,
+                '',
+                'The pinned version passed when it was pinned: something under it changed (the runner image, a download the install takes unpinned, or this repo\'s test).',
+                '',
+                `Run: ${RUN_URL}`,
+                '',
+                'Failed stages:',
+                '',
+                ...stages,
+                '',
+                'Pinned versions are in `scripts/contract/versions.env`; see docs/dev/connector.md § Runtime contract tests.',
+                '',
+              ].join('\n');
+              try {
+                await fileIssue(title, body);
+              } catch (e) {
+                core.error(`could not file the issue for ${title}: ${e.message}`);
+                failed = true;
+              }
+            }
+            if (failed) core.setFailed('some breakage issues could not be filed');

@@ -1,0 +1,46 @@
+{
+  "description": "Grant rules (grant.md): closed enums, integer revisions, no floats, a signature. Every listed error must occur, and no other.",
+  "errors": [
+    {
+      "path": "",
+      "keyword": "required",
+      "property": "mode2",
+      "why": "a grant offering mode 2 must carry the mode2 block"
+    },
+    {
+      "path": "/agents/0/modes/1",
+      "keyword": "enum",
+      "why": "mode 4 is not modelled"
+    },
+    {
+      "path": "/agents/0/plain_chat",
+      "keyword": "enum",
+      "why": "plain_chat (#444) is the same closed skill-policy enum: an unknown value is never read as permissive"
+    },
+    {
+      "path": "/agents/0/skills/summarise",
+      "keyword": "enum",
+      "why": "skill policy is a closed enum"
+    },
+    {
+      "path": "/caps/spend_usd",
+      "keyword": "type",
+      "why": "money is a decimal string, never a JSON float"
+    },
+    {
+      "path": "/revision",
+      "keyword": "minimum",
+      "why": "revisions start at 1"
+    },
+    {
+      "path": "/signatures",
+      "keyword": "minItems",
+      "why": "a grant must be signed"
+    },
+    {
+      "path": "/status",
+      "keyword": "enum",
+      "why": "status is active or revoked"
+    }
+  ]
+}

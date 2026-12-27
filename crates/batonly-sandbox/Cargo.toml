@@ -1,0 +1,36 @@
+[package]
+name = "batonly-sandbox"
+description = "A's Mode 3 sandboxes: the SandboxProvider interface and its Microsandbox backend (#20, docs/protocol/mode3.md § 4)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[dependencies]
+async-trait.workspace = true
+base64.workspace = true
+batonly-core.workspace = true
+getrandom.workspace = true
+if-addrs.workspace = true
+serde = { workspace = true }
+serde_json.workspace = true
+tempfile.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, features = ["process", "io-util", "time", "rt", "fs"] }
+tracing.workspace = true
+
+[target.'cfg(unix)'.dependencies]
+rustix = { version = "1", default-features = false, features = ["std", "process"] }
+
+[dev-dependencies]
+if-addrs.workspace = true
+tokio = { workspace = true, features = ["macros", "rt-multi-thread", "process", "io-util", "time"] }
+
+[lints]
+workspace = true
+
+[target.'cfg(windows)'.dependencies]
+batonly-winpipe.workspace = true

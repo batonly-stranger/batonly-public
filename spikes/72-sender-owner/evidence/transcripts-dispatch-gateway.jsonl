@@ -1,0 +1,4 @@
+{"sessionKey": "agent:shared:a2a:default:direct:p1:owner-spike-17b1b1fc-dispatch-gateway", "role": "user", "senderIsOwner": false, "senderId": "p1", "channel": "a2a"}
+{"role": "toolResult", "tool": "dispatch_action", "text": "{\"tool\":{\"id\":\"openclaw:core:gateway\",\"name\":\"gateway\",\"source\":\"openclaw\"},\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"gateway needs the owner's authority, and this turn was not started by the owner. Do not retry gateway.\"}]}}"}
+{"sessionKey": "agent:shared:a2a:default:direct:p1:owner-spike-f665a30d-dispatch-gateway", "role": "user", "senderIsOwner": true, "senderId": "p1", "channel": "a2a"}
+{"role": "toolResult", "tool": "dispatch_action", "text": "{\n  \"status\": \"error\",\n  \"tool\": \"dispatch_action\",\n  \"error\": \"config.get response is too large; use path to request a narrower config subtree\"\n}"}

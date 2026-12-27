@@ -1,0 +1,4 @@
+# density  host=darwin-arm64  msb=msb 0.7.14  date=2026-11-11T18:33:13Z
+parallel create of 10 sandboxes: 780 ms
+10 idle sandboxes (512M each): total host RSS=1151 MiB, per sandbox=115 MiB
+responsive: 10/10

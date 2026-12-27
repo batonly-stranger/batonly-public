@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Spike shim placed first on PATH for the runtimes under test.
+# 1. Logs the exact argv each runtime passes to ssh (evidence for the write-up).
+# 2. Pins config/known_hosts into .state so nothing touches ~/.ssh (ssh resolves
+#    ~/.ssh from the passwd entry, not $HOME, so HOME overrides are not enough).
+# In batonly the connector would play the same role: it owns the ssh_config that
+# points the runtime at the relay tunnel.
+here="$(cd "$(dirname "$0")/.." && pwd)"
+st="$here/.state"
+name="$(basename "$0")"
+{
+  printf '%s pid=%s %s' "$(date +%H:%M:%S)" "$$" "$name"
+  printf ' %q' "$@"
+  printf '\n'
+} >> "$here/logs/ssh-argv.log"
+exec "/usr/bin/$name" -F "$st/ssh_config" "$@"

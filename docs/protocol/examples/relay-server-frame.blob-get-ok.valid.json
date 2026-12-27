@@ -1,0 +1,8 @@
+{
+  "op": "ok",
+  "rid": "11",
+  "url": "https://blobs.example/batonly-blobs/019a7a3e-6000-7000-8000-0000000000b1?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=EXAMPLE%2F20261112%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261112T140200Z&X-Amz-Expires=300&X-Amz-SignedHeaders=host&X-Amz-Signature=0000000000000000000000000000000000000000000000000000000000000000",
+  "url_expires_at": 1794492420000,
+  "size": 1048856,
+  "expires_at": 1795096920000
+}

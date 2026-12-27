@@ -1,0 +1,10 @@
+{
+  "description": "A card lists Mode 3 once (agent-card.md). Every listed error must occur, and no other.",
+  "errors": [
+    {
+      "path": "/modes",
+      "keyword": "maxContains",
+      "why": "two Mode 3 entries would leave A and B reading different sandboxes, so a card has one"
+    }
+  ]
+}

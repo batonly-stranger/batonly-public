@@ -1,0 +1,52 @@
+// PHASE 2 FIXTURE, REFUSED FOR NOW: remote execution backends are Mode 3,
+// which is Phase 2, so the Phase 1 template refuses any SSH sandbox.
+// Spike #5's OpenClaw config: the shared agent's tools run in A's sandbox over
+// SSH (sandbox mode "all"), while B's main agent stays on the host. Spike #5
+// reached the sandbox through a loopback port; the template needs a host that
+// is not B's machine and no workspace access, so the shared agent here uses a
+// remote name and workspaceAccess "none".
+{
+  gateway: { mode: "local", port: 18821, bind: "loopback" },
+  agents: {
+    ownership: "explicit",
+    defaults: {
+      model: { primary: "fake/fake-model" },
+      sandbox: { mode: "off" },
+    },
+    entries: {
+      main: { workspace: "/state/oc-ws-main" },
+      shared: {
+        workspace: "/state/oc-ws-shared",
+        sandbox: {
+          mode: "all",
+          backend: "ssh",
+          scope: "session",
+          workspaceAccess: "none",
+          ssh: {
+            target: "sandbox@sandbox.a.example:22",
+            workspaceRoot: "/home/sandbox/openclaw-sandboxes",
+            strictHostKeyChecking: true,
+            updateHostKeys: false,
+          },
+        },
+      },
+      // Sandboxed, but elevated exec runs on the gateway host.
+      elevated: {
+        workspace: "/state/oc-ws-elevated",
+        sandbox: { mode: "all", backend: "ssh", ssh: { target: "sandbox@sandbox.a.example:22" } },
+        tools: { elevated: { enabled: true } },
+      },
+      // "non-main" sandboxes only some sessions: not trusted.
+      "non-main": {
+        workspace: "/state/oc-ws-non-main",
+        sandbox: { mode: "non-main", backend: "ssh", ssh: { target: "sandbox@sandbox.a.example:22" } },
+      },
+      // A backend the spikes did not test: not trusted.
+      docker: {
+        workspace: "/state/oc-ws-docker",
+        sandbox: { mode: "all", backend: "docker" },
+      },
+    },
+  },
+  channels: { a2a: { enabled: true, exposeAgents: ["shared"] } },
+}

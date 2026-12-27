@@ -1,0 +1,9 @@
+{
+  "v": 2,
+  "type": "batonly-pair",
+  "versions": [2],
+  "relay": "ws://relay.batonly.ai/v1/ws",
+  "device_id": "_BgVrUQAQABSoFL7u3fE4uRoh1nd585rFQanIXZMFt4=",
+  "enc_pk": "dqQ5It1NQE-3Cn8BWWfa8OLYs6W2GFxecgRvj3WeZVc",
+  "expires_at": "2026-11-12 14:17:00"
+}

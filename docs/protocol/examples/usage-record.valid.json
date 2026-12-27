@@ -1,0 +1,46 @@
+{
+  "v": 1,
+  "record_id": "019a7a3e-7000-7000-8000-0000000000d1",
+  "provider": "_BgVrUQAQABSoFL7u3fE4uRoh1nd585rFQanIXZMFt4",
+  "requester": "ORzrGjr8HgyE59W8BZKqsK4e62nHDagZVoualL-iw9k",
+  "grant_id": "019a7a3e-4000-7000-8000-000000000001",
+  "task_id": "tsk_8f2c1e",
+  "context_id": "019a7a3e-5c00-7000-8000-0000000000c1",
+  "attempt": 1,
+  "mode": 2,
+  "payer": "requester",
+  "seq": 4,
+  "final": true,
+  "started_at": "2026-11-12T14:06:00Z",
+  "as_of": "2026-11-12T14:31:12Z",
+  "wall_clock_s": 1512,
+  "turns": 37,
+  "model": {
+    "requests": 37,
+    "input_tokens": 182340,
+    "output_tokens": 15502,
+    "cost_usd": "0.036653",
+    "cost_source": "provider_reported",
+    "by_model": [
+      {
+        "model": "openai/gpt-4o-mini",
+        "requests": 37,
+        "input_tokens": 182340,
+        "output_tokens": 15502,
+        "cost_usd": "0.036653"
+      }
+    ]
+  },
+  "caps": {
+    "spend_usd": "0.50",
+    "wall_clock_s": 7200,
+    "turns": 200
+  },
+  "cap_hit": null,
+  "signatures": [
+    {
+      "protected": "eyJhbGciOiJFZERTQSIsImJ0eSI6InVzYWdlLXJlY29yZCIsImtpZCI6Il9CZ1ZyVVFBUUFCU29GTDd1M2ZFNHVSb2gxbmQ1ODVyRlFhbklYWk1GdDQiLCJ0eXAiOiJKT1NFIn0",
+      "signature": "RTNg2XrWzZONeq1nbe_Oe2maPIxXsu5EYoQ_B_V12_uRR3vXsSUaYKTITFRbgivqTs6w0uRhN7KEHJnD8eewCg"
+    }
+  ]
+}

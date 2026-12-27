@@ -1,0 +1,7 @@
+# REAL excerpt of CI job 145043760515 (clippy + test, macos-arm64, mac-runner-3, 4 Dec 2026): openclaw_copies_served under the Mac test machine overload (#1046).
+2026-12-04T12:41:01.8644070Z [1m[92m     Running[0m tests/openclaw_copies_served.rs (target/debug/deps/openclaw_copies_served-5c00a83930baf4a9)
+2026-12-04T12:41:21.4600050Z test a_skill_changed_while_a_turn_works_stops_that_turn ... FAILED
+2026-12-04T12:41:37.3398790Z [1m[91merror[0m: test failed, to rerun pass `-p batonly-connector --test openclaw_copies_served`
+2026-12-04T12:41:37.3630840Z thread 'a_skill_changed_while_a_turn_works_stops_that_turn' (356511177) panicked at crates/batonly-connector/tests/openclaw_copies_served.rs:987:5:
+2026-12-04T12:41:37.4434110Z test result: FAILED. 21 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 33.37s
+2026-12-04T12:41:37.4516890Z ##[error]Process completed with exit code 101.

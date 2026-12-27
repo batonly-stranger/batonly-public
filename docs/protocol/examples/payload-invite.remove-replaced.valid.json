@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "seq": 4,
+  "type": "pair.remove",
+  "body": {
+    "reason": "replaced"
+  }
+}

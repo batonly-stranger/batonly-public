@@ -1,0 +1,13 @@
+
+# Appended to the Codex config by `./run.sh codex-mode3` (spike #3, F6).
+# Mode 3: turn off Codex's built-in tools that touch B's machine, so only the
+# remote-exec MCP server passed in session/new.mcpServers can run commands.
+web_search = "disabled"
+
+[features]
+shell_tool = false     # `shell`
+unified_exec = false   # `exec_command` / `write_stdin`
+view_image = false     # reads local image files
+image_generation = false
+multi_agent = false    # sub-agents (spawn_agent, ...)
+goals = false

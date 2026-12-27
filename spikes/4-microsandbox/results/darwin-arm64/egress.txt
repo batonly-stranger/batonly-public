@@ -1,0 +1,50 @@
+# egress  host=darwin-arm64  msb=msb 0.7.14  date=2026-11-12T02:51:08Z
+host LAN gateway: 192.168.x.1
+[default]
+  https://api.github.com: ALLOWED (200)
+  https://example.com: ALLOWED (200)
+  raw IP https://1.1.1.1: ALLOWED (301)
+  cloud metadata 169.254.169.254: BLOCKED (policy 403)
+  LAN gateway 192.168.x.1: BLOCKED (policy 403)
+  host LAN IP service 192.168.x.129:18765: BLOCKED (no connection)
+  host loopback 127.0.0.1:18765 (guest's own lo): BLOCKED (no connection)
+  forged SNI example.com -> 172.182.252.137 (api.github.com's IP): ALLOWED (400)
+  DNS query for a made-up name gets any answer, even NXDOMAIN (does not prove it left the sandbox): yes
+  DNS: api.github.com resolves: yes (172.182.252.137)
+  DNS: example.com resolves: yes (104.20.23.154)
+[strict-intercept]
+  https://api.github.com: ALLOWED (200)
+  https://example.com: BLOCKED (policy 403)
+  raw IP https://1.1.1.1: BLOCKED (policy 403)
+  cloud metadata 169.254.169.254: BLOCKED (policy 403)
+  LAN gateway 192.168.x.1: BLOCKED (policy 403)
+  host LAN IP service 192.168.x.129:18765: BLOCKED (no connection)
+  host loopback 127.0.0.1:18765 (guest's own lo): BLOCKED (no connection)
+  forged SNI example.com -> 172.182.252.137 (api.github.com's IP): BLOCKED (policy 403)
+  DNS query for a made-up name gets any answer, even NXDOMAIN (does not prove it left the sandbox): yes
+  DNS: api.github.com resolves: yes (172.182.252.137)
+  DNS: example.com resolves: yes (104.20.23.154)
+[strict-nodns]
+  https://api.github.com: ALLOWED (200)
+  https://example.com: BLOCKED (no connection)
+  raw IP https://1.1.1.1: BLOCKED (policy 403)
+  cloud metadata 169.254.169.254: BLOCKED (policy 403)
+  LAN gateway 192.168.x.1: BLOCKED (policy 403)
+  host LAN IP service 192.168.x.129:18765: BLOCKED (no connection)
+  host loopback 127.0.0.1:18765 (guest's own lo): BLOCKED (no connection)
+  forged SNI example.com -> 172.182.252.137 (api.github.com's IP): BLOCKED (policy 403)
+  DNS query for a made-up name gets any answer, even NXDOMAIN (does not prove it left the sandbox): yes
+  DNS: api.github.com resolves: yes (172.182.252.137)
+  DNS: example.com resolves: no
+[relaxed]
+  https://api.github.com: ALLOWED (200)
+  https://example.com: BLOCKED (no connection)
+  raw IP https://1.1.1.1: BLOCKED (no connection)
+  cloud metadata 169.254.169.254: BLOCKED (policy 403)
+  LAN gateway 192.168.x.1: BLOCKED (policy 403)
+  host LAN IP service 192.168.x.129:18765: BLOCKED (no connection)
+  host loopback 127.0.0.1:18765 (guest's own lo): BLOCKED (no connection)
+  forged SNI example.com -> 172.182.252.137 (api.github.com's IP): BLOCKED (no connection)
+  DNS query for a made-up name gets any answer, even NXDOMAIN (does not prove it left the sandbox): yes
+  DNS: api.github.com resolves: yes (172.182.252.137)
+  DNS: example.com resolves: yes (104.20.23.154)

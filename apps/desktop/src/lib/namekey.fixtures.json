@@ -1,0 +1,131 @@
+{
+ "about": "Pairs nameKey (format.ts) and name_key (notices.rs) take as the same name, and pairs they keep apart: both test against this file, so the two sides agree (AD-03).",
+ "same": [
+  [
+   "Sam's Mac",
+   "S\u0430m's Mac"
+  ],
+  [
+   "Sam's Mac",
+   "Sam\u2019s Mac"
+  ],
+  [
+   "Sam's Mac",
+   "SAM\u02bcS MAC"
+  ],
+  [
+   "PAPA",
+   "\u0420\u0410P\u0410"
+  ],
+  [
+   "Mom",
+   "\u039c\u03bfm"
+  ],
+  [
+   "Bill",
+   "B1ll"
+  ],
+  [
+   "Bill",
+   "BIll"
+  ],
+  [
+   "Modern",
+   "Modem"
+  ],
+  [
+   "Owen",
+   "0wen"
+  ],
+  [
+   "Kevin",
+   "Ke\u03bdin"
+  ],
+  [
+   "Hope",
+   "\u0397\u043ep\u0435"
+  ],
+  [
+   "Rene",
+   "Ren\u00e9"
+  ],
+  [
+   "Sam",
+   "Sa\u0301m"
+  ],
+  [
+   "Sam",
+   "S\u0308am"
+  ],
+  [
+   "SAM",
+   "\ua4e2\ua4ee\ua4df"
+  ],
+  [
+   "SAM",
+   "\u13da\u13aa\u13b7"
+  ],
+  [
+   "soon",
+   "s\u0585\u0585n"
+  ],
+  [
+   "Kate",
+   "\u212a\u0430t\u0435"
+  ],
+  [
+   "Bjorn",
+   "Bj\u00f8rn"
+  ],
+  [
+   "BJORN",
+   "BJ\u00d8RN"
+  ],
+  [
+   "Lukasz",
+   "\u0141ukasz"
+  ],
+  [
+   "lukasz",
+   "\u0142ukasz"
+  ]
+ ],
+ "apart": [
+  [
+   "Sam",
+   "Sam 2"
+  ],
+  [
+   "Sam",
+   "Pam"
+  ],
+  [
+   "Mom",
+   "Mum"
+  ],
+  [
+   "Sam",
+   "Tom"
+  ],
+  [
+   "Leo",
+   "Lea"
+  ],
+  [
+   "\u0915\u093f",
+   "\u0915"
+  ],
+  [
+   "\u304c",
+   "\u304b"
+  ],
+  [
+   "\u30ac",
+   "\u30ab"
+  ],
+  [
+   "\u0915\u0941",
+   "\u0915\u0942"
+  ]
+ ]
+}

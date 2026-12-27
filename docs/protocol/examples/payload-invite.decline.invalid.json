@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "seq": 2,
+  "type": "invite.decline",
+  "body": {
+    "token": "Ipd5NTolTG_Zs4h3T_FfiOXSfi2XRiBVkTxNxMns-2g",
+    "reason": "link_leaked"
+  }
+}

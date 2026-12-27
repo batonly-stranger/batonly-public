@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://batonly.ai/schemas/v1/relay-server-frame.schema.json",
+  "title": "Batonly v1 relay frame, relay to client",
+  "description": "See relay.md. hello on connect; ok or err answering a request by rid; deliver and receipt unasked; stream.attached and stream.detached on a /v1/stream connection. Unknown fields are ignored.",
+  "type": "object",
+  "required": ["op"],
+  "properties": {
+    "op": {"enum": ["hello", "ok", "err", "deliver", "receipt", "stream.attached", "stream.detached"]}
+  },
+  "allOf": [
+    {"if": {"required": ["op"], "properties": {"op": {"const": "hello"}}}, "then": {"$ref": "#/$defs/hello"}},
+    {"if": {"required": ["op"], "properties": {"op": {"const": "ok"}}}, "then": {"$ref": "#/$defs/ok"}},
+    {"if": {"required": ["op"], "properties": {"op": {"const": "err"}}}, "then": {"$ref": "#/$defs/err"}},
+    {"if": {"required": ["op"], "properties": {"op": {"const": "deliver"}}}, "then": {"$ref": "#/$defs/item"}},
+    {"if": {"required": ["op"], "properties": {"op": {"const": "receipt"}}}, "then": {"$ref": "#/$defs/receipt"}},
+    {"if": {"required": ["op"], "properties": {"op": {"enum": ["stream.attached", "stream.detached"]}}}, "then": {"$ref": "#/$defs/stream_note"}}
+  ],
+  "$defs": {
+    "ms": {"type": "integer", "minimum": 0, "maximum": 9007199254740991, "description": "Milliseconds since the Unix epoch"},
+    "hello": {
+      "type": "object",
+      "required": ["v", "versions", "relay_id", "nonce", "time", "limits"],
+      "properties": {
+        "v": {"$ref": "common.schema.json#/$defs/version"},
+        "versions": {"type": "array", "minItems": 1, "items": {"type": "integer", "minimum": 1}},
+        "relay_id": {"type": "string", "minLength": 1, "description": "The relay's host name"},
+        "nonce": {"$ref": "common.schema.json#/$defs/key32", "description": "Fresh 32-byte challenge for this connection"},
+        "time": {"$ref": "#/$defs/ms"},
+        "limits": {"$ref": "#/$defs/limits"},
+        "features": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}, "description": "Optional relay features; \"stream\" when /v1/stream is served (mode3.md § 3.1); \"blobs\" when the relay has a blob backend (relay.md § Blobs). Absent means none; unknown ones are ignored"},
+        "stream_url": {"type": "string", "pattern": "^wss?://[^/?#@]+/", "description": "Where /v1/stream is, when features has \"stream\": wss:// (ws:// only on loopback), on the relay's host or another host of the same registrable domain, which the client checks"}
+      },
+      "dependentRequired": {"stream_url": ["features"]}
+    },
+    "limits": {
+      "description": "relay.md § Limits. mailbox_items_per_sender, mailbox_bytes_per_sender, fetch_per_min, ack_per_min, auth_per_hour and dedup_per_sender are optional (added in #10); the blob_* limits (#12) and control_ops_per_min (#145) are optional too",
+      "type": "object",
+      "required": ["max_frame", "max_ttl", "push_per_min", "push_burst", "push_bytes_per_hour", "mailbox_items", "mailbox_bytes", "peers", "pair_open_per_hour", "new_devices_per_ip_per_hour"],
+      "properties": {
+        "max_frame": {"type": "integer", "minimum": 16384, "maximum": 393216},
+        "max_ttl": {"type": "integer", "minimum": 60, "maximum": 2592000, "description": "seconds"},
+        "push_per_min": {"$ref": "common.schema.json#/$defs/count"},
+        "push_burst": {"$ref": "common.schema.json#/$defs/count"},
+        "push_bytes_per_hour": {"$ref": "common.schema.json#/$defs/count"},
+        "mailbox_items": {"$ref": "common.schema.json#/$defs/count"},
+        "mailbox_bytes": {"$ref": "common.schema.json#/$defs/count"},
+        "mailbox_items_per_sender": {"$ref": "common.schema.json#/$defs/count"},
+        "mailbox_bytes_per_sender": {"$ref": "common.schema.json#/$defs/count"},
+        "peers": {"$ref": "common.schema.json#/$defs/count"},
+        "pair_open_per_hour": {"$ref": "common.schema.json#/$defs/count"},
+        "new_devices_per_ip_per_hour": {"$ref": "common.schema.json#/$defs/count"},
+        "fetch_per_min": {"$ref": "common.schema.json#/$defs/count"},
+        "ack_per_min": {"$ref": "common.schema.json#/$defs/count"},
+        "auth_per_hour": {"$ref": "common.schema.json#/$defs/count"},
+        "dedup_per_sender": {"$ref": "common.schema.json#/$defs/count"},
+        "blob_max_size": {"$ref": "common.schema.json#/$defs/count", "description": "Added in #12: largest blob, ciphertext bytes"},
+        "blob_bytes": {"$ref": "common.schema.json#/$defs/count", "description": "Added in #12: blob ciphertext bytes one device may hold"},
+        "blob_items": {"$ref": "common.schema.json#/$defs/count", "description": "Added in #12: blobs one device may hold"},
+        "blob_max_ttl": {"$ref": "common.schema.json#/$defs/count", "description": "Added in #12: longest blob lifetime, seconds"},
+        "blob_ops_per_min": {"$ref": "common.schema.json#/$defs/count", "description": "Added in #12: blob.* calls per device per minute, burst twice that"},
+        "control_ops_per_min": {"$ref": "common.schema.json#/$defs/count", "description": "Added in #145: peers.allow, peers.remove, peers.list, pair.close and device.purge calls per device per minute, one shared bucket, burst twice that"},
+        "stream_max_open": {"type": "integer", "minimum": 1, "maximum": 9007199254740991, "description": "Added in #22: stream connections per device, waiting or attached; one more gets relay.rate_limited"},
+        "stream_opens_per_peer_per_hour": {"type": "integer", "minimum": 1, "maximum": 9007199254740991, "description": "Added in #22: stream connections a device opens per hour toward one peer on its allowlist; opens toward other devices and refused opens share one more bucket of this size; stream connections never use auth_per_hour; one more gets relay.rate_limited on stream.open"},
+        "stream_bytes_per_hour": {"type": "integer", "minimum": 1, "maximum": 9007199254740991, "description": "Added in #22: stream bytes a device sends and receives per hour; over it the relay stops reading, never closes"},
+        "stream_pair_bytes_per_hour": {"type": "integer", "minimum": 1, "maximum": 9007199254740991, "description": "Added in #22: stream bytes one pair of devices moves per hour, both directions"},
+        "stream_rate": {"type": "integer", "minimum": 1, "maximum": 9007199254740991, "description": "Added in #22: bytes per second one stream moves, both directions; back-pressure over it"},
+        "stream_idle_s": {"type": "integer", "minimum": 1, "maximum": 9007199254740991, "description": "Added in #22: seconds with no binary frame either way before the relay closes a stream"},
+        "stream_rendezvous_s": {"type": "integer", "minimum": 1, "maximum": 9007199254740991, "description": "Added in #22: seconds a stream.open waits for its peer before relay.stream_timeout"},
+        "stream_hold_s": {"type": "integer", "minimum": 1, "maximum": 9007199254740991, "description": "Added in #22: seconds a detached end waits for its peer to come back"},
+        "stream_frame_max": {"type": "integer", "minimum": 1024, "maximum": 1048576, "description": "Added in #22: largest binary frame on a stream, bytes; a larger one closes the connection with 1009"}
+      }
+    },
+    "ok": {
+      "description": "The fields depend on the request: auth (session, queued, seen_from), push (id, expires_at, duplicate), fetch (items, more), peers.list (peers), blob.put (blob_id, url, method, url_expires_at, expires_at), blob.get (url, url_expires_at, size, expires_at); the rest carry only rid. A url is a bearer credential while it lives: never log it",
+      "type": "object",
+      "required": ["rid"],
+      "properties": {
+        "rid": {"type": "string", "minLength": 1},
+        "session": {"type": "string"},
+        "queued": {"$ref": "common.schema.json#/$defs/count"},
+        "seen_from": {"type": "string", "minLength": 2, "maxLength": 45, "description": "Added in C74 (#1622), auth on /v1/ws only, optional: the client's address as the relay sees it (IPv4 or IPv6 text); absent from older relays and when the relay cannot believe the address"},
+        "id": {"$ref": "common.schema.json#/$defs/uuidv7"},
+        "expires_at": {"$ref": "#/$defs/ms"},
+        "duplicate": {"type": "boolean"},
+        "items": {"type": "array", "maxItems": 100, "items": {"$ref": "#/$defs/item"}},
+        "more": {"type": "boolean"},
+        "peers": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/device_id"}},
+        "blob_id": {"$ref": "common.schema.json#/$defs/uuidv7"},
+        "url": {"type": "string", "pattern": "^https?://", "description": "Pre-signed URL; https except to loopback"},
+        "method": {"const": "PUT"},
+        "url_expires_at": {"$ref": "#/$defs/ms"},
+        "size": {"$ref": "common.schema.json#/$defs/count", "description": "blob.get: the ciphertext bytes given to blob.put"}
+      },
+      "dependentRequired": {
+        "session": ["queued"],
+        "id": ["expires_at", "duplicate"],
+        "items": ["more"],
+        "blob_id": ["url", "method", "url_expires_at", "expires_at"],
+        "url": ["url_expires_at", "expires_at"],
+        "size": ["url"]
+      }
+    },
+    "err": {
+      "type": "object",
+      "required": ["rid", "code"],
+      "properties": {
+        "rid": {"type": "string", "minLength": 1},
+        "code": {"type": "string", "pattern": "^relay\\.[a-z_]+$", "description": "errors.md § Relay layer; an open set"},
+        "message": {"type": "string", "description": "Human text, never parsed"},
+        "retry_after_ms": {"$ref": "common.schema.json#/$defs/count"}
+      }
+    },
+    "item": {
+      "description": "A mailbox item: an envelope as pushed, or a relay notice",
+      "type": "object",
+      "required": ["cursor"],
+      "properties": {
+        "cursor": {"type": "integer", "minimum": 1, "maximum": 9007199254740991},
+        "env": {"$ref": "envelope.schema.json"},
+        "notice": {"$ref": "#/$defs/notice"}
+      },
+      "oneOf": [{"required": ["env"]}, {"required": ["notice"]}]
+    },
+    "notice": {
+      "description": "Durable notice in the sender's mailbox. Unsigned: a hint, never proof",
+      "type": "object",
+      "required": ["type", "id", "to", "expired_at"],
+      "properties": {
+        "type": {"const": "expired"},
+        "id": {"$ref": "common.schema.json#/$defs/uuidv7"},
+        "to": {"$ref": "common.schema.json#/$defs/device_id"},
+        "expired_at": {"$ref": "#/$defs/ms"}
+      }
+    },
+    "stream_note": {
+      "description": "On a /v1/stream connection (mode3.md § 3.1): stream.attached when the peer's matching connection is paired with this one (binary frames flow from then on, each end starting with RESUME), stream.detached when the peer's connection closed (this end waits up to limits.stream_hold_s for it to come back). No other fields",
+      "type": "object",
+      "properties": {"op": {"enum": ["stream.attached", "stream.detached"]}},
+      "additionalProperties": false
+    },
+    "receipt": {
+      "description": "Best effort, only to an online sender the recipient has allowed",
+      "type": "object",
+      "required": ["id", "to", "state"],
+      "properties": {
+        "id": {"$ref": "common.schema.json#/$defs/uuidv7"},
+        "to": {"$ref": "common.schema.json#/$defs/device_id"},
+        "state": {"enum": ["delivered", "acked"]}
+      }
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "description": "Envelope from B to A. TEST KEYS ONLY. X25519 secret keys are used as given (libsodium clamps them).",
+  "sender": {
+    "ed25519_seed": "e3mQcg_jfr1tEv1m4WVToeRNfTOhklO6vDn0TMiTHzE",
+    "device_id": "_BgVrUQAQABSoFL7u3fE4uRoh1nd585rFQanIXZMFt4"
+  },
+  "recipient": {
+    "device_id": "ORzrGjr8HgyE59W8BZKqsK4e62nHDagZVoualL-iw9k",
+    "x25519_sk": "d0ATRRekP7DQFpmd9G4nhNQ0oZjq_LSoL0sOwiig42E",
+    "enc_pk": "F1nvZ1Pdv-5Hx_o-julR4jfs7P-obYOyGwaw7ydXZ30",
+    "kid": "CoLwIuTiOZA"
+  },
+  "ephemeral_x25519_sk": "mCLTI1tSAZHoF0RRBIqHBqAiP4HzX6n-yMbJGjwfpVM",
+  "nonce": "Bd52e4302hWBZ5ZLu-sEJ7Fvs_6f0w2i",
+  "payload": {
+    "v": 1,
+    "seq": 42,
+    "type": "a2a.event",
+    "body": {
+      "a2a_version": "1.0",
+      "event": {
+        "statusUpdate": {
+          "taskId": "tsk_8f2c1e",
+          "contextId": "019a7a3e-5c00-7000-8000-0000000000c1",
+          "status": {
+            "state": "TASK_STATE_FAILED",
+            "timestamp": "2026-11-12T14:02:30Z",
+            "message": {
+              "messageId": "019a7a3e-5c00-7000-8000-0000000000f1",
+              "role": "ROLE_AGENT",
+              "parts": [
+                {
+                  "text": "B's computer restarted at 14:02. You can resubmit this task."
+                }
+              ]
+            }
+          },
+          "metadata": {
+            "https://batonly.ai/ext/task/v1": {
+              "reason": "interrupted",
+              "resubmittable": true,
+              "interrupted_at": "2026-11-12T14:02:11Z",
+              "side_effects_possible": true,
+              "runtime_may_continue": false,
+              "attempt": 1,
+              "detail": "B's computer restarted at 14:02"
+            }
+          }
+        }
+      }
+    }
+  },
+  "jcs_header": "{\"alg\":\"x25519-blake2b-xchacha20poly1305\",\"epk\":\"mIPR7aRBikTZl0VTFyYZQKWy5EGFWn5Fi7lox5_ZQVk\",\"from\":\"_BgVrUQAQABSoFL7u3fE4uRoh1nd585rFQanIXZMFt4\",\"id\":\"019a7a3e-5c00-7000-8000-000000000001\",\"nonce\":\"Bd52e4302hWBZ5ZLu-sEJ7Fvs_6f0w2i\",\"rkid\":\"CoLwIuTiOZA\",\"to\":\"ORzrGjr8HgyE59W8BZKqsK4e62nHDagZVoualL-iw9k\",\"ts\":1794492150000,\"ttl\":604800,\"v\":1}",
+  "shared_secret": "FPH9s66vyn5FtkOSfrWrS4V32yvhBDaO4SeLZrn16Q4",
+  "key": "DHDJ2ttMnD6BClFnZAY2-gG5GcMrl5RfXSyisQw_Kbg",
+  "padded_len": 1024,
+  "envelope": {
+    "h": {
+      "v": 1,
+      "id": "019a7a3e-5c00-7000-8000-000000000001",
+      "from": "_BgVrUQAQABSoFL7u3fE4uRoh1nd585rFQanIXZMFt4",
+      "to": "ORzrGjr8HgyE59W8BZKqsK4e62nHDagZVoualL-iw9k",
+      "ts": 1794492150000,
+      "ttl": 604800,
+      "alg": "x25519-blake2b-xchacha20poly1305",
+      "rkid": "CoLwIuTiOZA",
+      "epk": "mIPR7aRBikTZl0VTFyYZQKWy5EGFWn5Fi7lox5_ZQVk",
+      "nonce": "Bd52e4302hWBZ5ZLu-sEJ7Fvs_6f0w2i"
+    },
+    "ct": "UAt4slBbX2RytcgWFzlH6SZ03c_agYqqtsrdwNCf-afqt25SS6Fm2fPLt6w7xYJ3sHoA5QiN684AHcNVMqP-deWVifan073saIAO2CNs0C75KvxmyZhv5e8HT_DnIZYxgL7-MXXF2AVYatMv4DBVgWzCcjyyJ1GDrHxxtZTDgEgiIas_rMXM7-EyztnpESjTUq0fBWsR8v9rF3bRjDcJvJwQn4VjkdfiqDwf5x2TgvGb-16GAxRpo8ND2oJuLHOgQW4EoGLPtlB_FIcJcZ8B55ZVPKmqRZOpOR0gE1hW9IJ7aFnD4irf6R8JVMGknyoI6GNBSO3kfnvvDbYx3mEwimarlr3q4HNImtMT80hHhbOf-I01YvRbcgJ0_jpHv_TL1YsdMrPXQ_O-fvo_es82ZOAhXgqZ7Wn-3OxABmtaMPvpuPOLtFX2Z819wLt60zBnfQ9BpBcNUP0pvWthncidKixwpRVXG2xSv03dF9Ovfi82TkK3Lygvm0Ia9e9HiHgILpqGsXz9xCY8jgHH6Y6x2wOM9utCVUufHzyPFhbkQi5vi7899XgRu9UOeYpCPBp8F7KSv3yhcgyZm3ihz2ybCPJcxY-0LCl6219Vywbh5Ag7Hax_yArHFDPXZEc1k-ER-nwZvjTv2XUbNrliHjGnF0SlFtzoQoNN6L12gynY8PU51AUw1MLU74cLhRWIPBNxdWXzVvP0QW9LRL4eVzCRLKNa6_gXnPxudVLyDV79EKvM71sygLBF1VtXPRtCCfiyPnm9kGxY0DancF6vzqsW09BKazjhQDIJFIBW6ytN9msICiyAKZ-INBiKiLSvcrdCEu5bfDDAbEK8ieYFawmRWfduDPkG2c490zNal3V3TCvNK753hvTgU9bc0KEAd4CM5BSsdDCY91dO1BSEIAcJJLvm9CYdJsgKKJlB8HNCwOOb90pZ9sJfk7jv1h9p4bCrMnUDMh_wZESn12pvgxgbW55Zqx6QtSdmBNmF5WWaMBk9J5IXAOcyy10TVFrUY3pWfx7ikHOIIcLqLaceX3ZOgQx_1RN1IkDjxSKHPqCzuc95EK-qnsfgoBXhmwJq1frLY0B4ZpQg2gAAHthLHte20uQS6EsDlklD463onMXHB0PhdVpfjuXa8ziuNUwl-7zJ1DXAPutvuAiOh6LgKCSbLITu6cLDVblibEnAXlmDdeBLZaGbBFMQUqjtawPnql1YgUGP52hS43OT3dGarWynmDdYt23hzOp8JvCapUuzXdNTQKuAphSoLjaFlFpt9wLh0fxmrgUZOlOAIRkb2iRt-sErc7svUiERBeZtRYqv0iiEkqAGArHuWmxudyw0VI-uTc0fF66rsylWvPnEWileokK_v6cs1-5kHmAwC_XHDi0",
+    "sig": "ixpewXWzM_WKp0JMPH7nGZ3BgfFhg2fVkhzpcMupPxGoIkVqgfFTuor0WQELEIi6czpjy53tHbywIf3RNRlCBg"
+  }
+}

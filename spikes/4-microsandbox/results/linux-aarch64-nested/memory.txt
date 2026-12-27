@@ -1,0 +1,7 @@
+# memory  host=linux-aarch64  msb=msb 0.7.14  date=2026-11-11T18:42:03Z
+[512M] idle: host RSS=104 MiB  guest: 2c 59.1 MiB
+[512M] after +300MiB in guest: host RSS=346 MiB
+[512M] 10s after freeing:       host RSS=110 MiB  (does memory return to host?)
+[2G] idle: host RSS=137 MiB  guest: 2c 98.5 MiB
+[2G] after +300MiB in guest: host RSS=439 MiB
+[2G] 10s after freeing:       host RSS=142 MiB  (does memory return to host?)

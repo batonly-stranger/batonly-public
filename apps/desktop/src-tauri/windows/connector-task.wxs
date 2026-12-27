@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The Batonly Connector sign-in task around an install (Phase 2B, G16w).
+  Linked only by tauri.bundle-program-windows.conf.json, which release builds
+  pass; build-desktop.sh sets TAURI_BATONLY_CONNECTORW to the windowless program.
+
+  The actions run that program from inside the package, so they work on a
+  first install, on an upgrade from a version without it, and without
+  holding a file that is about to be replaced. They are "immediate" actions,
+  which Windows Installer runs as whoever started the installation (not the
+  elevated service), so they act on that account's own task. Not yet checked
+  on a real computer (G18).
+
+  "stop" is checked: the installation ends with Windows Installer's error
+  when a connector of this account, or one it can read in this Windows
+  session, is still running after it; run elevated, as SYSTEM or in session
+  0, when any is, of any account in any session (#1494: an administrator
+  signed in over Remote Desktop while another account shares in a
+  disconnected session). An installation run as an administrator cannot
+  stop another account's task; they stop sharing in the app first.
+  Nothing to stop is success. The other
+  actions' results are ignored: a task that cannot be removed or started must
+  not leave the product half installed. "remove" deletes the task even when
+  switching it off first is refused (#1318: the uninstaller was refused that
+  change), and when it cannot delete it either, an uninstallation the person watches ([UILevel] 3 and up)
+  shows a box that says so and how to remove the task by hand; the record of
+  the task stays for a later run.
+
+  On a manual install (not BATONLY_APP_UPDATE) "stop" first asks the running
+  app to stop sharing and close (C109, #1943): it signals the named event the
+  app waits on (BATONLY_CLOSE_APP=1, the last argument). The app stops the
+  connector through its own unelevated update-stop path — the same one its
+  own update runs, which writes the note the installer's "start" step reads —
+  and then ends; when that stop succeeds, "stop" then finds nothing in the
+  way, and no app process of the old build is left. If the connector cannot
+  be stopped, the app still ends and "stop" refuses as it does today, in the
+  words below. An app without the event — the pre-C109 beta, so the first
+  rollout — is closed by hand instead: with nothing in the way its process is
+  ended, and with sharing on the owner is asked, in Dee's words below, to turn
+  sharing off and close Batonly, and the step waits, so only a stop the owner
+  never lets happen still ends in message 1722. The app's own update sets
+  BATONLY_CLOSE_APP=0: it has already stopped sharing, and the app that runs
+  it must not be closed.
+
+  The steps find the profile of the account they run as in the registry's
+  ProfileList, never in USERPROFILE (in the Windows Installer service it is
+  C:\Users\Default, #1480); the step's log (installer.log) is written there,
+  beside that account's record. Run elevated, "remove" then also deletes every
+  other account's task named exactly "Batonly Connector (S-1-...)" in the root
+  folder that Batonly wrote for that account, and, once that account has no
+  task left, the one record file (BatonlyConnector\sign-in-task.txt) in its
+  profile, as a plain file reached through no link. Nothing else of theirs.
+  A refused "stop" is told in Windows Installer's own message 1722, in
+  Batonly's words (#1494, below). The "remove" box is owned by the
+  installer's window (an authored dialog, or the basic interface's "Please
+  wait" window of msiexec.exe), is topmost, and is lifted to the top once
+  shown.
+-->
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Fragment>
+    <!-- The mark of this installation (install-mark.ini beside the program).
+         An update keeps it; with no program there before (a new installation,
+         or the folder deleted by hand) it is new, and a task switched on for
+         the old one removes itself at its next start. -->
+    <Property Id="BATONLY_PROGRAM_THERE" Secure="yes">
+      <RegistrySearch Id="BatonlyProgramFolder" Root="HKLM" Key="Software\Batonly\Installer" Name="Folder" Type="directory" Win64="yes">
+        <FileSearch Id="BatonlyProgramFile" Name="batonly-connectorw.exe" />
+      </RegistrySearch>
+    </Property>
+    <Property Id="BATONLY_MARK" Secure="yes">
+      <RegistrySearch Id="BatonlyMarkSearch" Root="HKLM" Key="Software\Batonly\Installer" Name="Mark" Type="raw" Win64="yes" />
+    </Property>
+    <SetProperty Id="BATONLY_MARK" Value="[ProductCode] [Date] [Time]" After="AppSearch" Sequence="execute">(NOT (REMOVE="ALL")) AND ((NOT BATONLY_PROGRAM_THERE) OR (NOT BATONLY_MARK))</SetProperty>
+
+    <DirectoryRef Id="INSTALLDIR">
+      <!-- Referenced by the overlay, which is what links this fragment in. -->
+      <Component Id="BatonlyConnectorTask" Guid="93AA2E2F-2DA7-4D5C-B753-CE8016E92AE5" Win64="yes">
+        <RegistryValue Root="HKLM" Key="Software\Batonly\Installer" Name="ConnectorTask" Type="integer" Value="1" KeyPath="yes" />
+        <RegistryValue Root="HKLM" Key="Software\Batonly\Installer" Name="Folder" Type="string" Value="[INSTALLDIR]" />
+        <RegistryValue Root="HKLM" Key="Software\Batonly\Installer" Name="Mark" Type="string" Value="[BATONLY_MARK]" />
+        <IniFile Id="BatonlyInstallMark" Directory="INSTALLDIR" Name="install-mark.ini" Action="addLine" Section="Install" Key="Mark" Value="[BATONLY_MARK]" />
+      </Component>
+    </DirectoryRef>
+
+    <Binary Id="BatonlyConnectorW" SourceFile="$(env.TAURI_BATONLY_CONNECTORW)" />
+
+    <!-- #1494: a failed "stop" (an executable action that does not return 0)
+         is Windows Installer's message 1722, which by default reads "There is
+         a problem with this Windows Installer package..." and looks like a
+         broken download. An executable action cannot end the installation
+         as a user cancel (only 0 is success), so the refusal is said in that
+         message instead: its text is BATONLY_ERROR_1722, set to Batonly's
+         words just before "stop" and back to the generic words just after it
+         succeeds. The step itself shows no box of its own then (but see
+         BATONLY_STOP_UI below), so the person sees one box, the installer's,
+         in front of its window. The words are
+         Dee's (Phase 2C), the same whoever shares: the words are fixed
+         before "stop" runs, and an executable action cannot change a
+         property, so only the app's own update box (below) says who shares
+         (#1494; the per-case words here are #1538). "Details:" names the
+         log the step writes, in the profile of the account it runs as. This package has no other row for
+         1722 (the template does not use WixUI_ErrorProgressText); the only
+         other action that can raise it is the template's WebView2 update,
+         which runs later and gets the generic words. -->
+    <Property Id="BATONLY_ERROR_1722" Value="There is a problem with this Windows Installer package. A program run as part of the setup did not finish as expected. Contact your support personnel or package vendor." />
+    <UI>
+      <Error Id="1722">[BATONLY_ERROR_1722]</Error>
+    </UI>
+    <CustomAction Id="BatonlyStopRefusalWords" Property="BATONLY_ERROR_1722" Value="Batonly is still sharing an agent on this computer, so it can't be removed or updated yet. Turn sharing off in Batonly in every account on this computer that shares, then try again. For another account, sign in to it or ask the person who uses it.&#13;&#10;&#13;&#10;Details: [LocalAppDataFolder]BatonlyConnector\installer.log" />
+    <CustomAction Id="BatonlyPlainErrorWords" Property="BATONLY_ERROR_1722" Value="There is a problem with this Windows Installer package. A program run as part of the setup did not finish as expected. Contact your support personnel or package vendor." />
+
+    <!-- The app's own update runs msiexec /passive (tauri.conf.json, with
+         BATONLY_APP_UPDATE=1), where Windows Installer shows no error box at
+         all, message 1722 included. Only then does "stop" get the real
+         UILevel and show the refusal in a box of its own; otherwise it gets 2
+         (no box of its own) and message 1722 says it. -->
+    <Property Id="BATONLY_STOP_UI" Value="2" />
+    <CustomAction Id="BatonlyStopOwnBox" Property="BATONLY_STOP_UI" Value="[UILevel]" />
+    <!-- C109 (#1943): on a manual install "stop" first asks the running app
+         to stop sharing and close (the last argument, 1); the app's own
+         update (BATONLY_APP_UPDATE=1) has already stopped sharing and its
+         app is what runs msiexec, so it must not be asked to close (0). -->
+    <Property Id="BATONLY_CLOSE_APP" Value="1" />
+    <CustomAction Id="BatonlyNoCloseApp" Property="BATONLY_CLOSE_APP" Value="0" />
+    <CustomAction Id="BatonlyTaskStop" BinaryKey="BatonlyConnectorW" ExeCommand="--installer stop [BATONLY_STOP_UI] [BATONLY_CLOSE_APP]" Execute="immediate" Return="check" />
+    <CustomAction Id="BatonlyTaskFresh" BinaryKey="BatonlyConnectorW" ExeCommand="--installer fresh" Execute="immediate" Return="ignore" />
+    <CustomAction Id="BatonlyTaskRemove" BinaryKey="BatonlyConnectorW" ExeCommand="--installer remove [UILevel]" Execute="immediate" Return="ignore" />
+    <CustomAction Id="BatonlyTaskStart" BinaryKey="BatonlyConnectorW" ExeCommand="--installer start" Execute="immediate" Return="ignore" />
+
+    <InstallExecuteSequence>
+      <!-- "stop" and "fresh" before InstallValidate, which looks for files in
+           use. An upgrade removes the old version too, with
+           UPGRADINGPRODUCTCODE set: the task is left alone then.
+           "remove" only after InstallFinalize, once the uninstallation can no
+           longer be cancelled or rolled back (#1494): it deletes this
+           account's and, elevated, every other account's task and record,
+           which Windows Installer cannot undo, so before that a Cancel at the
+           "files in use" box (1602) or a failure (1603) left them deleted
+           while the product stayed. Like every action here it is immediate
+           (not deferred, so never run as SYSTEM): the execute sequence runs
+           in Windows Installer's server-side msiexec.exe ("MSI (s)" in the
+           log), which starts the program with the token of the
+           administrator who started the installation, impersonated, both
+           before InstallValidate and after InstallFinalize; the move changes
+           neither its account nor its rights. A failed or cancelled
+           uninstallation never reaches it. -->
+      <Custom Action="BatonlyStopOwnBox" Before="BatonlyStopRefusalWords">(NOT UPGRADINGPRODUCTCODE) AND BATONLY_APP_UPDATE</Custom>
+      <Custom Action="BatonlyNoCloseApp" Before="BatonlyTaskStop">BATONLY_APP_UPDATE</Custom>
+      <Custom Action="BatonlyStopRefusalWords" Before="BatonlyTaskStop">NOT UPGRADINGPRODUCTCODE</Custom>
+      <Custom Action="BatonlyTaskStop" Before="BatonlyTaskFresh">NOT UPGRADINGPRODUCTCODE</Custom>
+      <Custom Action="BatonlyPlainErrorWords" After="BatonlyTaskStop">NOT UPGRADINGPRODUCTCODE</Custom>
+      <!-- A new installation, not an update: a leftover task stays off.
+           WIX_UPGRADE_DETECTED comes from the template's MajorUpgrade. -->
+      <Custom Action="BatonlyTaskFresh" Before="InstallValidate">NOT Installed AND NOT WIX_UPGRADE_DETECTED</Custom>
+      <Custom Action="BatonlyTaskRemove" After="InstallFinalize">(REMOVE="ALL") AND (NOT UPGRADINGPRODUCTCODE)</Custom>
+      <Custom Action="BatonlyTaskStart" After="InstallFinalize">NOT (REMOVE="ALL")</Custom>
+    </InstallExecuteSequence>
+  </Fragment>
+</Wix>

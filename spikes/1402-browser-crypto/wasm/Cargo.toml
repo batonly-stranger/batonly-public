@@ -1,0 +1,30 @@
+# Spike #1402 (C1): batonly-core built for the browser. Throwaway proof
+# code, never shipped: its own workspace (the [workspace] table below), so
+# the main workspace, its lints, CI builds and releases do not include it.
+[package]
+name = "batonly-c1-wasm"
+version = "0.0.0"
+edition = "2024"
+publish = false
+license = "Apache-2.0"
+
+[workspace]
+
+[lib]
+crate-type = ["cdylib"]
+path = "src/lib.rs"
+
+[dependencies]
+batonly-core = { path = "../../../crates/batonly-core", features = ["test-vectors"] }
+# The same versions batonly-core uses (the main workspace's Cargo.toml).
+chacha20poly1305 = { version = "0.11", features = ["zeroize"] }
+getrandom = "0.4"
+serde_json = "1"
+sha2 = "0.11"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

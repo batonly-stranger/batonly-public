@@ -1,0 +1,9 @@
+# boot  host=windows-amd64-server2025-azure (Microsoft Windows Server 2025 Datacenter)  msb=msb 0.7.14  date=2026-11-12T02:23:40Z
+[alpine] run (create+boot+exec+teardown): n=20 min=2508 p50=2677 p95=3467 max=4070 mean=2832 ms
+[alpine] create to ready:                  n=20 min=2207 p50=2394 p95=2929 max=3157 mean=2471 ms
+[alpine] exec in running sandbox:          n=60 min=77 p50=85 p95=111 max=265 mean=94 ms
+[alpine] stop+remove:                      n=20 min=78 p50=86 p95=101 max=171 mean=92 ms
+[python:3.12-slim] run (create+boot+exec+teardown): n=20 min=2392 p50=2631 p95=2767 max=2947 mean=2641 ms
+[python:3.12-slim] create to ready:                  n=20 min=2143 p50=2361 p95=2454 max=2597 mean=2374 ms
+[python:3.12-slim] exec in running sandbox:          n=60 min=81 p50=91 p95=128 max=160 mean=101 ms
+[python:3.12-slim] stop+remove:                      n=20 min=77 p50=83 p95=92 max=93 mean=85 ms
